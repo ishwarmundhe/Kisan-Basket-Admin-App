@@ -10,7 +10,7 @@ import {
 } from "@react-native-firebase/messaging";
 import { PermissionsAndroid, Platform } from "react-native";
 import notifee, { AndroidImportance } from "@notifee/react-native";
-import { navigationRef } from "../navigation/navigationRef";
+import { openChatOrQueue } from "./pendingNavigation";
 
 const FCM_CHANNEL_ID = "kisan_fcm_chat";
 const FCM_CHANNEL_NAME = "Live Chat Notifications";
@@ -107,10 +107,14 @@ async function displayForegroundFCMNotification(remoteMessage) {
       remoteMessage.data?.conversationId || remoteMessage.data?.threadId;
 
     await notifee.displayNotification({
+      // Same id as the polling notification, so the two replace each other
+      // instead of showing the same message twice.
+      id: conversationId ? String(conversationId) : undefined,
       title,
       body,
       data: {
-        conversationId: conversationId ? String(conversationId) : undefined,
+        // Notifee data values must be strings (undefined can throw)
+        conversationId: conversationId ? String(conversationId) : "",
         title,
       },
       android: {
@@ -130,24 +134,17 @@ async function displayForegroundFCMNotification(remoteMessage) {
 }
 
 /**
- * Navigates to chat thread if notification contains conversationId
+ * Opens the chat thread for an FCM message (or queues it if the
+ * navigator isn't ready yet, e.g. app launched from the killed state)
  */
 function handleNotificationNavigation(remoteMessage) {
   if (!remoteMessage) return;
 
-  const conversationId =
-    remoteMessage.data?.conversationId || remoteMessage.data?.threadId;
-  const title =
-    remoteMessage.data?.title ||
-    remoteMessage.notification?.title ||
-    "Chat";
-
-  if (conversationId && navigationRef.isReady()) {
-    navigationRef.navigate("WhatsAppChatThread", {
-      conversationId: String(conversationId),
-      title,
-    });
-  }
+  openChatOrQueue({
+    conversationId:
+      remoteMessage.data?.conversationId || remoteMessage.data?.threadId,
+    title: remoteMessage.data?.title || remoteMessage.notification?.title,
+  });
 }
 
 /**
@@ -167,6 +164,7 @@ export async function initFCM() {
     await getFCMToken();
 
     // 2. Token refresh listener
+    // TODO: send the new token to your backend once it exists
     onTokenRefresh(messaging, (newToken) => {
       console.log("🔥 [FCM TOKEN REFRESHED]:", newToken);
     });
@@ -186,14 +184,14 @@ export async function initFCM() {
       },
     );
 
-    // 5. Handle notification tap when app was COMPLETELY CLOSED / KILLED
+    // 5. Handle notification tap when app was COMPLETELY CLOSED / KILLED.
+    //    No setTimeout needed: if the navigator isn't ready the target is
+    //    queued and opened by Navigation.jsx.
     getInitialNotification(messaging)
       .then((remoteMessage) => {
         if (remoteMessage) {
           console.log("🔥 [FCM OPENED FROM QUIT STATE]:", remoteMessage);
-          setTimeout(() => {
-            handleNotificationNavigation(remoteMessage);
-          }, 800);
+          handleNotificationNavigation(remoteMessage);
         }
       })
       .catch((err) => {

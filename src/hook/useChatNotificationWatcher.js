@@ -5,6 +5,8 @@ import {
   setupChatNotificationChannel,
   showCustomerMessageNotification,
   registerForegroundNotificationListener,
+  startChatForegroundService,
+  stopChatForegroundService,
 } from "../services/chatNotificationService";
 import { getActiveConversation } from "../services/activeChatTracker";
 
@@ -17,13 +19,11 @@ export function useChatNotificationWatcher(isEnabled = true) {
   useEffect(() => {
     if (!isEnabled) return;
 
-    // 1. Setup notification channel and permissions
-    setupChatNotificationChannel();
+    let cancelled = false;
+    let intervalId = null;
+    let unsubscribeForeground = null;
 
-    // 2. Register foreground notification press handler
-    const unsubscribeForeground = registerForegroundNotificationListener();
-
-    // 3. Poll conversations to detect incoming customer messages
+    // Poll conversations to detect incoming customer messages
     const checkNewMessages = async () => {
       try {
         const { data } = await client.query({
@@ -72,15 +72,29 @@ export function useChatNotificationWatcher(isEnabled = true) {
       }
     };
 
-    // Run initial fetch immediately
-    checkNewMessages();
+    (async () => {
+      // 1. Channels + permission
+      await setupChatNotificationChannel();
+      if (cancelled) return;
 
-    // Interval polling
-    const intervalId = setInterval(checkNewMessages, CHAT_POLL_INTERVAL_MS);
+      // 2. Foreground service: keeps JS (and this polling) alive in background.
+      //    Started while the app is visible, as Android 12+ requires.
+      await startChatForegroundService();
+      if (cancelled) return;
+
+      // 3. Foreground notification press handler
+      unsubscribeForeground = registerForegroundNotificationListener();
+
+      // 4. Poll now, then every CHAT_POLL_INTERVAL_MS
+      checkNewMessages();
+      intervalId = setInterval(checkNewMessages, CHAT_POLL_INTERVAL_MS);
+    })();
 
     return () => {
-      clearInterval(intervalId);
-      unsubscribeForeground();
+      cancelled = true;
+      if (intervalId) clearInterval(intervalId);
+      unsubscribeForeground?.();
+      stopChatForegroundService();
     };
   }, [isEnabled]);
 }

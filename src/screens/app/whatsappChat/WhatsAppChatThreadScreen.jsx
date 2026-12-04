@@ -6,9 +6,10 @@ import {
   StyleSheet,
   TouchableOpacity,
   ActivityIndicator,
-  KeyboardAvoidingView,
+  Keyboard,
   Platform,
 } from "react-native";
+import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useQuery, useMutation } from "@apollo/client/react";
 import Ionicons from "react-native-vector-icons/Ionicons";
@@ -37,6 +38,7 @@ import {
   CHAT_STATUS_OPTIONS,
 } from "../../../utils/whatsappChat";
 import { setActiveConversation } from "../../../services/activeChatTracker";
+import MediaViewerModal from "./components/MediaViewerModal";
 
 const DEFAULT_TEMPLATE_LANGUAGE = "en";
 
@@ -94,7 +96,7 @@ const WhatsAppChatThreadScreen = ({ navigation, route }) => {
   const listRef = useRef(null);
   const [contextVisible, setContextVisible] = useState(false);
   const [statusUpdating, setStatusUpdating] = useState(false);
-
+  const [mediaPreview, setMediaPreview] = useState(null);
   const messagePollInterval = useChatPollInterval(CHAT_POLL_INTERVAL.MESSAGES);
 
   // Track active conversation so notifications aren't triggered for the current open chat
@@ -106,6 +108,17 @@ const WhatsAppChatThreadScreen = ({ navigation, route }) => {
       setActiveConversation(null);
     };
   }, [conversationId]);
+
+  // Keep chat messages visible when keyboard opens
+  useEffect(() => {
+    const eventName = Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow";
+    const sub = Keyboard.addListener(eventName, () => {
+      setTimeout(() => {
+        listRef.current?.scrollToEnd({ animated: true });
+      }, 50);
+    });
+    return () => sub.remove();
+  }, []);
 
   // ── Queries ───────────────────────────────────────────────────────────────
   const {
@@ -152,12 +165,12 @@ const WhatsAppChatThreadScreen = ({ navigation, route }) => {
   );
 
   const templates = useMemo(
-  () =>
-    (templatesData?.whatsappTemplates ?? []).filter(
-      (t) => !t.status || t.status === "APPROVED",
-    ),
-  [templatesData],
-);
+    () =>
+      (templatesData?.whatsappTemplates ?? []).filter(
+        (t) => !t.status || t.status === "APPROVED",
+      ),
+    [templatesData],
+  );
 
 
 
@@ -172,22 +185,22 @@ const WhatsAppChatThreadScreen = ({ navigation, route }) => {
   const sending = sendingMessage || sendingTemplate;
 
   useEffect(() => {
-  [
-    ["detail", detailError],
-    ["messages", messagesError],
-    ["canned", cannedError],
-    ["templates", templatesError],
-  ].forEach(([name, err]) => {
-   if (err) {
-  console.log(
-    `[WA ${name}]`,
-    err.name,
-    err.statusCode,
-    err.bodyText?.slice(0, 800) ?? JSON.stringify(err.errors, null, 2),
-  );
-}
-  });
-}, [detailError, messagesError, cannedError, templatesError]);
+    [
+      ["detail", detailError],
+      ["messages", messagesError],
+      ["canned", cannedError],
+      ["templates", templatesError],
+    ].forEach(([name, err]) => {
+      if (err) {
+        console.log(
+          `[WA ${name}]`,
+          err.name,
+          err.statusCode,
+          err.bodyText?.slice(0, 800) ?? JSON.stringify(err.errors, null, 2),
+        );
+      }
+    });
+  }, [detailError, messagesError, cannedError, templatesError]);
 
 
   // ── Header: customer-context button ───────────────────────────────────────
@@ -303,8 +316,18 @@ const WhatsAppChatThreadScreen = ({ navigation, route }) => {
     [conversationId, addNoteMutation, refetchDetail],
   );
 
-  const renderMessage = useCallback(({ item }) => <MessageBubble message={item} />, []);
-console.log('conversation-->>', conversation);
+  const handleOpenMedia = useCallback((type, url) => {
+    setMediaPreview({ type, url });
+  }, []);
+
+  const handleCloseMedia = useCallback(() => setMediaPreview(null), []);
+
+  const renderMessage = useCallback(
+    ({ item }) => <MessageBubble message={item} onOpenMedia={handleOpenMedia} />,
+    [handleOpenMedia],
+  );
+
+  console.log('conversation-->>', conversation);
 
   // ── Guard states ──────────────────────────────────────────────────────────
   if (!conversationId) {
@@ -338,8 +361,8 @@ console.log('conversation-->>', conversation);
     <SafeAreaView style={styles.safe} edges={["bottom"]}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-        keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 0}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 88 : 85}
       >
         <View style={styles.banner}>
           <View
@@ -414,6 +437,7 @@ console.log('conversation-->>', conversation);
             contentContainerStyle={styles.listContent}
             onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
             keyboardShouldPersistTaps="handled"
+            keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
             ListEmptyComponent={
               <View style={styles.center}>
                 <Text style={styles.emptyText}>No messages yet.</Text>
@@ -438,6 +462,7 @@ console.log('conversation-->>', conversation);
         onClose={() => setContextVisible(false)}
         onAddNote={handleAddNote}
       />
+      <MediaViewerModal media={mediaPreview} onClose={handleCloseMedia} />
     </SafeAreaView>
   );
 };

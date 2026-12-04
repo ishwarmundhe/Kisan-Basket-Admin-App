@@ -13,7 +13,6 @@ import LedgerAdminScreen from "../screens/admin/LedgerAdminScreen";
 import DeliveryMainScreen from "../screens/app/deliveryTab/Deliverymainscreen";
 
 const Tab = createBottomTabNavigator();
-const { height } = Dimensions.get("window");
 
 const BottomTabs = () => {
   const { theme } = useTheme();

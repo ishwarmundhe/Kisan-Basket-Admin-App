@@ -14,6 +14,7 @@ import {
   getDeliveryTick,
   getStaffName,
 } from "../../../../utils/whatsappChat";
+import Ionicons from "react-native-vector-icons/Ionicons";
 
 const styles = StyleSheet.create({
   rowBase: { flexDirection: "row", paddingHorizontal: 12, marginVertical: 3 },
@@ -52,12 +53,24 @@ const styles = StyleSheet.create({
   },
   time: { fontSize: 10, color: CHAT_COLORS.bubbleMeta },
   tick: { fontSize: 11 },
+  videoThumb: {
+    width: 220,
+    height: 160,
+    borderRadius: 8,
+    marginVertical: 4,
+    backgroundColor: "#000",
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });
+const MEDIA_PLACEHOLDERS = ["photo", "video"];
 
-const MessageBubble = ({ message }) => {
+
+const MessageBubble = ({ message, onOpenMedia }) => {
   const isOutbound = message.direction === "OUTBOUND";
   const type = message.messageType?.toLowerCase();
   const hasMedia = Boolean(message.mediaUrl);
+
 
   const openUrl = useCallback(async (url) => {
     try {
@@ -80,7 +93,17 @@ const MessageBubble = ({ message }) => {
   );
 
   // Text/caption is shown for everything except location + audio (same rule as Dashboard).
-  const showText = type !== "location" && type !== "audio" && Boolean(message.content);
+
+  const isPlaceholderCaption =
+    (type === "image" || type === "video") &&
+    MEDIA_PLACEHOLDERS.includes(message.content?.trim().toLowerCase());
+
+  const showText =
+    type !== "location" &&
+    type !== "audio" &&
+    Boolean(message.content) &&
+    !isPlaceholderCaption;
+
 
   return (
     <View
@@ -99,10 +122,20 @@ const MessageBubble = ({ message }) => {
 
         {type === "image" && hasMedia && (
           <TouchableOpacity
-            onPress={() => openUrl(message.mediaUrl)}
+            onPress={() => onOpenMedia?.("image", message.mediaUrl)}
             accessibilityLabel="Open photo"
           >
             <Image source={{ uri: message.mediaUrl }} style={styles.image} resizeMode="cover" />
+          </TouchableOpacity>
+        )}
+
+        {type === "video" && hasMedia && (
+          <TouchableOpacity
+            style={styles.videoThumb}
+            onPress={() => onOpenMedia?.("video", message.mediaUrl)}
+            accessibilityLabel="Play video"
+          >
+            <Ionicons name="play-circle" size={52} color="#fff" />
           </TouchableOpacity>
         )}
 
