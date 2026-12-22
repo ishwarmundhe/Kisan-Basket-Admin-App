@@ -417,6 +417,7 @@ export const CUSTOMER_ADDRESSES = gql`
   query customerAddress($id: ID!) {
     user(id: $id) {
       addresses {
+        countryArea
         city
         firstName
         lastName
@@ -466,11 +467,36 @@ export const GET_SHIPPING_METHODS = gql`
   query GetShippingMethods($id: ID!) {
     order(id: $id) {
       id
+      subtotal { gross { amount } }
+      shippingAddress { city country { code } }
       shippingMethods {
         id
         name
-        price {
+        active
+        message
+        price { amount }
+        minimumOrderPrice { amount }
+        maximumOrderPrice { amount }
+        metadata { key value }
+      }
+    }
+  }
+`;
+
+export const ORDER_REFRESH_PRICES_QUERY = gql`
+  query OrderRefreshPrices($id: ID!) {
+    order(id: $id) {
+      id
+      subtotal {
+        gross {
           amount
+          currency
+        }
+      }
+      total {
+        gross {
+          amount
+          currency
         }
       }
     }
@@ -533,16 +559,19 @@ export const MONTH_TOTAL_ORDERS = gql`
     }
   }
 `;
-
 export const CHECKOUT_SHIPPING_METHODS_QUERY = gql`
   query CheckoutShippingMethods($channelSlug: String!) {
     channel(slug: $channelSlug) {
       availableShippingMethodsPerCountry(countries: IN) {
+        countryCode
         shippingMethods {
           id
           name
+          active
+          price { amount currency }
+          minimumOrderPrice { amount }
+          maximumOrderPrice { amount }
         }
       }
     }
-  }
-`;
+  }`;

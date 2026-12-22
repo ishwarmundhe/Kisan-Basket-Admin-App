@@ -347,18 +347,17 @@ const ConfirmModal = ({
                   paddingVertical: 13,
                   borderRadius: 10,
                   alignItems: "center",
-                  backgroundColor: isApprove
-                    ? (theme.success ?? "#16a34a")
-                    : (theme.error ?? "#dc2626"),
-                  opacity: isConfirmDisabled ? 0.6 : 1, // Visual feedback if disabled
+                  backgroundColor: isConfirmDisabled
+                    ? theme.border
+                    : isApprove ? "#166534" : "#B91C1C",
                 }}
                 onPress={handleConfirmPress}
                 disabled={isConfirmDisabled}
               >
                 {isLoading ? (
-                  <ActivityIndicator size="small" color="#fff" />
+                  <ActivityIndicator size="small" color={theme.secondary} />
                 ) : (
-                  <Text style={{ color: "#fff", fontWeight: "700" }}>
+                  <Text style={{ color: isConfirmDisabled ? theme.secondary : "#fff", fontWeight: "700" }}>
                     {isApprove ? "Approve" : "Reject"}
                   </Text>
                 )}
@@ -831,12 +830,12 @@ const useStyles = (theme) =>
           borderColor: theme.success ?? "#16a34a",
         },
         buttonTextReject: {
-          color: theme.error ?? "#dc2626",
+          color: theme.name === "dark" ? "#FCA5A5" : "#991B1B",
           fontWeight: "700",
           fontSize: 13,
         },
         buttonTextApprove: {
-          color: theme.success ?? "#16a34a",
+          color: theme.name === "dark" ? "#86EFAC" : "#166534",
           fontWeight: "700",
           fontSize: 13,
         },

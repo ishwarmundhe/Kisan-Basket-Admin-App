@@ -30,7 +30,7 @@ const RootStackNavigator = () => {
     <RootStack.Navigator
       screenOptions={{
         headerStyle: { backgroundColor: theme.background },
-        headerTintColor: "#fff",
+        headerTintColor: theme.text,
         animation: "slide_from_right",
       }}
     >

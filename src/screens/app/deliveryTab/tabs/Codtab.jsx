@@ -126,7 +126,7 @@ const DepositModal = ({ visible, onClose, onConfirm, isLoading }) => {
               disabled={isLoading}
             >
               {isLoading ? (
-                <ActivityIndicator size="small" color="#000" />
+                <ActivityIndicator size="small" color={theme.background} />
               ) : (
                 <Text style={{ color: theme.background, fontWeight: "700" }}>
                   Confirm Deposit
@@ -241,7 +241,7 @@ const CODCard = ({ item, theme, onDeposit, onVerify }) => {
           )}
           {isDeposited && (
             <TouchableOpacity
-              style={[styles.actionBtn, { backgroundColor: "#16a34a" }]}
+              style={[styles.actionBtn, { backgroundColor: theme.name === "dark" ? "#4ADE80" : "#166534" }]}
               onPress={() => onVerify(item)}
             >
               <Text style={styles.actionBtnText}>Verify Deposit</Text>

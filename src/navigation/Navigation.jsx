@@ -1,6 +1,6 @@
 import { useCallback, useContext, useEffect, useMemo, useRef } from "react";
 import { ActivityIndicator, View, StyleSheet } from "react-native";
-import { NavigationContainer, DefaultTheme } from "@react-navigation/native";
+import { NavigationContainer, DarkTheme, DefaultTheme } from "@react-navigation/native";
 import notifee from "@notifee/react-native";
 import AuthStack from "./AuthStack";
 import { AuthContext } from "../constant/AuthProvider";
@@ -56,19 +56,20 @@ export default function Navigation() {
     openPendingNotificationTarget();
   }, [openPendingNotificationTarget]);
 
+  const baseTheme = theme.name === "dark" ? DarkTheme : DefaultTheme;
   const MyTheme = useMemo(
     () => ({
-      ...DefaultTheme,
+      ...baseTheme,
       colors: {
-        ...DefaultTheme.colors,
+        ...baseTheme.colors,
         background: theme.background,
         card: theme.cardBackground,
         text: theme.text,
         border: theme.border,
-        primary: theme.primary,
+        primary: theme.deliveryDate,
       },
     }),
-    [theme],
+    [theme, baseTheme],
   );
 
   if (isLoading) {
@@ -76,7 +77,7 @@ export default function Navigation() {
       <View
         style={[styles.loadingContainer, { backgroundColor: theme.background }]}
       >
-        <ActivityIndicator size="large" color={theme.primary} />
+        <ActivityIndicator size="large" color={theme.deliveryDate} />
       </View>
     );
   }

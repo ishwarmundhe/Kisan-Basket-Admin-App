@@ -1,3 +1,4 @@
+import { useColorScheme } from "react-native";
 import React, { createContext, useState, useContext, useEffect } from "react";
 import { localStore } from "../utils/localStore";
 
@@ -57,37 +58,32 @@ export const themes = {
   },
 };
 
-export const ThemeProvider = ({ children, initialTheme }) => {
-  // Set default state to "dark"
-  const [currentTheme, setCurrentTheme] = useState(initialTheme || "dark");
+const validMode = mode => ["auto", "light", "dark"].includes(mode);
 
-  const toggleTheme = (themeName) => {
-    setCurrentTheme(themeName);
-    localStore?.setTheme(themeName);
-  };
+export const ThemeProvider = ({ children }) => {
+  const systemTheme = useColorScheme();
+  const [themeMode, setThemeMode] = useState(null);
 
   useEffect(() => {
-    if (!initialTheme) {
-      (async () => {
-        const storedTheme = await localStore?.getCurrentTheme("theme");
-        if (storedTheme && themes[storedTheme]) {
-          setCurrentTheme(storedTheme);
-        } else {
-          // If no stored theme, ensure we default to dark
-          setCurrentTheme("dark");
-        }
-      })();
-    }
+    localStore.getCurrentTheme().then(saved => {
+      setThemeMode(validMode(saved) ? saved : "auto");
+    });
   }, []);
+
+  const toggleTheme = mode => {
+    if (!validMode(mode)) return;
+    setThemeMode(mode);
+    localStore.setTheme(mode);
+  };
+
+  if (!themeMode) return null;
+
+  // Keep the preference separate from the palette used by screens.
+  const currentTheme = themeMode === "auto" ? (systemTheme ?? "light") : themeMode;
 
   return (
     <ThemeContext.Provider
-      value={{
-        theme: themes[currentTheme],
-        currentTheme: currentTheme,
-        toggleTheme,
-        themes: themes,
-      }}
+      value={{ theme: themes[currentTheme], currentTheme, themeMode, toggleTheme, themes }}
     >
       {children}
     </ThemeContext.Provider>

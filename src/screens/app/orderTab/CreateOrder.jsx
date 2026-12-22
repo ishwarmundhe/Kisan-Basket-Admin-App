@@ -39,11 +39,8 @@ import OrderTable from "./component/OrderTable";
 import {
   PRODUCT_LIST_QUERY,
   ORDER_DETAILS_WITH_METADATA,
-  CHECKOUT_SHIPPING_METHODS_QUERY,
-  GET_CHANNELS,
   SEARCH_CUSTOMER_QUERY,
   CUSTOMER_ADDRESSES,
-  GET_SHIPPING_METHODS,
 } from "../../../graphql/Query";
 import {
   CANCEL_ORDER_QUERY,
@@ -51,7 +48,6 @@ import {
   ORDER_DRAFT_FINALIZE,
   ORDER_DRAFT_CANCEL,
   ORDER_LINE_UPDATE,
-  SHIPPING_METHOD_UPDATE,
   ORDER_LINE_ADD,
   ORDER_DRAFT_UPDATE,
 } from "../../../graphql/Mutation";
@@ -61,6 +57,9 @@ import { AuthContext } from "../../../constant/AuthProvider";
 import { GetOrderSlots } from "../../../axiosServices/services";
 import { useTheme } from "../../../constant/ThemeContext";
 import { useStyle } from "./component/UseStyle";
+
+import useOrderShipping from "../../../hook/useOrderShipping";
+import { saveDraftAddress } from "../../../utils/saveDraftAddress";
 
 export default function OrderSummaryScreen({ navigation, route }) {
   const { theme } = useTheme();
@@ -75,7 +74,6 @@ export default function OrderSummaryScreen({ navigation, route }) {
   const animationRef = useRef(null);
   const aiPromptTextRef = useRef("");
   const promptInputRef = useRef(null);
-
   // State management
   const [isVisible, setIsVisible] = useState(false);
   const [customerVisible, setCustomerVisible] = useState(false);
@@ -102,8 +100,6 @@ export default function OrderSummaryScreen({ navigation, route }) {
   const [unmatchedModalVisible, setUnmatchedModalVisible] = useState(false);
   const [unmatchedItemsText, setUnmatchedItemsText] = useState("");
 
-  // NEW STATES FOR SHIPPING METHOD
-  const [selectedShippingMethod, setSelectedShippingMethod] = useState(null);
   const [shippingModalVisible, setShippingModalVisible] = useState(false);
 
   const [AIOrderPrompt] = useAiOrderPromptMutation();
@@ -119,29 +115,20 @@ export default function OrderSummaryScreen({ navigation, route }) {
   // GraphQL operations
   const [searchCustomers] = useLazyQuery(SEARCH_CUSTOMER_QUERY);
   const [singleCustomerAddresses] = useLazyQuery(CUSTOMER_ADDRESSES);
-  const [getShippingMethods] = useLazyQuery(GET_SHIPPING_METHODS);
   const [updateOrderDraft] = useMutation(ORDER_DRAFT_UPDATE);
   const [orderLineAddMutation] = useMutation(ORDER_LINE_ADD);
-  const [updateShippingMethod] = useMutation(SHIPPING_METHOD_UPDATE);
   const [updateOrderProduct] = useMutation(ORDER_LINE_UPDATE);
   const [orderDraftFinalize, { loading: isFinalizing }] =
     useMutation(ORDER_DRAFT_FINALIZE);
   const [fetchOrderDetails, { isLoading: fetchMetaDataLoading }] = useLazyQuery(
     ORDER_DETAILS_WITH_METADATA,
   );
+
   const [cancelOrderQuery, { isLoading: cancelLoading }] =
     useMutation(CANCEL_ORDER_QUERY);
   const [deleteOrderProduct] = useMutation(ORDER_LINE_DELETE);
   const [orderDraftCancel, { loading: isCancelling }] =
     useMutation(ORDER_DRAFT_CANCEL);
-
-  const { data: shippingMethodData } = useQuery(
-    CHECKOUT_SHIPPING_METHODS_QUERY,
-    {
-      variables: { channelSlug: CHANNEL },
-      fetchPolicy: "cache-and-network",
-    },
-  );
 
   const { data: initialData, error } = useQuery(PRODUCT_LIST_QUERY, {
     variables: { first: 50, channel: CHANNEL },
@@ -154,15 +141,10 @@ export default function OrderSummaryScreen({ navigation, route }) {
       onCompleted: (data) => setProductList(data?.products?.edges || []),
     });
 
-  // Order can be edited (change variant / qty / add / delete) ONLY until it is
-  // confirmed. New drafts are always editable; existing orders only while
-  // UNCONFIRMED. Once confirmed (UNFULFILLED, fulfilled, canceled...) it is locked.
   const canEditOrder = !cancellationOrder || orderStatus === "UNCONFIRMED";
 
   const formattedDate = selectedDate?.toLocaleDateString("en-CA");
   const isLoading = searchLoading || isCancelling;
-  const isUIBusy = localLoading || aiLoading || fetchMetaDataLoading;
-
   const orderLines = useMemo(
     () =>
       orderWithMetaData?.map((line) => ({
@@ -178,15 +160,25 @@ export default function OrderSummaryScreen({ navigation, route }) {
     [orderWithMetaData],
   );
 
-  // Set default shipping method when data loads
-  useEffect(() => {
-    const availableMethods =
-      shippingMethodData?.channel?.availableShippingMethodsPerCountry?.[0]
-        ?.shippingMethods;
-    if (availableMethods?.length > 0 && !selectedShippingMethod) {
-      setSelectedShippingMethod(availableMethods[0]);
-    }
-  }, [shippingMethodData, selectedShippingMethod]);
+  const {
+    selectedShippingMethod, shippingMethods, shippingSummary, shippingMessage,
+    isApplyingShipping, loadShippingMethods,
+  } = useOrderShipping({
+    orderId: order_id,
+    orderLines,
+    customer: selectedCustomerData,
+    paused: cancellationOrder || customerVisible || isVisible || aiLoading ||
+      isChangingVariant || localLoading,
+  });
+  const isUIBusy =
+    localLoading || aiLoading || fetchMetaDataLoading || isApplyingShipping;
+  const confirmDisabled = isFinalizing || isUIBusy || !shippingSummary;
+
+  const itemsSubtotal = useMemo(
+    () =>
+      orderLines.reduce((sum, line) => sum + line.amount * line.quantity, 0),
+    [orderLines],
+  );
 
   const updateQuantity = async (lineId, newQuantity) => {
     if (!canEditOrder) return toast.warning("Confirmed order can't be edited");
@@ -235,13 +227,14 @@ export default function OrderSummaryScreen({ navigation, route }) {
           setOrderWithMetaData(data?.order?.lines || []);
           setOrderStatus(data?.order?.status || "");
         } catch (err) {
+          if (!cancellationOrder) setOrderWithMetaData([]);
           toast.error("Failed to fetch order details");
         } finally {
           setLocalLoading(false);
         }
       }
     },
-    [order_id],
+    [order_id, cancellationOrder, fetchOrderDetails],
   );
 
   const changeVariant = useCallback(
@@ -339,29 +332,10 @@ export default function OrderSummaryScreen({ navigation, route }) {
   );
 
   const ConfirmOrder = useCallback(async () => {
-    if (isUIBusy) return;
+    if (confirmDisabled) return;
     try {
-      const shippingMethodId = selectedShippingMethod?.id ?? null;
-
-      if (!shippingMethodId) {
-        toast.error("Please select a shipping method first.");
-        return;
-      }
-
       await toast.promise(
         (async () => {
-          const shippingResponse = await updateShippingMethod({
-            variables: {
-              id: order_id,
-              input: { shippingMethod: shippingMethodId },
-            },
-          });
-
-          const shippingErrors =
-            shippingResponse?.data?.orderUpdateShipping?.errors ?? [];
-          if (shippingErrors.length > 0)
-            throw new Error(shippingErrors[0].message);
-
           const finalizeResponse = await orderDraftFinalize({
             variables: {
               id: order_id,
@@ -399,8 +373,7 @@ export default function OrderSummaryScreen({ navigation, route }) {
     formattedDate,
     selectedSlot,
     order_id,
-    selectedShippingMethod,
-    updateShippingMethod,
+    confirmDisabled,
     orderDraftFinalize,
     isUIBusy,
   ]);
@@ -514,60 +487,24 @@ export default function OrderSummaryScreen({ navigation, route }) {
 
           if (foundCustomers.length > 0) {
             const selectedCustomer = foundCustomers[0].node;
-            await updateOrderDraft({
-              variables: { id: order_id, input: { user: selectedCustomer.id } },
-            });
-
             const { data: customerAddressData } = await singleCustomerAddresses(
               {
                 variables: { id: selectedCustomer.id },
+                fetchPolicy: "network-only",
               },
             );
 
             const customerAddresses =
               customerAddressData?.user?.addresses || [];
 
-            if (customerAddresses.length > 0) {
-              let addressToUse = customerAddresses[0];
-
-              if (parsedCustomer.address_hint) {
-                const hint = parsedCustomer.address_hint.toLowerCase();
-                const matchedAddress = customerAddresses.find((a) =>
-                  a.streetAddress1?.toLowerCase().includes(hint),
-                );
-                if (matchedAddress) addressToUse = matchedAddress;
-              }
-
-              const payload = {
-                firstName: addressToUse.firstName,
-                lastName: addressToUse.lastName,
-                phone: addressToUse.phone,
-                streetAddress1: addressToUse.streetAddress1,
-                city: addressToUse.city,
-                postalCode: addressToUse.postalCode,
-                country: addressToUse.country.code,
-                countryArea: "Maharashtra",
-              };
-
-              await updateOrderDraft({
-                variables: {
-                  id: order_id,
-                  input: { billingAddress: payload, shippingAddress: payload },
-                },
-              });
-
-              // Automatically set selected shipping method if one exists
-              if (selectedShippingMethod?.id) {
-                await updateShippingMethod({
-                  variables: {
-                    id: order_id,
-                    input: { shippingMethod: selectedShippingMethod.id },
-                  },
-                });
-              }
-            }
-
-            setSelectedCustomerData(selectedCustomer);
+            const hint = parsedCustomer.address_hint?.toLowerCase();
+            const addressToUse = (hint && customerAddresses.find(address =>
+              address.streetAddress1?.toLowerCase().includes(hint),
+            )) || customerAddresses[0];
+            const saved = await saveDraftAddress(
+              updateOrderDraft, order_id, selectedCustomer, addressToUse,
+            );
+            setSelectedCustomerData(saved);
             toast.success(
               `Customer ${selectedCustomer.firstName} assigned automatically`,
             );
@@ -720,7 +657,7 @@ export default function OrderSummaryScreen({ navigation, route }) {
                   onUpdateQuantity={updateQuantity}
                   onChangeVariant={changeVariant}
                   isChangingVariant={isChangingVariant}
-                  isEditable={canEditOrder}
+                  isEditable={canEditOrder && !isApplyingShipping && !isFinalizing}
                   tableConfig={!cancellationOrder}
                 />
               </View>
@@ -824,13 +761,91 @@ export default function OrderSummaryScreen({ navigation, route }) {
                   />
                 </TouchableOpacity>
 
+                {orderLines.length > 0 && (
+                  <View
+                    style={{
+                      marginHorizontal: 16,
+                      marginBottom: 12,
+                      paddingVertical: 10,
+                      paddingHorizontal: 16,
+                      borderRadius: 8,
+                      borderWidth: 1,
+                      borderColor: theme.secondary,
+                    }}
+                  >
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        justifyContent: "space-between",
+                        paddingVertical: 4,
+                      }}
+                    >
+                      <Text style={{ color: theme.secondary }}>Items total</Text>
+                      <Text style={{ color: theme.text }}>
+                        ₹{(shippingSummary?.subtotal ?? itemsSubtotal).toFixed(2)}
+                      </Text>
+                    </View>
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        justifyContent: "space-between",
+                        paddingVertical: 4,
+                      }}
+                    >
+                      <Text style={{ color: theme.secondary, flex: 1, marginRight: 8 }}>
+                        Delivery charge
+                        {selectedShippingMethod?.name
+                          ? ` (${selectedShippingMethod.name})`
+                          : ""}
+                      </Text>
+                      <Text style={{ color: theme.text }}>
+                        {isApplyingShipping
+                          ? "..."
+                          : shippingSummary
+                            ? shippingSummary.shippingAmount > 0
+                              ? `₹${Number(shippingSummary.shippingAmount).toFixed(2)}`
+                              : "Free"
+                            : shippingMessage === "Select address" ? "Select address" : "—"}
+                      </Text>
+                    </View>
+                    {shippingMessage && shippingMessage !== "Select address" && (
+                      <View>
+                        <Text style={{ color: theme.error }}>{shippingMessage}</Text>
+                        <TouchableOpacity onPress={() => loadShippingMethods()}>
+                          <Text style={{ color: theme.text, paddingVertical: 10 }}>Retry delivery</Text>
+                        </TouchableOpacity>
+                      </View>
+                    )}
+                    {shippingSummary?.totalAmount != null &&
+                      !isApplyingShipping && (
+                        <View
+                          style={{
+                            flexDirection: "row",
+                            justifyContent: "space-between",
+                            paddingTop: 8,
+                            marginTop: 4,
+                            borderTopWidth: 1,
+                            borderTopColor: theme.secondary,
+                          }}
+                        >
+                          <Text style={{ color: theme.text, fontWeight: "bold" }}>
+                            Total
+                          </Text>
+                          <Text style={{ color: theme.text, fontWeight: "bold" }}>
+                            ₹{Number(shippingSummary.totalAmount).toFixed(2)}
+                          </Text>
+                        </View>
+                      )}
+                  </View>
+                )}
+
                 <TouchableOpacity
                   style={[
                     styles.confirmButton,
-                    (isFinalizing || isUIBusy) && { opacity: 0.6 },
+                    confirmDisabled && { opacity: 0.6 },
                   ]}
                   onPress={() => setConfirmOrderModalVisible(true)}
-                  disabled={isFinalizing || isUIBusy}
+                  disabled={confirmDisabled}
                 >
                   {isFinalizing || localLoading ? (
                     <ActivityIndicator color={theme.background} />
@@ -969,13 +984,13 @@ export default function OrderSummaryScreen({ navigation, route }) {
             style={{ maxHeight: 250 }}
             showsVerticalScrollIndicator={false}
           >
-            {shippingMethodData?.channel?.availableShippingMethodsPerCountry?.[0]?.shippingMethods?.map(
-              (method, index) => (
+            {shippingMethods.length > 0 ? (
+              shippingMethods.map((method) => (
                 <TouchableOpacity
-                  key={index}
-                  onPress={() => {
-                    setSelectedShippingMethod(method);
+                  key={method.id}
+                  onPress={async () => {
                     setShippingModalVisible(false);
+                    await loadShippingMethods(method);
                   }}
                   style={styles.slotItem}
                 >
@@ -987,10 +1002,13 @@ export default function OrderSummaryScreen({ navigation, route }) {
                     ]}
                   >
                     {method.name}
+                    {method.price?.amount != null
+                      ? ` - ₹${method.price.amount}`
+                      : ""}
                   </Text>
                 </TouchableOpacity>
-              ),
-            ) || (
+              ))
+            ) : (
               <Text
                 style={{
                   color: theme.secondary,
@@ -998,7 +1016,7 @@ export default function OrderSummaryScreen({ navigation, route }) {
                   textAlign: "center",
                 }}
               >
-                No shipping methods available for this region.
+                {shippingMessage || "Select a customer address first to see shipping methods."}
               </Text>
             )}
           </ScrollView>

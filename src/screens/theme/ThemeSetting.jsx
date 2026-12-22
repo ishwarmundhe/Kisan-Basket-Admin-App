@@ -1,82 +1,57 @@
-// screens/ThemeSettings.js
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
-import { useTheme } from '../../constant/ThemeContext';
-const ThemeSettings = () => {
-  const { theme, currentTheme, toggleTheme, themes } = useTheme();
+import React from "react";
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import Ionicons from "react-native-vector-icons/Ionicons";
+import { useTheme } from "../../constant/ThemeContext";
 
- 
+const options = [
+  { value: "light", label: "Light", icon: "sunny-outline" },
+  { value: "dark", label: "Dark", icon: "moon-outline" },
+  { value: "auto", label: "Auto", icon: "phone-portrait-outline" },
+];
+
+export default function ThemeSettings() {
+  const { theme, themeMode, currentTheme, toggleTheme } = useTheme();
+  const dark = currentTheme === "dark";
+  const accent = dark ? "#86EFAC" : "#166534";
+
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
-      <ScrollView>
-        <Text style={[styles.title, { color: theme.text }]}>Choose Theme</Text>
-        
-        {Object.keys(themes).map((themeKey) => (
-          <TouchableOpacity
-            key={themeKey}
-            style={[
-              styles.themeOption,
-              { 
-                backgroundColor: themes[themeKey].primary,
-                borderColor: currentTheme === themeKey ? theme.primary : theme.border,
-                borderWidth: currentTheme === themeKey ? 2 : 1,
-              }
-            ]}
-            onPress={() => toggleTheme(themeKey)}
-          >
-            <View style={styles.themePreview}>
-              <View style={[styles.colorBox, { backgroundColor: themes[themeKey].primary }]} />
-              <View style={[styles.colorBox, { backgroundColor: themes[themeKey].background }]} />
-              <View style={[styles.colorBox, { backgroundColor: themes[themeKey].text }]} />
-            </View>
-            <Text style={[styles.themeName, { color: theme.text }]}>
-              {themes[themeKey].name.charAt(0).toUpperCase() + themes[themeKey].name.slice(1)}
-              {currentTheme === themeKey && ' ✓'}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
+    <View style={styles.section}>
+      <Text style={[styles.title, { color: theme.text }]}>Appearance</Text>
+      <View style={[styles.row, { borderColor: theme.border, backgroundColor: theme.primary }]}>
+        {options.map(({ value, label, icon }) => {
+          const selected = themeMode === value;
+          const color = selected ? accent : theme.secondary;
+          return (
+            <TouchableOpacity
+              key={value}
+              accessibilityRole="radio"
+              accessibilityLabel={label}
+              accessibilityState={{ checked: selected }}
+              onPress={() => toggleTheme(value)}
+              style={[
+                styles.option,
+                selected && { backgroundColor: dark ? "#123D30" : "#DCFCE7" },
+              ]}
+            >
+              <Ionicons name={icon} size={21} color={color} />
+              <Text style={{ color, fontWeight: selected ? "700" : "500" }}>{label}</Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+      <Text style={[styles.hint, { color: theme.secondary }]}>
+        {themeMode === "auto"
+          ? `Following your phone’s appearance (${dark ? "Dark" : "Light"})`
+          : "Choose Auto to follow your phone’s appearance."}
+      </Text>
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 16,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 20,
-    textAlign: 'center',
-  },
-  themeOption: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 16,
-    borderRadius: 8,
-    marginBottom: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  themePreview: {
-    flexDirection: 'row',
-    marginRight: 12,
-  },
-  colorBox: {
-    width: 20,
-    height: 20,
-    borderRadius: 4,
-    marginRight: 4,
-  },
-  themeName: {
-    fontSize: 16,
-    fontWeight: '500',
-  },
+  section: { marginHorizontal: 16, marginBottom: 22 },
+  title: { fontSize: 18, fontWeight: "600", marginBottom: 10 },
+  row: { flexDirection: "row", borderWidth: 1, borderRadius: 16, padding: 4 },
+  option: { flex: 1, alignItems: "center", paddingVertical: 12, gap: 6, borderRadius: 12 },
+  hint: { fontSize: 13, marginTop: 8 },
 });
-
-export default ThemeSettings;

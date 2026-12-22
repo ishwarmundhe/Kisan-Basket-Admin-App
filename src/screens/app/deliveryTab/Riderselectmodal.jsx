@@ -192,7 +192,6 @@ const RiderSelectModal = ({
               <TouchableOpacity
                 style={[
                   styles.confirmBtn,
-                  !selectedRider && styles.confirmBtnDisabled,
                   {
                     backgroundColor: selectedRider
                       ? theme.textSecondary
@@ -202,7 +201,7 @@ const RiderSelectModal = ({
                 onPress={handleConfirm}
                 disabled={!selectedRider}
               >
-                <Text style={styles.confirmText}>
+                <Text style={[styles.confirmText, { color: selectedRider ? theme.background : theme.secondary }]}>
                   {showReasonInput ? "Reassign" : "Confirm"}
                 </Text>
               </TouchableOpacity>
@@ -366,6 +365,7 @@ const useStyles = (theme) =>
           alignItems: "center",
         },
         checkMark: {
+          color: theme.background,
           fontSize: 12,
           fontWeight: "700",
         },
@@ -416,9 +416,6 @@ const useStyles = (theme) =>
           paddingVertical: 14,
           borderRadius: 12,
           alignItems: "center",
-        },
-        confirmBtnDisabled: {
-          opacity: 0.5,
         },
         confirmText: {
           fontSize: 15,

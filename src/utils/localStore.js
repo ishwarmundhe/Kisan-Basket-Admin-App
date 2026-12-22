@@ -64,15 +64,15 @@ export const localStore = {
   },
   clear: async () => {
     try {
-      await AsyncStorage.clear();
-      // toast.success("Local storage cleared");
+      const keys = await AsyncStorage.getAllKeys();
+      await AsyncStorage.multiRemove(keys.filter(key => key !== "theme"));
     } catch (err) {
       toast.error("Failed to clear local storage", err);
     }
   },
   setTheme: async (theme) => {
     try {
-      AsyncStorage.setItem("theme", theme);
+      await AsyncStorage.setItem("theme", theme);
     } catch (err) {
       toast.error("theme set error");
     }

@@ -1,8 +1,8 @@
 import React, { useContext, useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import ScreenLayout from "../ScreenLayout";
+import { ScrollView, View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import ThemeSettings from "../../theme/ThemeSetting";
 import { AuthContext } from "../../../constant/AuthProvider";
-import { Button, Dialog, Portal, PaperProvider, Divider } from "react-native-paper";
+import { Button, Dialog, Portal, Divider } from "react-native-paper";
 import { useTheme } from "../../../constant/ThemeContext";
 import Ionicons from "react-native-vector-icons/Ionicons";
 
@@ -60,7 +60,7 @@ const SettingsScreen = ({ navigation }) => {
   };
 
   return (
-    <PaperProvider>
+    <>
       <Portal>
         <Dialog visible={visible} onDismiss={hideDialog} style={styles.dialog}>
           <Dialog.Title style={{ color: theme.text }}>Log Out</Dialog.Title>
@@ -83,7 +83,8 @@ const SettingsScreen = ({ navigation }) => {
         </Dialog>
       </Portal>
 
-      <ScreenLayout style={styles.container}>
+      <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 48 }} contentInsetAdjustmentBehavior="automatic">
+        <ThemeSettings />
         <View
           style={{
             borderRadius: 12,
@@ -199,8 +200,8 @@ const SettingsScreen = ({ navigation }) => {
           <Divider style={{ backgroundColor: theme.border }} />
         </View>
 
-      </ScreenLayout>
-    </PaperProvider>
+      </ScrollView>
+    </>
   );
 };
 

@@ -58,7 +58,14 @@ const STATUS_COLORS = {
   CANCELED: colors.CANCELED,
   UNCONFIRMED: colors.UNCONFIRMED,
   UNFULFILLED: colors.UNFULFILLED,
-  DEFAULT: colors.WHITE,
+};
+
+const LIGHT_STATUS_COLORS = {
+  CANCELED: "#991B1B",
+  UNCONFIRMED: "#92400E",
+  UNFULFILLED: "#166534",
+  PARTIALLY_FULFILLED: "#1E40AF",
+  FULFILLED: "#065F46",
 };
 
 let persistedSelectedDate = new Date();
@@ -118,7 +125,7 @@ const useStyle = (theme) =>
           lineHeight: 22,
         },
         cardText: {
-          color: theme.secondary,
+          color: theme.name === "light" ? "#334155" : theme.secondary,
           fontSize: 14,
           marginBottom: 4,
         },
@@ -128,10 +135,10 @@ const useStyle = (theme) =>
         },
         deliveryText: {
           marginTop: 8,
-          color: theme.deliveryDate,
+          color: theme.name === "light" ? "#14532D" : theme.deliveryDate,
           fontWeight: "600",
           fontSize: 13,
-          backgroundColor: `${theme.deliveryDate}15`,
+          backgroundColor: theme.name === "light" ? "#DCFCE7" : `${theme.deliveryDate}15`,
           alignSelf: "flex-start",
           paddingHorizontal: 8,
           paddingVertical: 2,
@@ -255,18 +262,17 @@ const useStyle = (theme) =>
           justifyContent: "center",
           minWidth: 80,
         },
-        confirmBtn: { backgroundColor: "#059669", borderWidth: 0 },
+        confirmBtn: { backgroundColor: theme.name === "light" ? "#047857" : "#059669", borderWidth: 0 },
         fulfillBtn: { backgroundColor: "#2563eb", borderWidth: 0 },
-        paidBtn: { backgroundColor: "#d97706", borderWidth: 0 },
+        paidBtn: { backgroundColor: theme.name === "light" ? "#B45309" : "#d97706", borderWidth: 0 },
         orderPaid: {
           borderWidth: 1,
           borderColor: "#88E788",
           backgroundColor: "#ecfcec",
         },
-        orderPaidText:{
-          color:'#0000',
+        orderPaidText: {
+          color: "#166534",
           fontWeight: "600",
-
         },
         btnText: {
           color: "#FFFFFF",
@@ -364,7 +370,7 @@ const useStyle = (theme) =>
           alignItems: "flex-end",
         },
         unpaidBadge: {
-          backgroundColor: "rgba(239, 68, 68, 0.15)",
+          backgroundColor: theme.name === "light" ? "#FEE2E2" : "rgba(239, 68, 68, 0.15)",
           paddingHorizontal: 4,
           paddingVertical: 4,
           borderRadius: 4,
@@ -373,7 +379,7 @@ const useStyle = (theme) =>
           marginBottom: 8,
         },
         unpaidBadgeText: {
-          color: theme.error || "#ef4444",
+          color: theme.name === "light" ? "#991B1B" : theme.error,
           fontSize: 10,
           fontWeight: "700",
           textTransform: "uppercase",
@@ -473,34 +479,36 @@ const OrderItem = React.memo(
         matchesCategory(l, "malai"),
     );
 
+    const isLight = theme.name === "light";
+    const statusColors = isLight ? LIGHT_STATUS_COLORS : STATUS_COLORS;
     let dynamicCardStyle = {
-      backgroundColor: "#18181b",
+      backgroundColor: isLight ? "#F8FAFC" : theme.cardBackground,
       borderColor: theme.border,
     };
 
     if (hasOil) {
       dynamicCardStyle = {
-        backgroundColor: "rgba(234, 179, 8, 0.15)",
+        backgroundColor: isLight ? "#FFFBEB" : "rgba(234, 179, 8, 0.15)",
         borderColor: "#eab308",
       };
     } else if (hasAtta) {
       dynamicCardStyle = {
-        backgroundColor: "rgba(249, 115, 22, 0.15)",
+        backgroundColor: isLight ? "#FFF7ED" : "rgba(249, 115, 22, 0.15)",
         borderColor: "#f97316",
       };
     } else if (hasSpices) {
       dynamicCardStyle = {
-        backgroundColor: "rgba(239, 68, 68, 0.15)",
+        backgroundColor: isLight ? "#FEF2F2" : "rgba(239, 68, 68, 0.15)",
         borderColor: "#ef4444",
       };
     } else if (hasPulses) {
       dynamicCardStyle = {
-        backgroundColor: "rgba(16, 185, 129, 0.15)",
+        backgroundColor: isLight ? "#ECFDF5" : "rgba(16, 185, 129, 0.15)",
         borderColor: "#10b981",
       };
     } else if (hasPaneer) {
       dynamicCardStyle = {
-        backgroundColor: "rgba(6, 182, 212, 0.15)",
+        backgroundColor: isLight ? "#ECFEFF" : "rgba(6, 182, 212, 0.15)",
         borderColor: "#06b6d4",
       };
     }
@@ -510,7 +518,7 @@ const OrderItem = React.memo(
       styles.card,
       dynamicCardStyle,
       isCanceled && {
-        opacity: 0.4,
+        opacity: isLight ? 1 : 0.4,
         borderColor: theme.border,
         backgroundColor: theme.primary,
       },
@@ -556,7 +564,7 @@ const OrderItem = React.memo(
                 <Text
                   style={{
                     color:
-                      STATUS_COLORS[order?.status] || STATUS_COLORS.DEFAULT,
+                      statusColors[order?.status] ?? theme.text,
                     fontWeight: "700",
                   }}
                 >
@@ -580,12 +588,12 @@ const OrderItem = React.memo(
               }
             >
               {invoiceLoadder && selectedOrderId === order.id ? (
-                <ActivityIndicator size="small" color={colors.WHITE} />
+                <ActivityIndicator size="small" color={theme.text} />
               ) : (
                 <Ionicons
                   name="share-social-outline"
                   size={20}
-                  color={colors.WHITE}
+                  color={theme.text}
                 />
               )}
             </TouchableOpacity>
@@ -715,7 +723,7 @@ export default function ProductSelectionScreen({ navigation }) {
   ] = useLazyQuery(ORDER_LIST_QUERY);
 
 
-  const { data: channelsData, loading: channelsLoading } =
+  const { data: channelsData, loading: channelsLoading, error: channelsError } =
     useQuery(GET_CHANNELS);
 
   const { data: monthlyOrdersData, refetch: refetchMonthlyData } = useQuery(
@@ -1021,8 +1029,21 @@ export default function ProductSelectionScreen({ navigation }) {
   );
 
   const orderDraftCreateHandler = useCallback(() => {
+    if (channelsLoading || draftOrderLoading) return;
+    if (channelsError) {
+      toast.error("Unable to load channels.");
+      return;
+    }
+    const channels = channelsData?.publicChannels;
+    if (!channels?.length) {
+      toast.error("No channels available.");
+      return;
+    }
+    if (channels.length === 1) {
+      return handleChannelSelect(channels[0].id);
+    }
     setShowChannelModal(true);
-  }, []);
+  }, [channelsData, channelsLoading, channelsError, draftOrderLoading, handleChannelSelect]);
 
   const handleDraftSelect = useCallback(
     (draftId) => {
@@ -1248,10 +1269,10 @@ export default function ProductSelectionScreen({ navigation }) {
             <TouchableOpacity
               style={styles.createButton}
               onPress={orderDraftCreateHandler}
-              disabled={draftOrderLoading}
+              disabled={draftOrderLoading || channelsLoading}
             >
               <Text style={styles.createButtonText}>
-                {draftOrderLoading ? "Creating..." : "Create Order"}
+                {draftOrderLoading ? "Creating..." : channelsLoading ? "Loading..." : "Create Order"}
               </Text>
             </TouchableOpacity>
           </View>

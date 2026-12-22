@@ -215,6 +215,9 @@ const OrderTable = ({
 }) => {
   const { theme } = useTheme();
 
+  const cellText = [styles.cellText, { color: theme.text }];
+  const mutedIcon = theme.name === "light" ? "#94A3B8" : "#71717A";
+
   const [pickerState, setPickerState] = useState({
     visible: false,
     lineId: null,
@@ -254,7 +257,7 @@ const OrderTable = ({
 
   return (
     <>
-      <View style={[styles.tableWrapper, { borderColor: theme.border }]}>
+      <View style={[styles.tableWrapper, { borderColor: theme.border, backgroundColor: theme.background }]}>
         <ScrollView horizontal contentContainerStyle={styles.horizontalScroll}>
           <ScrollView
             nestedScrollEnabled={true}
@@ -271,7 +274,7 @@ const OrderTable = ({
                     key={col.key}
                     style={{ width: col.width, justifyContent: col.align }}
                   >
-                    <Text style={styles.headerText}>{col.label}</Text>
+                    <Text style={[styles.headerText, { color: theme.heading }]}>{col.label}</Text>
                   </DataTable.Title>
                 ))}
               </DataTable.Header>
@@ -306,7 +309,7 @@ const OrderTable = ({
                           width: TABLE_COLUMNS[0].width,
                           justifyContent: TABLE_COLUMNS[0].align,
                         }}
-                        textStyle={styles.cellText}
+                        textStyle={cellText}
                       >
                         {index + 1}
                       </DataTable.Cell>
@@ -317,7 +320,7 @@ const OrderTable = ({
                           width: TABLE_COLUMNS[1].width,
                           justifyContent: TABLE_COLUMNS[1].align,
                         }}
-                        textStyle={styles.cellText}
+                        textStyle={cellText}
                       >
                         {item.productName}
                       </DataTable.Cell>
@@ -369,7 +372,7 @@ const OrderTable = ({
                             )}
                           </TouchableOpacity>
                         ) : (
-                          <Text style={styles.cellText}>
+                          <Text style={cellText}>
                             {item.variantName}
                           </Text>
                         )}
@@ -396,12 +399,12 @@ const OrderTable = ({
                                 size={22}
                                 color={
                                   item.quantity <= 1 || isChangingVariant
-                                    ? "#ccc"
-                                    : "#ff6b6b"
+                                    ? mutedIcon
+                                    : theme.error
                                 }
                               />
                             </TouchableOpacity>
-                            <Text style={styles.qtyText}>{item.quantity}</Text>
+                            <Text style={[styles.qtyText, { color: theme.text }]}>{item.quantity}</Text>
                             <TouchableOpacity
                               style={styles.qtyBtn}
                               onPress={() =>
@@ -412,12 +415,12 @@ const OrderTable = ({
                               <Ionicons
                                 name="add-circle"
                                 size={22}
-                                color={isChangingVariant ? "#ccc" : "#4caf50"}
+                                color={isChangingVariant ? mutedIcon : theme.deliveryDate}
                               />
                             </TouchableOpacity>
                           </View>
                         ) : (
-                          <Text style={styles.cellText}>{item.quantity}</Text>
+                          <Text style={cellText}>{item.quantity}</Text>
                         )}
                       </DataTable.Cell>
 
@@ -427,7 +430,7 @@ const OrderTable = ({
                           width: TABLE_COLUMNS[4].width,
                           justifyContent: TABLE_COLUMNS[4].align,
                         }}
-                        textStyle={styles.cellText}
+                        textStyle={cellText}
                       >
                         {item.amount}
                       </DataTable.Cell>
@@ -438,7 +441,7 @@ const OrderTable = ({
                           width: TABLE_COLUMNS[5].width,
                           justifyContent: TABLE_COLUMNS[5].align,
                         }}
-                        textStyle={styles.cellText}
+                        textStyle={cellText}
                       >
                         {total}
                       </DataTable.Cell>
@@ -459,8 +462,8 @@ const OrderTable = ({
                             size={20}
                             color={
                               isEditable && !isChangingVariant
-                                ? "#ff6b6b"
-                                : "#0015"
+                                ? theme.error
+                                : mutedIcon
                             }
                           />
                         </TouchableOpacity>
@@ -500,9 +503,9 @@ const styles = StyleSheet.create({
   },
 
   header: {},
-  headerText: { color: "#ffff", fontWeight: "bold", fontSize: 13 },
+  headerText: { fontWeight: "bold", fontSize: 13 },
   row: { borderBottomWidth: 1 },
-  cellText: { color: "#ffff", fontSize: 13 },
+  cellText: { fontSize: 13 },
 
   tableContainer: {
     paddingBottom: 20,
@@ -517,7 +520,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   qtyBtn: { padding: 4 },
-  qtyText: { color: "#ffff", fontWeight: "600", fontSize: 14 },
+  qtyText: { fontWeight: "600", fontSize: 14 },
 
   variantChip: {
     flexDirection: "row",

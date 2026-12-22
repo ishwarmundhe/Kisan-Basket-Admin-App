@@ -468,7 +468,7 @@ const OrdersTab = ({ date }) => {
                   onPress={() => openSingleAssign(item)}
                   disabled={isSubmitting}
                 >
-                  <Text style={{ color: "#000", fontWeight: "600" }}>
+                  <Text style={{ color: theme.background, fontWeight: "600" }}>
                     Assign Rider
                   </Text>
                 </TouchableOpacity>
@@ -560,7 +560,7 @@ const OrdersTab = ({ date }) => {
 
       {selectedIds.size > 0 && (
         <View
-          style={[styles.bulkBar, { backgroundColor: theme.backgroundColor }]}
+          style={[styles.bulkBar, { backgroundColor: theme.primary }]}
         >
           <Text style={styles.bulkCount}>{selectedIds.size} selected</Text>
           <View style={styles.bulkActions}>
@@ -571,12 +571,12 @@ const OrdersTab = ({ date }) => {
               <Text style={styles.bulkClearText}>Clear</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={[styles.bulkAssignBtn, { backgroundColor: "#0000" }]}
+              style={[styles.bulkAssignBtn, { backgroundColor: theme.textSecondary }]}
               onPress={openBulkAssign}
               disabled={isSubmitting}
             >
               <Text
-                style={[styles.bulkAssignText, { color: theme.textSecondary }]}
+                style={[styles.bulkAssignText, { color: theme.background }]}
               >
                 Assign All
               </Text>
@@ -699,7 +699,7 @@ const OrdersTab = ({ date }) => {
                 ]}
                 onPress={handleConfirmAssignment}
               >
-                <Text style={[styles.feeBtnText, { color: "#000" }]}>
+                <Text style={[styles.feeBtnText, { color: theme.background }]}>
                   Confirm
                 </Text>
               </TouchableOpacity>
@@ -992,9 +992,9 @@ const OrdersTab = ({ date }) => {
                   disabled={isRegistering}
                 >
                   {isRegistering ? (
-                    <ActivityIndicator color="#000" />
+                    <ActivityIndicator color={theme.background} />
                   ) : (
-                    <Text style={[styles.feeBtnText, { color: "#000" }]}>
+                    <Text style={[styles.feeBtnText, { color: theme.background }]}>
                       Register Person
                     </Text>
                   )}
@@ -1064,7 +1064,7 @@ const OrdersTab = ({ date }) => {
                 ]}
                 onPress={handleShareCredentials}
               >
-                <Text style={[styles.feeBtnText, { color: "#000" }]}>
+                <Text style={[styles.feeBtnText, { color: theme.background }]}>
                   Share Details
                 </Text>
               </TouchableOpacity>
@@ -1233,7 +1233,7 @@ const useStyles = (theme) =>
           borderRadius: 10,
           marginTop: 4,
         },
-        retryText: { color: "#000", fontWeight: "700" },
+        retryText: { color: theme.background, fontWeight: "700" },
 
         bulkBar: {
           flexDirection: "row",
@@ -1242,10 +1242,10 @@ const useStyles = (theme) =>
           paddingHorizontal: 16,
           paddingVertical: 12,
         },
-        bulkCount: { color: "#fff", fontWeight: "700", fontSize: 15 },
+        bulkCount: { color: theme.text, fontWeight: "700", fontSize: 15 },
         bulkActions: { flexDirection: "row", alignItems: "center", gap: 10 },
         bulkClearBtn: { paddingHorizontal: 12, paddingVertical: 6 },
-        bulkClearText: { color: "rgba(255,255,255,0.7)", fontSize: 13 },
+        bulkClearText: { color: theme.secondary, fontSize: 13 },
         bulkAssignBtn: {
           paddingHorizontal: 16,
           paddingVertical: 8,
@@ -1311,7 +1311,7 @@ const useStyles = (theme) =>
           backgroundColor: theme.secondary,
           borderColor: theme.secondary,
         },
-        checkboxMark: { fontSize: 13, fontWeight: "700" },
+        checkboxMark: { color: theme.background, fontSize: 13, fontWeight: "700" },
 
         orderContent: { flex: 1 },
         row: {

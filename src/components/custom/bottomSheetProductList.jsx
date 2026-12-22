@@ -21,7 +21,6 @@ import { ORDER_DETAILS_WITH_METADATA } from "../../graphql/Query";
 import { toast } from "sonner-native";
 import ScreenLayout from "../../screens/app/ScreenLayout";
 import { debounce } from "lodash";
-import { colors } from "../../constant/Colors";
 import { useTheme } from "../../constant/ThemeContext";
 import { filterAvailableProducts } from "../../utils/Stock";
 
@@ -364,7 +363,7 @@ const BottomSheetProductListContent = ({
                     color={theme.text}
                   />
                   <View style={{ flex: 1, marginLeft: 10 }}>
-                    <Text style={{ color: colors.HEADING_COLOR }}>
+                    <Text style={{ color: theme.text }}>
                       {variant.name}
                     </Text>
                   </View>

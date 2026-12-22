@@ -1,3 +1,4 @@
+import { saveDraftAddress } from "../../utils/saveDraftAddress";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   View,
@@ -15,13 +16,9 @@ import { debounce } from "lodash";
 import ScreenLayout from "../../screens/app/ScreenLayout";
 import {
   SEARCH_CUSTOMER_QUERY,
-  GET_SHIPPING_METHODS,
   CUSTOMER_ADDRESSES,
 } from "../../graphql/Query";
-import {
-  SHIPPING_METHOD_UPDATE,
-  ORDER_DRAFT_UPDATE,
-} from "../../graphql/Mutation";
+import { ORDER_DRAFT_UPDATE } from "../../graphql/Mutation";
 import { useTheme } from "../../constant/ThemeContext";
 
 const useStyle = (theme) => {
@@ -129,9 +126,7 @@ const CustomerList = ({
       error: searchCustomerError,
     },
   ] = useLazyQuery(SEARCH_CUSTOMER_QUERY);
-  const [getShippingMethods] = useLazyQuery(GET_SHIPPING_METHODS);
   const [singleCustomerAddresses] = useLazyQuery(CUSTOMER_ADDRESSES);
-  const [shippingMethodUpdate] = useMutation(SHIPPING_METHOD_UPDATE);
   const [updateOrderDraft] = useMutation(ORDER_DRAFT_UPDATE);
 
   const searchCustomerResults = searchCustomerData?.search?.edges ?? [];
@@ -168,52 +163,23 @@ const CustomerList = ({
     (customer) => {
       Keyboard.dismiss();
       setSelectedCustomer(customer);
-      customerPersonalInfo(customer);
     },
-    [customerPersonalInfo],
+    [],
   );
 
   const handleCustomerSelection = async () => {
     if (!selectedCustomer?.id || !order_id) return;
     setLoading(true);
     try {
-      await updateOrderDraft({
-        variables: { id: order_id, input: { user: selectedCustomer.id } },
-      });
-      const { data: customerData } = await singleCustomerAddresses({
+      const { data, error } = await singleCustomerAddresses({
         variables: { id: selectedCustomer.id },
+        fetchPolicy: "network-only",
       });
-      const customerAddresses = customerData?.user?.addresses || [];
-
-      if (customerAddresses.length > 0) {
-        const address = customerAddresses[0];
-        const payload = {
-          firstName: address.firstName,
-          lastName: address.lastName,
-          phone: address.phone,
-          streetAddress1: address.streetAddress1,
-          city: address.city,
-          postalCode: address.postalCode,
-          country: address.country.code,
-          countryArea: "Maharashtra",
-        };
-        await updateOrderDraft({
-          variables: {
-            id: order_id,
-            input: { billingAddress: payload, shippingAddress: payload },
-          },
-        });
-
-        const { data: sData } = await getShippingMethods({
-          variables: { id: order_id },
-        });
-        const sMethodId = sData?.order?.shippingMethods?.[0]?.id;
-        if (sMethodId)
-          await shippingMethodUpdate({
-            variables: { id: order_id, input: { shippingMethod: sMethodId } },
-          });
-      }
-
+      if (error) throw error;
+      const saved = await saveDraftAddress(
+        updateOrderDraft, order_id, selectedCustomer, data?.user?.addresses?.[0],
+      );
+      customerPersonalInfo(saved);
       toast.success("Customer selected");
       CancelBottomSheet();
     } catch (error) {
@@ -295,7 +261,7 @@ const CustomerList = ({
       />
 
       <View style={styles.footer}>
-        <TouchableOpacity style={styles.backButton} onPress={CancelBottomSheet}>
+        <TouchableOpacity style={styles.backButton} disabled={loading} onPress={CancelBottomSheet}>
           <Text style={styles.backButtonText}>Cancel</Text>
         </TouchableOpacity>
         <TouchableOpacity

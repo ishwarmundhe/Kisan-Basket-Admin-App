@@ -1,6 +1,8 @@
 import React from "react";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Dimensions, TouchableOpacity } from "react-native";
+import { BottomTabBar, createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { useTheme } from "../constant/ThemeContext";
 
@@ -14,26 +16,119 @@ import DeliveryMainScreen from "../screens/app/deliveryTab/Deliverymainscreen";
 
 const Tab = createBottomTabNavigator();
 
+const isIOS = Platform.OS === "ios";
+
+const TabStateContext = React.createContext(null);
+const bottomPadding = inset => (isIOS ? inset : Math.max(inset, 8));
+
+const renderTabBar = props => (
+  <TabStateContext.Provider value={props.state}>
+    <BottomTabBar {...props} />
+  </TabStateContext.Provider>
+);
+
+const LiquidHighlight = () => {
+  const { index, routes } = React.useContext(TabStateContext);
+  const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
+  const side = Math.max(insets.left, insets.right);
+  const slot = useSharedValue(0);
+  const head = useSharedValue(index);
+  const tail = useSharedValue(index);
+
+  React.useEffect(() => {
+    // The leading edge pulls ahead while the trailing edge catches up.
+    head.value = withTiming(index, {
+      duration: 360,
+      easing: Easing.out(Easing.cubic),
+    });
+    tail.value = withTiming(index, {
+      duration: 460,
+      easing: Easing.inOut(Easing.cubic),
+    });
+  }, [index, head, tail]);
+
+  const motion = useAnimatedStyle(() => {
+    const stretch = Math.abs(head.value - tail.value);
+    return {
+      start: Math.min(head.value, tail.value) * slot.value + 2,
+      width: Math.max(0, (1 + stretch) * slot.value - 4),
+      transform: [{ scaleY: 1 - Math.min(stretch, 1) * 0.28 }],
+    };
+  });
+
+  return (
+    <View
+      pointerEvents="none"
+      onLayout={({ nativeEvent }) => {
+        slot.value = nativeEvent.layout.width / routes.length;
+      }}
+      style={{
+        ...StyleSheet.absoluteFillObject,
+        top: 4,
+        bottom: bottomPadding(insets.bottom),
+        left: side,
+        right: side,
+      }}
+    >
+      <Animated.View
+        style={[
+          {
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            borderRadius: 24,
+            backgroundColor: theme.name === "dark" ? "#123D30" : "#DCFCE7",
+          },
+          motion,
+        ]}
+      />
+    </View>
+  );
+};
+
+const renderHighlight = () => <LiquidHighlight />;
+
+const renderTabLabel = ({ color, children, focused }) => (
+  <Text
+    numberOfLines={2}
+    adjustsFontSizeToFit
+    minimumFontScale={0.8}
+    style={{
+      color,
+      fontSize: 12,
+      fontWeight: focused ? "700" : "500",
+      lineHeight: 15,
+      height: 30,
+      textAlign: "center",
+    }}
+  >
+    {children}
+  </Text>
+);
+
 const BottomTabs = () => {
+  const insets = useSafeAreaInsets();
   const { theme } = useTheme();
 
   return (
     <Tab.Navigator
+      tabBar={renderTabBar}
       screenOptions={({ route }) => ({
         headerStyle: { backgroundColor: theme.background },
-        headerTintColor: "#fff",
+        headerTintColor: theme.text,
         tabBarStyle: {
           backgroundColor: theme.primary,
-          paddingBottom: 10,
-          height: 60,
+          height: 66 + bottomPadding(insets.bottom),
+          paddingTop: 4,
+          paddingBottom: bottomPadding(insets.bottom),
+          borderTopColor: theme.border,
         },
-        tabBarActiveTintColor: "#FFFFFF",
-        tabBarInactiveTintColor: "#C8E6C9",
-        tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: "600",
-          marginBottom: 4,
-        },
+        tabBarBackground: renderHighlight,
+        tabBarLabelPosition: "below-icon",
+        tabBarLabel: renderTabLabel,
+        tabBarActiveTintColor: theme.name === "dark" ? "#86EFAC" : "#166534",
+        tabBarInactiveTintColor: theme.name === "dark" ? "#A1A1AA" : "#52525B",
         tabBarIcon: ({ focused, color }) => {
           let iconName;
           if (route.name === "Home") {
@@ -64,7 +159,7 @@ const BottomTabs = () => {
               onPress={() => navigation.navigate("Settings")}
               style={{ marginRight: 16 }}
             >
-              <Ionicons name="settings-outline" size={26} color="#fff" />
+              <Ionicons name="settings-outline" size={26} color={theme.text} />
             </TouchableOpacity>
           ),
         })}

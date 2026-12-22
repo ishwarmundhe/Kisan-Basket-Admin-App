@@ -5,7 +5,6 @@ import {
   TouchableOpacity,
   StyleSheet,
   SafeAreaView,
-  StatusBar,
 } from "react-native";
 import OrdersTab from "./tabs/Orderstab";
 import RidersTab from "./tabs/Riderstab";
@@ -26,7 +25,6 @@ const DeliveryMainScreen = () => {
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: theme.background }]}
     >
-      <StatusBar barStyle="light-content" />
 
       <View style={[styles.tabBar, { borderBottomColor: theme.border }]}>
         {TABS.map((tab) => {

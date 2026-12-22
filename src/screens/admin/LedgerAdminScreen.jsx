@@ -4,7 +4,6 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  StatusBar,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../../constant/ThemeContext"; // Adjust path if needed
@@ -49,7 +48,6 @@ export default function LedgerAdminScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={theme.primary} />
 
       {/* Tab Bar */}
       <View style={styles.tabContainer}>

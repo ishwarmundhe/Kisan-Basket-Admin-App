@@ -239,6 +239,7 @@ export const SHIPPING_METHOD_UPDATE = gql`
           }
         }
         shippingMethodName
+        subtotal { gross { amount } }
         shippingPrice {
           gross {
             amount
