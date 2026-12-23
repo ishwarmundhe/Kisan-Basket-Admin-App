@@ -81,7 +81,7 @@ const useStyle = (theme) =>
           marginTop: 12,
           paddingHorizontal: 16,
           paddingVertical: 10,
-          borderRadius: 8,
+          borderRadius: 12,
           backgroundColor: theme.textSecondary,
         },
         retryText: { color: theme.background, fontWeight: "700" },

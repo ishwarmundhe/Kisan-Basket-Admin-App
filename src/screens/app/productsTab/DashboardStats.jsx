@@ -16,7 +16,7 @@ const useStyle = (theme) => {
     () =>
       StyleSheet.create({
         container: {
-          marginBottom: 8,
+          marginBottom: 6,
         },
         statsContainer: {
           flexDirection: "row",
@@ -29,12 +29,18 @@ const useStyle = (theme) => {
           backgroundColor: theme.primary,
           borderColor: theme.border,
           borderWidth: 1,
-          borderRadius: 8,
+          borderRadius: 14,
           padding: 8,
         },
+        overview: {
+          backgroundColor: "#07563F",
+          borderColor: "#07563F",
+        },
+        overviewLabel: { color: "#C6F4D7" },
+        overviewValue: { color: "#FFFFFF", fontSize: 22 },
         selectedCard: {
-          borderColor: theme.text,
-          backgroundColor: "rgba(255,255,255,0.08)",
+          borderColor: theme.accent,
+          backgroundColor: theme.accentSurface,
           borderWidth: 1.5,
         },
         cardExtra: {
@@ -64,13 +70,13 @@ const useStyle = (theme) => {
         cyanIcon: { backgroundColor: "rgba(6, 182, 212, 0.15)" },
         label: {
           color: theme.secondary,
-          fontSize: 10,
+          fontSize: 11,
           fontWeight: "500",
           textAlign: "center",
         },
         value: {
           color: theme.heading,
-          fontSize: 16,
+          fontSize: 19,
           fontWeight: "700",
           textAlign: "center",
         },
@@ -136,16 +142,16 @@ const DashboardStats = ({
       <View style={styles.statsContainer}>
         {/* ROW 1 (Always Visible) */}
         <TouchableOpacity
-          style={[styles.card, activeFilter === "All" && styles.selectedCard]}
+          style={[styles.card, activeFilter === "All" && styles.overview]}
           activeOpacity={0.7}
           onPress={toggleExpand}
         >
           <View style={styles.cardContent}>
             <View style={[styles.iconContainer, styles.purpleIcon]}>
-              <Icon name="calendar" size={16} color="#a855f7" />
+              <Icon name="calendar" size={16} color={activeFilter === "All" ? "#C6F4D7" : theme.accent} />
             </View>
-            <Text style={styles.label}>Today (All)</Text>
-            <Text style={styles.value}>{todaysOrderCount}</Text>
+            <Text style={[styles.label, activeFilter === "All" && styles.overviewLabel]}>Today (All)</Text>
+            <Text style={[styles.value, activeFilter === "All" && styles.overviewValue]}>{todaysOrderCount}</Text>
           </View>
         </TouchableOpacity>
 

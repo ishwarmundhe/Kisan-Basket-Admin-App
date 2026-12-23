@@ -4,57 +4,53 @@ import { localStore } from "../utils/localStore";
 
 export const ThemeContext = createContext();
 
-// Shadcn-like Color Palette (Zinc Variant)
+// Shared surfaces and paired foregrounds for the admin screens.
 export const themes = {
   dark: {
     name: "dark",
-    // Base Layout
-    background: "#09090b", // Zinc 950 (Deep Black/Background)
-    primary: "#18181b", // Zinc 900 (Card Background/Surface)
-
-    // Text & Content
-    text: "#fafafa", // Zinc 50 (Main Text)
-    heading: "#ffffff", // Pure White
-    secondary: "#a1a1aa", // Zinc 400 (Muted Text)
-
-    // Actions & Borders
-    border: "#27272a", // Zinc 800 (Subtle Borders)
-    textSecondary: "#fafafa", // Zinc 50 (Primary Button Background - Inverted)
-    shareButtonColor: "#27272a", // Zinc 800 (Secondary Button)
-
-    // Status / Functional
-    deliveryDate: "#4ade80", // Green-400 (Success/Info)
-    logOutBackground: "#ef4444", // Red-500 (Destructive)
-    error: "#ef4444",
-    success: "#22c55e",
-
-    // Fallbacks/Extras
-    cardBackground: "#18181b",
+    background: "#101A17",
+    primary: "#1C2A25",
+    cardBackground: "#1C2A25",
+    heading: "#F5FAF7",
+    text: "#F2F7F4",
+    secondary: "#B6C9C1",
+    border: "#364B42",
+    textSecondary: "#A6EFBD",
+    shareButtonColor: "#164633",
+    deliveryDate: "#98EBBC",
+    success: "#98EBBC",
+    logOutBackground: "#FDA4A4",
+    error: "#FDA4A4",
+    info: "#AECBFF",
+    warning: "#FFD085",
+    warningSurface: "#503A20",
+    dangerSurface: "#49272B",
+    accentSurface: "#164633",
+    accent: "#A6EFBD",
+    onAccent: "#113326",
   },
   light: {
     name: "light",
-    // Base Layout
-    background: "#ffffff", // Pure White
-    primary: "#ffffff", // White (Card Background)
-
-    // Text & Content
-    text: "#09090b", // Zinc 950 (Main Text)
-    heading: "#09090b", // Zinc 900
-    secondary: "#09090b", // Zinc 500 (Muted Text)
-
-    // Actions & Borders
-    border: "#e4e4e7", // Zinc 200 (Borders)
-    textSecondary: "#18181b", // Zinc 900 (Primary Button Background)
-    shareButtonColor: "#f4f4f5", // Zinc 100 (Secondary Button)
-
-    // Status / Functional
-    deliveryDate: "#16a34a", // Green-600
-    logOutBackground: "#dc2626", // Red-600
-    error: "#dc2626",
-    success: "#16a34a",
-
-    // Fallbacks/Extras
-    cardBackground: "#ffffff",
+    background: "#F6F8F5",
+    primary: "#FFFFFF",
+    cardBackground: "#FFFFFF",
+    heading: "#102D23",
+    text: "#162E26",
+    secondary: "#52685F",
+    border: "#DCE6DF",
+    textSecondary: "#096447",
+    shareButtonColor: "#E1F3E7",
+    deliveryDate: "#096447",
+    success: "#096447",
+    logOutBackground: "#A63333",
+    error: "#A63333",
+    info: "#1E4D99",
+    warning: "#854400",
+    warningSurface: "#FFF0D6",
+    dangerSurface: "#FDE8E8",
+    accentSurface: "#E1F3E7",
+    accent: "#096447",
+    onAccent: "#FFFFFF",
   },
 };
 
@@ -65,9 +61,10 @@ export const ThemeProvider = ({ children }) => {
   const [themeMode, setThemeMode] = useState(null);
 
   useEffect(() => {
-    localStore.getCurrentTheme().then(saved => {
-      setThemeMode(validMode(saved) ? saved : "auto");
-    });
+    localStore.getCurrentTheme().then(
+      saved => setThemeMode(validMode(saved) ? saved : "auto"),
+      () => setThemeMode("auto"),
+    );
   }, []);
 
   const toggleTheme = mode => {

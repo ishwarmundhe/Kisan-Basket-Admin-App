@@ -37,7 +37,7 @@ const useStyle = (theme) =>
         search: {
           height: 42,
           paddingHorizontal: 12,
-          borderRadius: 10,
+          borderRadius: 12,
           borderWidth: 1,
           borderColor: theme.border,
           backgroundColor: theme.primary,
@@ -64,7 +64,7 @@ const useStyle = (theme) =>
           marginTop: 12,
           paddingHorizontal: 16,
           paddingVertical: 10,
-          borderRadius: 8,
+          borderRadius: 12,
           backgroundColor: theme.textSecondary,
         },
         retryText: { color: theme.background, fontWeight: "700" },
@@ -100,7 +100,8 @@ const WhatsAppChatListScreen = ({ navigation }) => {
 
   const [markRead] = useMutation(MARK_WHATSAPP_CONVERSATION_READ);
 
-  const conversations = data?.whatsAppConversations ?? [];
+  const accessDenied = /MANAGE_WHATSAPP_(CHAT|CAMPAIGN)\b/.test(error?.message ?? "");
+  const conversations = accessDenied ? [] : data?.whatsAppConversations ?? [];
   // networkStatus 4 = refetch; avoids the full-screen loader flashing on polls.
   const isInitialLoading = loading && conversations.length === 0;
   const isRefreshing = networkStatus === 4;
@@ -150,7 +151,14 @@ const WhatsAppChatListScreen = ({ navigation }) => {
     if (error && conversations.length === 0) {
       return (
         <View style={styles.center}>
-          <ErrorMessage errorMessage={error} />
+          {accessDenied ? (
+            <Text style={styles.emptyText}>
+              WhatsApp Live Chat access is required. Ask your Saleor admin to grant
+              MANAGE_WHATSAPP_CHAT to your staff account, then retry.
+            </Text>
+          ) : (
+            <ErrorMessage errorMessage={error} />
+          )}
           <TouchableOpacity style={styles.retryBtn} onPress={() => refetch()}>
             <Text style={styles.retryText}>Retry</Text>
           </TouchableOpacity>

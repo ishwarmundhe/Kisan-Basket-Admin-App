@@ -37,8 +37,8 @@ const Login = ({ navigation }) => {
         },
         logoContainer: {
           alignItems: "center",
-          marginTop: 60,
-          marginBottom: 40,
+          marginTop: 36,
+          marginBottom: 24,
         },
         headerContainer: {
           marginBottom: 32,
@@ -134,7 +134,7 @@ const Login = ({ navigation }) => {
   };
 
   return (
-    <ScreenLayout>
+    <ScreenLayout edges={["top", "bottom", "left", "right"]}>
       <KeyboardAwareScrollView
         bottomOffset={100}
         keyboardShouldPersistTaps="handled"
@@ -146,8 +146,8 @@ const Login = ({ navigation }) => {
         </View>
 
         <View style={styles.headerContainer}>
-          <Text style={styles.title}>Welcome Back</Text>
-          <Text style={styles.subtitle}>Sign in to your account</Text>
+          <Text style={styles.title}>Welcome back</Text>
+          <Text style={styles.subtitle}>Sign in to Kisan Basket Admin</Text>
         </View>
 
         <Text style={styles.inputLabel}>Email or Username</Text>

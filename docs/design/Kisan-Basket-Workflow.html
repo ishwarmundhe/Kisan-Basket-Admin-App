@@ -1,0 +1,195 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kisan Basket · Admin workflow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182f28;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#eef1eb}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;padding:0;text-align:left}button:hover{filter:brightness(.93);text-decoration:underline;text-underline-offset:3px}svg{width:19px;height:19px;vertical-align:middle;flex-shrink:0}header,.flex,.line,.brand,.tools,nav,.tags,.cta,.side button,.metric,.top,.status,.note{display:flex;align-items:center;gap:10px}header{padding:15px 3%;justify-content:space-between;background:#fff;border-bottom:1px solid #dfe5df;position:sticky;top:0;z-index:4}.brand{font-size:18px;letter-spacing:-.6px;font-weight:750}.logo,.tile{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;flex-shrink:0}.logo{background:#095d47;color:#daff93}.brand small{font-size:11px;letter-spacing:1px;color:#557168;border-left:1px solid #ddd;padding:4px 12px}.tools button,.pill{padding:9px 13px;border:1px solid #d6ded8;border-radius:20px;font-size:12px;font-weight:600}.tools button.active{background:#183e33;color:white}.tools svg{width:15px;margin-right:5px}
+main{display:grid;grid-template-columns:205px 1fr;max-width:1660px;margin:auto}.side{padding:34px 14px;position:sticky;top:70px;height:calc(100vh - 70px);overflow:auto}.side button{padding:12px 10px;width:100%;border-radius:10px;font-size:13px;margin-bottom:3px;font-weight:550}.side button.active{background:#d7e8d9;color:#07583e}.side small{margin-left:auto}.eyebrow,.side label{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;font-weight:750;color:#507267}.side label{display:block;margin:0 10px 17px}section{min-width:0;padding:32px 3% 60px;background:radial-gradient(#d3dad3 .85px,transparent .9px) 0 0/17px 17px}h1{font-size:clamp(26px,3vw,40px);letter-spacing:-1.4px;margin:8px 0}p{line-height:1.55;color:#50645e;margin:6px 0 18px;max-width:780px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,304px),1fr));gap:30px 18px;align-items:start}.frame{width:100%;max-width:375px;justify-self:center;min-width:0}.cap{font-weight:650;font-size:13px;display:flex;align-items:center;gap:10px;margin:10px 4px;width:97%}.cap span{color:#547269;font-size:11px}.cap svg{margin-left:auto;width:15px}.phone{--bg:#f6f8f5;--card:white;--line:#e5eae4;--ink:#162e26;--sub:#586e65;--mint:#e1f3e7;--green:#096447;--amber:#894700;--sand:#fff0d6;background:var(--bg);color:var(--ink);height:685px;border:5px solid #172b25;border-radius:34px;box-shadow:0 10px 24px #24352915;display:flex;flex-direction:column;overflow:hidden;position:relative;font-size:13px}.dark .phone{--bg:#101a17;--card:#1c2a25;--line:#304139;--ink:#f2f7f4;--sub:#b6c9c1;--mint:#164633;--green:#98ebbc;--amber:#ffd085;--sand:#503a20}.status,.top,nav,footer{background:var(--card);flex-shrink:0}.status{justify-content:space-between;padding:11px 21px 4px;font-size:11px;font-weight:bold}.status svg{width:15px;height:15px}.top{padding:12px 14px 14px;border-bottom:1px solid var(--line);font-weight:720;letter-spacing:-.55px;font-size:20px}.top button{padding:4px}.grow{flex:1;min-width:0}.body{overflow:auto;padding:14px;flex:1;scrollbar-width:thin}.body>*{margin-bottom:11px}.hero{position:relative;background:linear-gradient(115deg,#074d3b,#107354);color:white;padding:17px;border-radius:18px;overflow:hidden}.hero>svg{position:absolute;right:-13px;top:-15px;width:128px;height:128px;opacity:.13;transform:rotate(-18deg)}.hero b{display:block;font-size:29px;letter-spacing:-1px;margin:6px 0}.hero small{color:#d0f8dc}.metric{border-top:1px solid #ffffff40;padding-top:11px;margin-top:12px;justify-content:space-between;font-size:12px}.line{width:100%;background:var(--card);border:1px solid var(--line);padding:12px 10px;border-radius:14px;line-height:1.32}.line strong{font-size:13px}.line small,.sub{display:block;color:var(--sub);font-size:11.5px;margin-top:4px;line-height:1.45}.line em{font-size:12px;font-weight:650;font-style:normal;text-align:right}.line>svg{width:15px;color:var(--sub)}.tile,.pill{color:var(--green);background:var(--mint)}.warn .tile,.warn em,.warn .pill{background:var(--sand);color:var(--amber)}.warn em{font-size:10px;padding:5px;border-radius:7px}.pill{padding:6px 9px;font-size:11px;border:none}.tags{gap:6px;flex-wrap:wrap}.tags button{padding:8px 10px;border-radius:9px;font-size:12px;background:var(--card);border:1px solid var(--line)}.tags .on{color:var(--green);background:var(--mint);font-weight:650;border-color:var(--green)}.note{background:var(--mint);color:var(--green);padding:12px;border-radius:12px;font-size:12px;line-height:1.45}.note.warn{background:var(--sand);color:var(--amber)}.label{font-size:11px;font-weight:650;color:var(--sub);margin-top:16px;letter-spacing:.35px}.sum{padding:13px;background:var(--card);border:1px solid var(--line);border-radius:14px}.sum div{display:flex;justify-content:space-between;line-height:2}.sum div:last-child{border-top:1px dashed var(--line);padding-top:6px;margin-top:6px;font-size:16px;font-weight:700}.sum div:nth-child(2){color:var(--green)}footer{padding:10px 13px;border-top:1px solid var(--line)}.cta{width:100%;border-radius:13px;background:#096447;color:white;min-height:43px;justify-content:center;font-weight:650}.dark .cta{background:#a6efbd;color:#113326}.cta:disabled{background:var(--line);color:var(--sub);cursor:default}.cta.red{background:#a63333;color:white}nav{padding:7px 4px 14px;justify-content:space-around;gap:1px;border-top:1px solid var(--line)}nav button{text-align:center;font-size:10px;flex:1;color:var(--sub);padding:6px 0;border-radius:14px}nav svg{display:block;margin:0 auto 4px}nav .on{background:var(--mint);color:var(--green);font-weight:700}.phone:after{content:"";width:95px;height:4px;background:var(--ink);border-radius:10px;position:absolute;bottom:5px;left:50%;transform:translateX(-50%)}.bubble{background:var(--card);border-radius:16px 16px 16px 3px;padding:13px;width:85%;line-height:1.5}.mine{margin-left:auto;background:var(--mint);border-radius:16px 16px 3px 16px}.bars{display:flex;align-items:end;height:100px;gap:9px;padding:10px;background:var(--card);border-radius:14px}.bars i{flex:1;background:var(--green);border-radius:5px}.focus .grid{grid-template-columns:1fr}.focus .phone{height:min(760px,80vh)}.focus section{padding-top:12px}.focus .intro{display:none}.focus .frame{max-width:380px}.foot{font-size:12px;color:#53685d;margin-top:25px}
+@media(max-width:850px){main{display:block}.side{display:flex;overflow:auto;height:auto;position:static;padding:8px}.side button{width:auto;white-space:nowrap}.side label,.brand small,.side small{display:none}section{padding:15px 4%}.tools{gap:4px}.tools button{padding:7px}.brand{font-size:15px}.brand .logo{width:27px;height:27px}.tools svg{display:none}.focus .phone{height:calc(100dvh - 171px);min-height:500px}}
+</style>
+<header><div class="brand"><div class="logo" id="logo"></div>Kisan Basket <small>ADMIN / DESIGN REVIEW</small></div><div class="tools" id="tools"></div></header>
+<main><aside class="side" id="side"></aside><section id="canvas"></section></main>
+<script>
+const icons={"leaf":"<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","list":"<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>","wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","book":"<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/>","bike":"<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>","grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","store":"<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>","box":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","basket":"<path d=\"m15 11-1 9\"/><path d=\"m19 11-4-7\"/><path d=\"M2 11h20\"/><path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\"/><path d=\"M4.5 15.5h15\"/><path d=\"m5 11 4-7\"/><path d=\"m9 11 1 9\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","clock":"<path d=\"M12 6v6l4 2\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","chart":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","edit":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","share":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","minus":"<path d=\"M5 12h14\"/>","settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","chat":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>","check":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M15 18H9\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>","spark":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","sliders":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","refresh":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","phone":"<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>","pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","back":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","next":"<path d=\"m9 18 6-6-6-6\"/>","expand":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","wifi":"<path d=\"M12 20h.01\"/><path d=\"M2 8.82a15 15 0 0 1 20 0\"/><path d=\"M5 12.859a10 10 0 0 1 14 0\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/>","battery":"<path d=\"M10 10v4\"/><path d=\"M14 10v4\"/><path d=\"M22 14v-4\"/><path d=\"M6 10v4\"/><rect x=\"2\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>"};
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';
+const groups=[],pages={};let g;
+function group(name,symbol,copy){g={name,symbol,copy,ids:[]};groups.push(g)}
+function page(id,title,rows,action='',target='',tab='home'){pages[id]={id,title,rows,action,target,tab,g};g.ids.push(id)}
+const a='Maple Court · A-502', n='Meera Patil', items='basket|Fresh atta|1 kg × 2|₹240|edit', homeTabs='~Today:home|All orders:orders|Drafts:drafts', delivery='~Orders:delivery|Riders:riders|COD:cod',ledger='~Summary:expense|Entries:entries|Types:types|Categories:categories';
+group('Daily overview','house','Start with the day’s workload. Tap an order to review it, or open the grid for customer, stock and chat tools.');
+page('home','Today',[
+'@Tuesday, 22 Dec · Pune|₹12,460|36 orders|12 to pack|8 in transit',
+homeTabs,'#Needs attention','!clock|'+a+'|#1048 · Meera · ₹270|Confirm|details',
+'basket|Green Park · B-201|#1047 · Nisha · 5 items|₹425|pack',
+'bike|Lake View · C-104|#1046 · Ravi · 3 items|₹365|delivery',
+'grid|Quick tools|Products, customers, chat||tools'],'Create order','draft');
+page('details','Order #1048',['@Awaiting confirmation|₹270|2 items|Cash on delivery','user|'+n+'|'+a+' · Pune||customer',items,'truck|23 Dec · 7–9 am|Magarpatta|₹30|slot','$240|30|270','share|Share invoice|Available after confirmation','x|Cancel order|Review before cancelling||cancel'],'Confirm order','confirmed');
+page('tools','Quick tools',['#Manage','users|Customers|Search or create a profile||customers','box|Products & stock|Variants, inventory and pricing||products','chat|WhatsApp|2 conversations||chat','chart|Performance|Orders and fulfilment||performance','#Account','settings|Settings|Appearance and profile||settings','user|My profile|Pune admin||profile'],'Back to today','home');
+group('Create order','basket','A single Pune channel opens the draft directly. Add products, choose a saved address, then check the delivery fee and final total before confirming.');
+page('draft','New order',['+Pune channel selected automatically','@Draft #1051|₹0|0 items|Not confirmed','basket|Add products|Search by name or variant||pick','spark|Paste order with AI|Review the match before adding||ai','user|Select address|Add products first','!truck|Delivery charge|Select address|—'],'Add products','pick');
+page('pick','Add products',['search|Search products|Atta, vegetables, dairy…','#Fresh atta · In stock','check|1 kg|Selected · ₹120 each|₹120|cart','box|5 kg|In stock|₹550','#Dairy','box|Paneer · 200 g|In stock|₹80','+Sample selection includes two 1 kg packs.'],'Add 2 packs · ₹240','cart');
+page('cart','Review items',[items,'plus|Add another product|Browse available stock||pick','user|Select address|Choose a customer||customers','!truck|Delivery charge|Select address|—','?Choose a saved address to calculate delivery.'],'Select address','customers');
+page('review','Review order',[items,'user|'+n+'|'+a+' · Pune||customers','clock|23 Dec · 7–9 am|Change delivery slot||slot','truck|Delivery charges|Auto-selected|₹30|rates','$240|30|270','+Free delivery from ₹299. Add ₹59 more.'],'Confirm order · ₹270','confirm');
+page('confirm','Confirm order?',['@Draft order · Pune|₹270|23 Dec|7–9 am','user|'+n+'|'+a,'basket|Fresh atta|1 kg × 2|₹240','$240|30|270','?Check the address and delivery amount before confirming.','edit|Return to draft|||review'],'Yes, confirm order','confirmed');
+page('confirmed','Order confirmed',['+Order confirmed. Ready for packing.','@Order · Meera Patil|₹270|2 packs|Cash on delivery','box|Open packing list|||pack','share|Share invoice|Preview invoice||receipt'],'Assign delivery','delivery');
+page('receipt','Order invoice',['@Kisan Basket · Pune|₹270|Meera Patil|Cash on delivery','basket|Fresh atta|1 kg × 2|₹240','$240|30|270'],'Back to today','home');
+group('Draft options','sliders','Compare the ₹30 charge with free delivery at ₹299. Staff delivery requires a manual choice. A failed quote blocks confirmation.');
+page('edit','Edit item',['@Fresh atta|₹120 / kg|Available|Pune stock','#Variant','check|1 kg|Selected|₹120|review','box|5 kg|Available|₹550','#Quantity','minus|Reduce to 1 pack|||single','plus|Increase to 3 packs|||free','x|Remove item|||draft'],'Keep 2 packs','review');
+page('single','One pack',['basket|Fresh atta|1 kg × 1|₹120|edit','user|'+n+'|'+a+'||customers','$120|30|150','+Delivery recalculated for 1 pack.'],'Review quantity','edit');
+page('free','Free delivery',['basket|Fresh atta|1 kg × 3|₹360|edit','user|'+n+'|'+a+'||customers','truck|Free delivery|Minimum ₹299|Free','$360|0|360','minus|Reduce to 2 packs|Recalculate delivery||review'],'Confirm order · ₹360','freeDone');
+page('freeDone','Order confirmed',['+Confirmed with free delivery.','@Meera Patil|₹360|3 packs|23 Dec','$360|0|360'],'Back to today','home');
+page('rates','Delivery method',['@Items subtotal|₹240|Pune|Magarpatta','check|Delivery charges|Automatic · up to ₹299|₹30|review','user|Free delivery (Staff)|Manual selection only|₹0|staff','+Standard free delivery starts at ₹299.','!alert|Preview missing rates|||blocked'],'Keep ₹30 delivery','review');
+page('staff','Staff override',[items,'user|'+n+'|'+a,'truck|Staff delivery|Manually selected|Free|rates','$240|0|240','?Staff override applies only while eligible.'],'Confirm staff order · ₹240','staffDone');
+page('staffDone','Staff order saved',['+Confirmed with staff delivery.','$240|0|240'],'Back to today','home');
+page('blocked','Delivery unavailable',[items,'user|'+n+'|'+a+'||customers','?No eligible rates. Check the zone, channel, warehouse and stock.','truck|Delivery charge|Unavailable|—','refresh|Retry delivery|Recheck order rates||review'],'Confirm order');
+page('slot','Delivery slot',['#Delivery date','check|Wednesday, 23 Dec|Tomorrow','#Available slots','check|7–9 am|Selected||review','clock|9–11 am|Example alternative','clock|5–7 pm|Example alternative'],'Keep morning slot','review');
+page('ai','AI order',['spark|Order from message|Paste a customer request','>Two packs of 1 kg atta for Meera, tomorrow morning. Add my usual mix.','#Review matches',items,'!alert|Usual mix|No exact match|Review|unmatched'],'Review unmatched item','unmatched');
+page('unmatched','Unmatched items',['?One item needs a decision before adding the order.','search|Usual mix|Find a replacement||pick','check|Fresh atta|Matched · 2 packs|₹240'],'Skip unmatched item','review');
+page('channel','Choose channel',['+Only shown when multiple channels are available.','check|Pune|Magarpatta||draft','store|Second channel|Illustrative option'],'Continue with Pune','draft');
+group('Order history','list','Find past orders, resume drafts, fulfil a packed order or review a cancellation. Destructive actions have a separate confirmation step.');
+const hist=(id,t,r,b,l)=>page(id,t,r,b,l,'orders');
+hist('orders','All orders',['search|Search order or customer|Name, phone or order number',homeTabs,'#22 Dec · 36 orders','!clock|#1048 · Meera|Confirm order|₹270|details','basket|#1047 · Nisha|Ready to pack|₹425|pack','check|#1045 · Samir|Paid and fulfilled|₹310|invoice','sliders|Filter orders|||filters'],'Create order','draft');
+hist('drafts','Drafts',[homeTabs,'edit|Draft #1051|Meera · 2 packs|₹240|review','edit|Draft #1050|Address missing|₹240|cart'],'New draft','draft');
+hist('filters','Filter orders',['#Order status','check|All statuses|||orders','clock|Unconfirmed|||details','check|Fulfilled|||invoice','#Payment','wallet|Payment pending|||pay'],'Show all orders','orders');
+hist('pack','Fulfil order',['@Green Park · B-201|₹425|#1047|Nisha Rao','#Packing list','check|Fresh atta|1 kg × 2|₹240','check|Paneer|200 g × 2|₹160','check|Coriander|1 bunch|₹25','+All 5 items packed.'],'Mark fulfilled','delivery');
+hist('cancel','Cancel order?',['?Cancel order #1048 only if it should no longer be fulfilled.','user|'+n+'|'+a+'|₹270','back|Keep order|||details'],'Cancel order','cancelled');
+hist('cancelled','Order cancelled',['+Cancellation preview complete. No live order was changed.'],'All orders','orders');
+hist('invoice','Invoice',['@Kisan Basket · Pune|₹310|#1045|Paid','user|Samir Shah|Garden View · A-10','basket|Fresh produce|4 items|₹310','$310|0|310','share|Share PDF|Sample invoice preview'],'All orders','orders');
+group('Payments','wallet','Review unpaid orders, check collection details and explicitly confirm the payment.');
+const pay=(id,t,r,b,l)=>page(id,t,r,b,l,'pay');
+pay('pay','Payments',['@Pending collection|₹635|2 orders|22 Dec','search|Search customers|Name or phone','!wallet|Meera Patil|#1048 · Cash|₹270|collect','!wallet|Ravi Kale|#1046 · Cash|₹365|cod','chat|Send a reminder|||thread'],'Review ₹270 payment','collect');
+pay('collect','Mark as paid?',['@Order #1048|₹270|Cash|Meera Patil','$240|30|270','?Confirm only after receiving the full amount.','back|Keep pending|||pay'],'Confirm payment','paid');
+pay('paid','Payment received',['+Order #1048 marked paid.','@Received|₹270|Cash|Meera Patil','wallet|Remaining balance|Ravi · #1046|₹365|cod'],'Back to today','home');
+group('Dispatch','bike','Assign one rider or select several orders for a single trip. Separate rider approval from dispatch and deposit verification.');
+const d=(id,t,r,b,l)=>page(id,t,r,b,l,'delivery');
+d('delivery','Delivery',[delivery,'@22 Dec · Morning|12 deliveries|3 unassigned|9 assigned','!bike|#1047 · Green Park|5 items · ₹425|Assign|assign','!bike|#1048 · Maple Court|2 packs · ₹270|Assign|assign','user|#1046 · Lake View|Arun · In transit|Edit|reassign','check|Select multiple orders|||bulk'],'Assign rider','assign');
+d('assign','Assign rider',['#Morning delivery · Magarpatta','search|Find a rider|Name or mobile','check|Arun Desai|Magarpatta · 3 stops|Selected','bike|Neha Joshi|Magarpatta · 5 stops','wallet|Delivery fee|Per trip|₹25','plus|Register a rider|||register'],'Confirm assignment','assigned');
+d('assigned','Rider assigned',['+Assignment saved in this preview.','bike|Arun Desai|Morning route · Magarpatta','edit|Change rider|||reassign'],'Back to delivery','delivery');
+d('reassign','Reassign rider',['user|Current rider|Arun Desai','check|New rider|Neha Joshi','#Reason','edit|Route change|Customer requested a later slot'],'Reassign to Neha','delivery');
+d('bulk','Bulk assignment',['check|Green Park|#1047|₹425','check|Maple Court|#1048|₹270','bike|Arun Desai|2 stops · Morning route','wallet|Fee per order|₹25 × 2|₹50'],'Assign both to Arun','assigned');
+d('riders','Riders',[delivery,'#Pending approval','!user|Asha More|New rider|Review|approve','#Active riders','bike|Arun Desai|3 stops|Active|assign','bike|Neha Joshi|5 stops|Active|reassign'],'Register rider','register');
+d('register','Register rider',['#Personal details','user|Full name|Asha More','phone|Mobile number|••••• 01024','store|Channel|Pune','box|Warehouse|Magarpatta'],'Review registration','approve');
+d('approve','Review rider',['user|Asha More|••••• 01024','check|Channel|Pune','check|Warehouse|Magarpatta','?Approval allows delivery assignments.','x|Reject application|||reject'],'Approve rider','riders');
+d('reject','Reject application?',['user|Asha More|Pune · Magarpatta','back|Return to review|||approve'],'Reject rider','riders');
+d('cod','Cash deposits',[delivery,'@Pending verification|₹365|1 deposit|22 Dec','!wallet|Arun Desai|#1046 · Cash|₹365|verify','check|Neha Joshi|Verified earlier|₹820'],'Verify deposit','verify');
+d('verify','Verify deposit',['user|Arun Desai|22 Dec · Morning','wallet|Cash collected|Order #1046|₹365','check|Cash deposited|Office receipt|₹365','+Difference ₹0'],'Confirm ₹365 received','delivery');
+group('Expense & ledger','book','Move from the daily balance to individual entries, categories and entry types.');
+const e=(id,t,r,b,l)=>page(id,t,r,b,l,'expense');
+e('expense','Expense',[ledger,'@December · Net balance|₹9,240|In ₹12,460|Out ₹3,220','%35,57,40,82,65,90,74','#Recent entries','bike|Delivery fees|Transport|−₹650|entries','box|Packaging|Supplies|−₹340|entries'],'New entry','entry');
+e('entries','Entries',[ledger,'search|Search ledger|Category or note','bike|Delivery fees|22 Dec|−₹650|entry','box|Packaging|22 Dec|−₹340','wallet|Sales|22 Dec|+₹12,460'],'Add entry','entry');
+e('entry','Expense entry',['@Amount|₹650|Expense|22 Dec','book|Type|Expense||types','bike|Category|Transport||categories','edit|Note|Morning delivery fees'],'Save entry','entries');
+e('types','Entry types',[ledger,'wallet|Income|Money received','book|Expense|Money spent','plus|New type|Create a ledger type||newType'],'Back to summary','expense');
+e('categories','Categories',[ledger,'bike|Transport|Delivery fees','box|Supplies|Packaging','plus|New category|||newCategory'],'Back to summary','expense');
+e('newType','New type',['edit|Type name|Refund','wallet|Direction|Outgoing'],'Save type','types');
+e('newCategory','New category',['edit|Category name|Fuel','book|Entry type|Expense'],'Save category','categories');
+group('Customers','users','Search existing profiles or create a customer. Show the saved address before calculating delivery.');
+page('customers','Customers',['search|Find a customer|Name, mobile or apartment','user|'+n+'|'+a+'||customer','user|Nisha Rao|Green Park · B-201','plus|Create customer|||createCustomer'],'Use Meera’s address','review');
+page('customer','Customer profile',['@Meera Patil|Maple Court|A-502|Pune','phone|Mobile|••••• 01047','pin|Saved address|Magarpatta, Pune · 411028 · IN','chat|WhatsApp conversation|||thread','list|Order history|||orders'],'Use this address','review');
+page('createCustomer','New customer',['user|Full name|Meera Patil','phone|Mobile|••••• 01047','pin|Street and apartment|Maple Court · A-502','store|City and PIN|Pune · 411028','check|State and country|Maharashtra · IN'],'Save customer','customer');
+group('Products & stock','box','Keep selling price, purchase cost and available stock distinct. Open the product before editing a variant.');
+page('products','Products',['search|Search catalogue|Name or SKU','box|Fresh atta|2 variants|₹120+|product','box|Paneer|200 g|₹80|stockDetail','store|Manage stock|||stock','wallet|Purchase prices|||cost'],'Manage stock','stock');
+page('product','Fresh atta',['@Whole wheat|2 variants|Pune|Active','box|1 kg|SKU AT-01|₹120|price','box|5 kg|SKU AT-05|₹550','store|Stock by warehouse|||stock'],'Edit 1 kg price','price');
+page('price','Variant price',['box|Fresh atta · 1 kg|SKU AT-01','store|Channel|Pune','wallet|Selling price|₹120 per pack','+Purchase cost stays unchanged.'],'Save price','product');
+page('cost','Purchase prices',['store|Magarpatta|22 Dec','edit|Fresh atta · 1 kg|Cost per pack|₹92','edit|Paneer · 200 g|Cost per pack|₹65'],'Save costs','products');
+page('stock','Stock management',['@Magarpatta|82 products|6 low stock|2 sold out','!box|Paneer · 200 g|Low stock|4 left|stockDetail','box|Fresh atta · 1 kg|Available|46 left|product'],'Review low stock','stockDetail');
+page('stockDetail','Stock details',['@Paneer · 200 g|4 available|6 on hand|2 allocated','store|Warehouse|Magarpatta','edit|Stock on hand|6 packs'],'Save stock','stock');
+group('WhatsApp','chat','Move between a conversation, its customer details, media and approved templates.');
+page('chat','WhatsApp',['search|Search conversations|Name or mobile','chat|Meera Patil|Can I add atta?|10:42|thread','chat|Ravi Kale|Thank you|09:18'],'Open conversation','thread');
+page('thread','Meera Patil',['user|Customer details|Maple Court · Pune||context','<Can I add atta to my order?','>Of course. Which pack size?','<Two packs of 1 kg please.','image|Order photo|View attachment||media','list|Approved templates|||templates','edit|Message|Type a reply…'],'Review AI draft','ai');
+page('context','Customer details',['user|Meera Patil|••••• 01047','pin|Maple Court · A-502|Pune','users|Open customer profile|||customer'],'Return to chat','thread');
+page('media','Media viewer',['@Attachment preview|Order photo|Image|10:42','image|Sample attachment|Two 1 kg packs of atta'],'Back to chat','thread');
+page('templates','Templates',['check|Order update|Approved','>Your order has been confirmed. We’ll let you know when it leaves the store.'],'Use template','thread');
+group('Account & insights','settings','Review sign-in, profile and appearance preferences. Use the theme control above the board to compare every screen.');
+page('login','Sign in',['@Kisan Basket|Welcome back|Admin|Pune','user|Email or username|admin@example.com','lock|Password|••••••••'],'Continue','home');
+page('settings','Settings',['#Appearance','~Light:light|Dark:dark|Auto:auto','+Auto follows the device appearance.','user|Profile|||profile','grid|Quick tools|||tools','chart|Performance|||performance','back|Log out|||logout'],'Back to today','home');
+page('profile','My profile',['user|Store admin|admin@example.com','store|Pune channel|Magarpatta','settings|Appearance|||settings'],'Back to settings','settings');
+page('performance','Performance',['@Orders · This week|84% fulfilled|168 complete|32 remaining','%42,65,61,84,68,90,84','chart|Mon – Sun|Daily fulfilment rate','list|Review open orders|||orders'],'Today’s orders','home');
+page('logout','Log out?',['?You will need to sign in again to manage orders.','back|Stay signed in|||settings'],'Log out','login');
+const navs=[['home','house','Today'],['orders','list','Orders'],['pay','wallet','Payments'],['expense','book','Expense'],['delivery','bike','Delivery']];
+let index=0,id='',mode='light',historyStack=[];
+const $=key=>document.getElementById(key);
+function btn(dest,html,cls=''){return '<button class="'+cls+'" '+(dest?'data-to="'+dest+'"':'disabled')+'>'+html+'</button>'}
+function row(raw,p){
+const [a,b,c,d]=raw.slice(1).split('|');
+switch(raw[0]){
+case '@':return '<div class="hero">'+icon('leaf')+'<small>'+a+'</small><b>'+b+'</b><div class="metric"><span>'+c+'</span><span>'+d+'</span></div></div>';
+case '#':return '<div class="label">'+a+'</div>';
+case '>':case '<':return '<div class="bubble '+(raw[0]=='>'?'mine':'')+'">'+a+'</div>';
+case '+':case '?':return '<div class="note '+(raw[0]=='?'?'warn':'')+'">'+icon(raw[0]=='?'?'alert':'check')+a+'</div>';
+case '%':return '<div class="bars">'+a.split(',').map(h=>'<i style="height:'+h+'%"></i>').join('')+'</div>';
+case '~':return '<div class="tags">'+raw.slice(1).split('|').map(x=>{let [label,key]=x.split(':');return btn(key,label,[p.id,mode].includes(key)?'on':'')}).join('')+'</div>';
+case '$':return '<div class="sum"><div>Items subtotal<b>₹'+a+'</b></div><div>Delivery<b>'+(b=='0'?'Free':'₹'+b)+'</b></div><div>Total<b>₹'+c+'</b></div></div>';
+}
+const [k,title,desc,amount,dest]=raw.replace(/^!/,'').split('|');
+const html='<span class="tile">'+icon(k)+'</span><span class="grow"><strong>'+title+'</strong>'+(desc?'<small>'+desc+'</small>':'')+'</span>'+(amount?'<em>'+amount+'</em>':'')+(dest?icon('next'):'');
+const cls='line '+(raw.startsWith('!')?'warn':'');
+return dest?btn(dest,html,cls):'<div class="'+cls+'">'+html+'</div>'
+}
+function frame(key){
+const p=pages[key],root=navs.some(x=>x[0]===key);
+return '<article class="frame">'+btn(id?'board':key,'<span>'+String(Object.keys(pages).indexOf(key)+1).padStart(2,'0')+'</span>'+p.title+icon(id?'grid':'expand'),'cap')+
+'<div class="phone"><div class="status">9:41<span>'+icon('wifi')+' '+icon('battery')+'</span></div><div class="top">'+(root?'<span class="logo">'+icon('leaf')+'</span>':btn('back',icon('back')))+'<span class="grow">'+p.title+'</span>'+btn('tools',icon('grid'))+btn('settings',icon('settings'))+'</div><div class="body">'+p.rows.map(r=>row(r,p)).join('')+'</div>'+
+(p.action?'<footer>'+btn(p.target,icon(p.action.startsWith('Create')?'plus':'next')+p.action,'cta '+(['cancel','reject','logout'].includes(key)?'red':''))+'</footer>':'')+
+'<nav>'+navs.map(([dest,k,label])=>btn(dest,icon(k)+label,p.tab===dest?'on':'')).join('')+'</nav></div></article>'
+}
+const media=matchMedia('(prefers-color-scheme: dark)');
+function draw(){
+document.body.className=(mode==='dark'||mode==='auto'&&media.matches?'dark ':'')+(id?'focus':'');
+const cur=groups[index];
+$('logo').innerHTML=icon('leaf');
+$('tools').innerHTML=btn('theme',icon('moon')+({light:'Dark',dark:'Light',auto:'Auto'})[mode])+btn('board','Board',id?'':'active')+btn('play',icon('play')+'Play',id?'active':'');
+$('side').innerHTML='<label>'+Object.keys(pages).length+' frames · '+groups.length+' flows</label>'+groups.map((x,i)=>btn('g'+i,icon(x.symbol)+x.name+'<small>'+x.ids.length+'</small>',i===index?'active':'')).join('')+'<p class="foot">Proposal 01 · Sample data<br>Local preview only</p>';
+$('canvas').innerHTML='<div class="intro"><div class="eyebrow">Workflow '+String(index+1).padStart(2,'0')+' / '+groups.length+'</div><h1>'+cur.name+'</h1><p>'+cur.copy+'</p><p class="sub">Open a frame or tap a linked row. Play starts this flow. Escape returns to the board.</p></div><div class="grid">'+(id?[id]:cur.ids).map(frame).join('')+'</div><div class="foot">Design preview · Sample values are fixed. No orders, payments or messages are sent.</div>';
+}
+function go(key){
+if(key==='theme')mode=document.body.classList.contains('dark')?'light':'dark';
+else if(['light','auto','dark'].includes(key))mode=key;
+else if(key==='board'){id='';historyStack=[]}
+else if(/^g\d+$/.test(key)){index=+key.slice(1);id='';historyStack=[]}
+else {
+if(key==='back'){id=historyStack.pop()||''}
+else {if(id&&id!==key)historyStack.push(id);id=key==='play'?groups[index].ids[0]:key}
+if(id)index=groups.indexOf(pages[id].g);
+}
+draw();window.scrollTo(0,0)
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-to]');if(el)go(el.dataset.to)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')go('board')});
+media.addEventListener('change',()=>{if(mode==='auto')draw()});draw();
+</script><!--ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2023 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2025.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The MIT License (MIT) (for portions derived from Feather)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--></html>

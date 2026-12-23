@@ -201,7 +201,7 @@ const RiderSelectModal = ({
                 onPress={handleConfirm}
                 disabled={!selectedRider}
               >
-                <Text style={[styles.confirmText, { color: selectedRider ? theme.background : theme.secondary }]}>
+                <Text style={[styles.confirmText, { color: selectedRider ? theme.onAccent : theme.secondary }]}>
                   {showReasonInput ? "Reassign" : "Confirm"}
                 </Text>
               </TouchableOpacity>

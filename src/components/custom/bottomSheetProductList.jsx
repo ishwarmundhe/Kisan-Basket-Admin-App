@@ -43,7 +43,7 @@ const useLocalStyle = (theme) => {
         backgroundColor: theme.primary,
         borderWidth: 1,
         borderColor: theme.border,
-        borderRadius: 8,
+        borderRadius: 12,
         paddingHorizontal: 12,
         paddingVertical: Platform.OS === "ios" ? 10 : 4,
         minHeight: 44,
@@ -63,7 +63,7 @@ const useLocalStyle = (theme) => {
         backgroundColor: theme.primary,
         borderWidth: 1,
         borderColor: theme.border,
-        borderRadius: 12,
+        borderRadius: 16,
         padding: 12,
         marginVertical: 6,
       },
@@ -124,7 +124,7 @@ const useLocalStyle = (theme) => {
         backgroundColor: theme.primary,
         borderWidth: 1,
         borderColor: theme.border,
-        borderRadius: 8,
+        borderRadius: 12,
         padding: 12,
         marginRight: 10,
         alignItems: "center",
@@ -138,7 +138,7 @@ const useLocalStyle = (theme) => {
         flex: 1,
         backgroundColor: theme.textSecondary,
         padding: 12,
-        borderRadius: 8,
+        borderRadius: 12,
         alignItems: "center",
         justifyContent: "center",
       },
@@ -389,12 +389,12 @@ const BottomSheetProductListContent = ({
             style={[
               styles.confirmButton,
               (selectedVariants.length === 0 || isProcessing) && {
-                backgroundColor: "#ccc",
+                backgroundColor: theme.border,
               },
             ]}
             disabled={selectedVariants.length === 0 || isProcessing}
           >
-            <Text style={styles.confirmButtonText}>
+            <Text style={[styles.confirmButtonText, (selectedVariants.length === 0 || isProcessing) && { color: theme.secondary }]}>
               {isProcessing ? "Adding..." : "Add To Cart"}
             </Text>
           </TouchableOpacity>

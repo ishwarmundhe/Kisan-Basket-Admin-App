@@ -30,13 +30,13 @@ const useStyle = (theme) => {
       },
       input: {
         height: 48,
-        backgroundColor: theme.primary, // Zinc 900 inset look
+        backgroundColor: theme.primary,
         borderWidth: 1,
-        borderRadius: 8,
+        borderRadius: 12,
         marginVertical: 10,
         paddingHorizontal: 12,
-        borderColor: theme.border, // Zinc 800
-        color: theme.text, // Zinc 50
+        borderColor: theme.border,
+        color: theme.text,
         fontSize: 15,
       },
       listWrapper: {
@@ -49,7 +49,7 @@ const useStyle = (theme) => {
       selectedVarient: {
         padding: 12,
         borderWidth: 1.5,
-        borderRadius: 8,
+        borderRadius: 16,
       },
       customerName: {
         flexDirection: "row",
@@ -70,7 +70,7 @@ const useStyle = (theme) => {
         backgroundColor: theme.primary,
         borderWidth: 1,
         borderColor: theme.border,
-        borderRadius: 8,
+        borderRadius: 12,
         padding: 12,
         marginRight: 10,
         alignItems: "center",
@@ -84,13 +84,12 @@ const useStyle = (theme) => {
         flex: 1,
         backgroundColor: theme.textSecondary, // White (Zinc 50)
         padding: 12,
-        borderRadius: 8,
+        borderRadius: 12,
         alignItems: "center",
         justifyContent: "center",
       },
       confirmButtonDisabled: {
-        backgroundColor: theme.border, // Muted Zinc 800
-        opacity: 0.5,
+        backgroundColor: theme.border,
       },
       confirmButtonText: {
         color: theme.background, // Black (Zinc 950)
@@ -273,9 +272,9 @@ const CustomerList = ({
           disabled={isConfirmDisabled}
         >
           {loading ? (
-            <ActivityIndicator color={theme.background} />
+            <ActivityIndicator color={theme.secondary} />
           ) : (
-            <Text style={styles.confirmButtonText}>Confirm</Text>
+            <Text style={[styles.confirmButtonText, isConfirmDisabled && { color: theme.secondary }]}>Confirm</Text>
           )}
         </TouchableOpacity>
       </View>

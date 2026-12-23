@@ -22,7 +22,7 @@ import {
   PackageX,
 } from "lucide-react-native";
 import { format, addDays, subDays } from "date-fns";
-import DateTimePicker from "@react-native-community/datetimepicker";
+import ThemedDatePicker from "../../../components/ui/ThemedDatePicker";
 import { useTheme } from "../../../constant/ThemeContext";
 
 const useStyle = (theme) =>
@@ -83,8 +83,8 @@ const useStyle = (theme) =>
         },
 
         balanceCard: {
-          backgroundColor: "#14532d",
-          borderRadius: 12,
+          backgroundColor: "#07563F",
+          borderRadius: 16,
           paddingVertical: 20,
           paddingHorizontal: 16,
           marginBottom: 4,
@@ -104,7 +104,7 @@ const useStyle = (theme) =>
           shadowColor: "#ef4444",
         },
         balanceLabel: {
-          color: "#86efac",
+          color: "#C6F4D7",
           fontSize: 11,
           fontWeight: "700",
           textTransform: "uppercase",
@@ -133,7 +133,7 @@ const useStyle = (theme) =>
         card: {
           flex: 1,
           backgroundColor: theme.primary,
-          borderRadius: 12,
+          borderRadius: 16,
           padding: 10,
           borderWidth: 1,
           borderColor: theme.border,
@@ -297,7 +297,7 @@ export default function SummaryManagement({ setActiveTab }) {
   if (isLoading)
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#2E7D32" />
+        <ActivityIndicator size="large" color={theme.accent} />
       </View>
     );
 
@@ -313,7 +313,7 @@ export default function SummaryManagement({ setActiveTab }) {
           onPress={() => setShowDatePicker(true)}
           activeOpacity={0.7}
         >
-          <Calendar color="#4ade80" size={18} style={{ marginRight: 6 }} />
+          <Calendar color={theme.success} size={18} style={{ marginRight: 6 }} />
           <Text style={styles.dateText}>{displayDate}</Text>
         </TouchableOpacity>
         <TouchableOpacity onPress={handleNextDay} style={styles.navBtn}>
@@ -322,7 +322,7 @@ export default function SummaryManagement({ setActiveTab }) {
       </View>
 
       {showDatePicker && (
-        <DateTimePicker
+        <ThemedDatePicker
           value={selectedDate}
           mode="date"
           display={Platform.OS === "ios" ? "spinner" : "default"}
@@ -382,16 +382,16 @@ export default function SummaryManagement({ setActiveTab }) {
             amount={data?.total_sales}
             countLabel={data?.completed_orders?.count}
             iconBg="rgba(74,222,128,0.12)"
-            icon={<TrendingUp size={18} color="#4ade80" />}
-            amountColor="#4ade80"
+            icon={<TrendingUp size={18} color={theme.success} />}
+            amountColor={theme.success}
             theme={theme}
           />
           <StatCard
             title="Total Expenses"
             amount={data?.total_expenses}
             iconBg="rgba(239,68,68,0.12)"
-            icon={<TrendingDown size={18} color="#ef4444" />}
-            amountColor="#ef4444"
+            icon={<TrendingDown size={18} color={theme.error} />}
+            amountColor={theme.error}
             theme={theme}
           />
         </View>
@@ -405,8 +405,8 @@ export default function SummaryManagement({ setActiveTab }) {
           amount={data?.completed_orders?.amount}
           count={data?.completed_orders?.count}
           iconBg="rgba(74,222,128,0.12)"
-          icon={<CheckCircle size={18} color="#4ade80" />}
-          amountColor="#4ade80"
+          icon={<CheckCircle size={18} color={theme.success} />}
+          amountColor={theme.success}
           theme={theme}
         />
 
@@ -416,8 +416,8 @@ export default function SummaryManagement({ setActiveTab }) {
           amount={data?.pending_payments?.amount}
           count={data?.pending_payments?.count}
           iconBg="rgba(251,191,36,0.12)"
-          icon={<Clock size={18} color="#fbbf24" />}
-          amountColor="#fbbf24"
+          icon={<Clock size={18} color={theme.warning} />}
+          amountColor={theme.warning}
           theme={theme}
         />
 
@@ -427,8 +427,8 @@ export default function SummaryManagement({ setActiveTab }) {
           amount={data?.canceled_orders?.amount}
           count={data?.canceled_orders?.count}
           iconBg="rgba(239,68,68,0.12)"
-          icon={<XCircle size={18} color="#ef4444" />}
-          amountColor="#ef4444"
+          icon={<XCircle size={18} color={theme.error} />}
+          amountColor={theme.error}
           theme={theme}
         />
 
@@ -438,7 +438,7 @@ export default function SummaryManagement({ setActiveTab }) {
           amount={data?.unfulfilled_orders?.amount}
           count={data?.unfulfilled_orders?.count}
           iconBg="rgba(148,163,184,0.12)"
-          icon={<PackageX size={18} color="#94a3b8" />}
+          icon={<PackageX size={18} color={theme.secondary} />}
           amountColor={theme.secondary}
           theme={theme}
         />

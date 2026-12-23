@@ -1,3 +1,4 @@
+import { useTheme } from "../../../constant/ThemeContext";
 // src/screens/admin/components/SearchableDropdown.js
 import React, { useState, useEffect } from "react";
 import {
@@ -22,6 +23,8 @@ export default function SearchableDropdown({
   selectedValue,
   nestedScrollEnabled = false,
 }) {
+  const { theme } = useTheme();
+  const styles = stylesFor(theme);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -63,7 +66,7 @@ export default function SearchableDropdown({
         {isLoading && (
           <ActivityIndicator
             size="small"
-            color="#2E7D32"
+            color={theme.accent}
             style={styles.loader}
           />
         )}
@@ -94,28 +97,28 @@ export default function SearchableDropdown({
   );
 }
 
-const styles = StyleSheet.create({
+const stylesFor = theme => StyleSheet.create({
   container: {
     marginBottom: 16,
     zIndex: 10,
   },
   label: {
     fontSize: 14,
-    color: "#666",
+    color: theme.secondary,
     marginBottom: 4,
   },
   inputWrapper: {
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#ddd",
-    borderRadius: 8,
-    backgroundColor: "#fff",
+    borderColor: theme.border,
+    borderRadius: 12,
+    backgroundColor: theme.primary,
   },
   input: {
     flex: 1,
     padding: 12,
-    color: "#333",
+    color: theme.text,
   },
   loader: {
     marginRight: 10,
@@ -125,9 +128,9 @@ const styles = StyleSheet.create({
     top: "100%",
     left: 0,
     right: 0,
-    backgroundColor: "#fff",
+    backgroundColor: theme.primary,
     borderWidth: 1,
-    borderColor: "#ddd",
+    borderColor: theme.border,
     borderBottomLeftRadius: 8,
     borderBottomRightRadius: 8,
     marginTop: -2,
@@ -138,10 +141,10 @@ const styles = StyleSheet.create({
   item: {
     padding: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: theme.border,
   },
   itemText: {
     fontSize: 16,
-    color: "#333",
+    color: theme.text,
   },
 });

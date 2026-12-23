@@ -1,3 +1,4 @@
+import OrderFacts from "./component/OrderFacts";
 import React, {
   useCallback,
   useState,
@@ -23,7 +24,7 @@ import {
 import { localStore } from "../../../utils/localStore";
 import { Card, Text, FAB } from "react-native-paper";
 import Ionicons from "react-native-vector-icons/Ionicons";
-import DateTimePicker from "@react-native-community/datetimepicker";
+import ThemedDatePicker from "../../../components/ui/ThemedDatePicker";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client/react";
 import { debounce } from "lodash";
 import ScreenLayout from "../ScreenLayout";
@@ -54,20 +55,6 @@ import { useTheme } from "../../../constant/ThemeContext";
 import DashboardStats from "../productsTab/DashboardStats";
 import moment from "moment";
 
-const STATUS_COLORS = {
-  CANCELED: colors.CANCELED,
-  UNCONFIRMED: colors.UNCONFIRMED,
-  UNFULFILLED: colors.UNFULFILLED,
-};
-
-const LIGHT_STATUS_COLORS = {
-  CANCELED: "#991B1B",
-  UNCONFIRMED: "#92400E",
-  UNFULFILLED: "#166534",
-  PARTIALLY_FULFILLED: "#1E40AF",
-  FULFILLED: "#065F46",
-};
-
 let persistedSelectedDate = new Date();
 
 const useStyle = (theme) =>
@@ -79,7 +66,7 @@ const useStyle = (theme) =>
           backgroundColor: "rgba(0,0,0,0.5)",
           justifyContent: "center",
           alignItems: "center",
-          borderRadius: 8,
+          borderRadius: 12,
           zIndex: 10,
           elevation: 10,
         },
@@ -105,7 +92,7 @@ const useStyle = (theme) =>
 
         // --- CARDS ---
         card: {
-          borderRadius: 8,
+          borderRadius: 18,
           padding: 16,
           marginHorizontal: 16,
           backgroundColor: theme.primary,
@@ -117,43 +104,13 @@ const useStyle = (theme) =>
           justifyContent: "space-between",
           alignItems: "flex-start",
         },
-        cardTitle: {
-          color: theme.heading,
-          fontSize: 16,
-          fontWeight: "600",
-          marginBottom: 6,
-          lineHeight: 22,
-        },
-        cardText: {
-          color: theme.name === "light" ? "#334155" : theme.secondary,
-          fontSize: 14,
-          marginBottom: 4,
-        },
-        addressTitle: {
-          color: theme.text,
-          fontWeight: "500",
-        },
-        deliveryText: {
-          marginTop: 8,
-          color: theme.name === "light" ? "#14532D" : theme.deliveryDate,
-          fontWeight: "600",
-          fontSize: 13,
-          backgroundColor: theme.name === "light" ? "#DCFCE7" : `${theme.deliveryDate}15`,
-          alignSelf: "flex-start",
-          paddingHorizontal: 8,
-          paddingVertical: 2,
-          borderRadius: 4,
-          overflow: "hidden",
-        },
-
-        // --- INPUTS & SEARCH ---
         searchContainer: {
           flex: 1,
           flexDirection: "row",
           alignItems: "center",
           borderWidth: 1,
           borderColor: theme.border,
-          borderRadius: 8,
+          borderRadius: 12,
           paddingHorizontal: 12,
           height: 48,
           backgroundColor: theme.primary,
@@ -180,7 +137,7 @@ const useStyle = (theme) =>
           justifyContent: "center",
           borderWidth: 1,
           borderColor: theme.border,
-          borderRadius: 8,
+          borderRadius: 12,
           backgroundColor: theme.primary,
         },
         dateInputHeader: {
@@ -205,7 +162,7 @@ const useStyle = (theme) =>
           height: 48,
           borderWidth: 1,
           borderColor: theme.border,
-          borderRadius: 8,
+          borderRadius: 12,
           backgroundColor: theme.primary,
           justifyContent: "center",
           alignItems: "center",
@@ -216,7 +173,7 @@ const useStyle = (theme) =>
           borderWidth: 1,
           borderColor: theme.textSecondary,
           paddingHorizontal: 20,
-          borderRadius: 8,
+          borderRadius: 12,
           height: 48,
           backgroundColor: theme.textSecondary,
           justifyContent: "center",
@@ -233,7 +190,7 @@ const useStyle = (theme) =>
           backgroundColor: theme.primary,
           paddingHorizontal: 15,
           marginRight: 8,
-          borderRadius: 8,
+          borderRadius: 12,
           height: 48,
           justifyContent: "center",
           alignItems: "center",
@@ -255,23 +212,23 @@ const useStyle = (theme) =>
           gap: 10,
         },
         actionBtn: {
-          paddingVertical: 8,
+          minHeight: 42, paddingVertical: 10,
           paddingHorizontal: 16,
-          borderRadius: 6,
+          borderRadius: 10,
           alignItems: "center",
           justifyContent: "center",
           minWidth: 80,
         },
-        confirmBtn: { backgroundColor: theme.name === "light" ? "#047857" : "#059669", borderWidth: 0 },
-        fulfillBtn: { backgroundColor: "#2563eb", borderWidth: 0 },
-        paidBtn: { backgroundColor: theme.name === "light" ? "#B45309" : "#d97706", borderWidth: 0 },
+        confirmBtn: { backgroundColor: "#096447", borderWidth: 0 },
+        fulfillBtn: { backgroundColor: "#096447", borderWidth: 0 },
+        paidBtn: { backgroundColor: "#964807", borderWidth: 0 },
         orderPaid: {
           borderWidth: 1,
-          borderColor: "#88E788",
-          backgroundColor: "#ecfcec",
+          borderColor: theme.accentSurface,
+          backgroundColor: theme.accentSurface,
         },
         orderPaidText: {
-          color: "#166534",
+          color: theme.success,
           fontWeight: "600",
         },
         btnText: {
@@ -284,7 +241,7 @@ const useStyle = (theme) =>
         shareButton: {
           backgroundColor: theme.shareButtonColor,
           padding: 8,
-          borderRadius: 8,
+          borderRadius: 12,
           borderWidth: 1,
           borderColor: theme.border,
         },
@@ -292,9 +249,9 @@ const useStyle = (theme) =>
           position: "absolute",
           right: 20,
           bottom: 30,
-          backgroundColor: "#18181b",
+          backgroundColor: "#096447",
           borderWidth: 1,
-          borderColor: "#27272a",
+          borderColor: "#096447",
           width: 60,
           height: 60,
           borderRadius: 30,
@@ -345,7 +302,7 @@ const useStyle = (theme) =>
           marginTop: 20,
           padding: 12,
           backgroundColor: theme.shareButtonColor,
-          borderRadius: 8,
+          borderRadius: 12,
           alignItems: "center",
         },
 
@@ -361,7 +318,7 @@ const useStyle = (theme) =>
           backgroundColor: theme.primary,
           borderWidth: 1,
           borderColor: theme.border,
-          borderRadius: 8,
+          borderRadius: 12,
           padding: 16,
           marginBottom: 12,
         },
@@ -479,50 +436,13 @@ const OrderItem = React.memo(
         matchesCategory(l, "malai"),
     );
 
-    const isLight = theme.name === "light";
-    const statusColors = isLight ? LIGHT_STATUS_COLORS : STATUS_COLORS;
-    let dynamicCardStyle = {
-      backgroundColor: isLight ? "#F8FAFC" : theme.cardBackground,
-      borderColor: theme.border,
-    };
-
-    if (hasOil) {
-      dynamicCardStyle = {
-        backgroundColor: isLight ? "#FFFBEB" : "rgba(234, 179, 8, 0.15)",
-        borderColor: "#eab308",
-      };
-    } else if (hasAtta) {
-      dynamicCardStyle = {
-        backgroundColor: isLight ? "#FFF7ED" : "rgba(249, 115, 22, 0.15)",
-        borderColor: "#f97316",
-      };
-    } else if (hasSpices) {
-      dynamicCardStyle = {
-        backgroundColor: isLight ? "#FEF2F2" : "rgba(239, 68, 68, 0.15)",
-        borderColor: "#ef4444",
-      };
-    } else if (hasPulses) {
-      dynamicCardStyle = {
-        backgroundColor: isLight ? "#ECFDF5" : "rgba(16, 185, 129, 0.15)",
-        borderColor: "#10b981",
-      };
-    } else if (hasPaneer) {
-      dynamicCardStyle = {
-        backgroundColor: isLight ? "#ECFEFF" : "rgba(6, 182, 212, 0.15)",
-        borderColor: "#06b6d4",
-      };
-    }
-
     const isCanceled = order?.status === "CANCELED";
+    // Retain the existing category priority as a narrow edge accent.
+    const categoryColor = hasOil ? "#D9A10A" : hasAtta ? "#EA792A"
+      : hasSpices ? "#DC5151" : hasPulses ? "#10A678" : hasPaneer ? "#079AB1" : theme.accent;
     const finalCardStyle = [
       styles.card,
-      dynamicCardStyle,
-      isCanceled && {
-        opacity: isLight ? 1 : 0.4,
-        borderColor: theme.border,
-        backgroundColor: theme.primary,
-      },
-      { overflow: "hidden" },
+      { borderLeftWidth: 4, borderLeftColor: isCanceled ? theme.error : categoryColor, overflow: "hidden" },
     ];
 
     const fullName =
@@ -550,34 +470,9 @@ const OrderItem = React.memo(
               )}
           </View>
 
-          <View style={styles.cardInner}>
+          <View style={[styles.cardInner, { gap: 8 }]}>
             <View style={{ flex: 1 }}>
-              <Text style={styles.cardTitle}>{addressLine1}</Text>
-              <Text style={styles.cardText}>
-                Name: <Text style={styles.addressTitle}>{fullName}</Text>
-              </Text>
-              <Text style={styles.cardText} numberOfLines={1}>
-                Items: <Text style={{ color: theme.text }}>{itemNames}</Text>
-              </Text>
-              <Text style={styles.cardText}>
-                Status:{" "}
-                <Text
-                  style={{
-                    color:
-                      statusColors[order?.status] ?? theme.text,
-                    fontWeight: "700",
-                  }}
-                >
-                  {order?.status}
-                </Text>
-              </Text>
-              <Text style={styles.cardText}>
-                Amount: {order?.total?.gross?.currency}{" "}
-                {order?.total?.gross?.amount}
-              </Text>
-              <Text style={styles.deliveryText}>
-                Delivery: {order?.deliveryDate ?? "-"}
-              </Text>
+              <OrderFacts order={order} address={addressLine1} name={fullName} items={itemNames} lines={1} />
             </View>
 
             <TouchableOpacity
@@ -1197,7 +1092,7 @@ export default function ProductSelectionScreen({ navigation }) {
       </Modal>
 
       {showPicker && (
-        <DateTimePicker
+        <ThemedDatePicker
           value={selectedDate}
           mode="date"
           display="default"
@@ -1256,10 +1151,10 @@ export default function ProductSelectionScreen({ navigation }) {
         >
           <View style={styles.searchCreateContainer}>
             <View style={styles.searchContainer}>
-              <Ionicons name="search" size={20} color="#999" />
+              <Ionicons name="search" size={20} color={theme.secondary} />
               <TextInput
                 style={styles.searchInput}
-                placeholderTextColor="#A9A9A9"
+                placeholderTextColor={theme.secondary}
                 placeholder="Search order"
                 value={searchQuery}
                 onChangeText={handleSearchChange}

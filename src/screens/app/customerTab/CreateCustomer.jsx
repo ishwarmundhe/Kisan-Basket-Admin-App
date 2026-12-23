@@ -35,7 +35,7 @@ const useStyle = (theme) => {
       {
         keyboardAvoidingView: {
           flex: 1,
-          backgroundColor: theme.background, // Zinc 950
+          backgroundColor: theme.background,
         },
         scrollView: {
           flex: 1,
@@ -48,10 +48,10 @@ const useStyle = (theme) => {
 
         // --- SECTIONS ---
         section: {
-          backgroundColor: theme.primary, // Zinc 900
+          backgroundColor: theme.primary,
           borderWidth: 1,
-          borderColor: theme.border, // Zinc 800
-          borderRadius: 12,
+          borderColor: theme.border,
+          borderRadius: 16,
           marginTop: 16,
           paddingHorizontal: 16,
           paddingVertical: 20,
@@ -70,21 +70,21 @@ const useStyle = (theme) => {
         inputLabel: {
           fontSize: 14,
           fontWeight: "500",
-          color: theme.secondary, // Zinc 400 (Muted)
+          color: theme.secondary,
           marginBottom: 8,
         },
         required: {
-          color: "#EF4444", // Red 500
+          color: theme.error, // Red 500
         },
         input: {
           borderWidth: 1,
-          borderColor: theme.border, // Zinc 800
-          borderRadius: 8,
+          borderColor: theme.border,
+          borderRadius: 12,
           paddingHorizontal: 12,
           paddingVertical: 12,
           fontSize: 15,
           color: theme.text, // White
-          backgroundColor: theme.background, // Zinc 950 (Inset look inside the card)
+          backgroundColor: theme.background,
           minHeight: 48,
         },
         inputError: {
@@ -96,7 +96,7 @@ const useStyle = (theme) => {
         },
         errorText: {
           fontSize: 12,
-          color: "#EF4444",
+          color: theme.error,
           marginTop: 6,
           marginLeft: 2,
         },
@@ -120,11 +120,11 @@ const useStyle = (theme) => {
         },
         selectContainer: {
           borderWidth: 1,
-          borderColor: theme.border, // Zinc 800
+          borderColor: theme.border,
           borderRadius: 8,
           paddingHorizontal: 12,
           paddingVertical: 12,
-          backgroundColor: theme.background, // Zinc 950
+          backgroundColor: theme.background,
           flexDirection: "row",
           justifyContent: "space-between",
           alignItems: "center",
@@ -155,10 +155,10 @@ const useStyle = (theme) => {
         },
         saveButtonDisabled: {
           opacity: 0.5,
-          backgroundColor: theme.border, // Zinc 800 if disabled
+          backgroundColor: theme.border,
         },
         saveButtonText: {
-          color: theme.background, // Black Text (Inverted)
+          color: theme.onAccent,
           fontSize: 16,
           fontWeight: "700",
         },

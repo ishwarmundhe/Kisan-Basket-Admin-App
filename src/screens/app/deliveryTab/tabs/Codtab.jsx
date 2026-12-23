@@ -37,15 +37,15 @@ const SUB_TABS = [
 const STATUS_CONFIG = {
   collected: {
     bg: "rgba(234,179,8,0.12)",
-    text: "#d97706",
+    tone: "warning",
     label: "Collected",
   },
   deposited: {
     bg: "rgba(59,130,246,0.12)",
-    text: "#3b82f6",
+    tone: "info",
     label: "Deposited",
   },
-  verified: { bg: "rgba(34,197,94,0.12)", text: "#16a34a", label: "Verified" },
+  verified: { bg: "rgba(34,197,94,0.12)", tone: "success", label: "Verified" },
 };
 
 const DepositModal = ({ visible, onClose, onConfirm, isLoading }) => {
@@ -158,7 +158,7 @@ const dmStyles = StyleSheet.create({
   subtitle: { fontSize: 13, marginBottom: 16 },
   label: { fontSize: 13, fontWeight: "600", marginBottom: 6 },
   input: {
-    borderRadius: 10,
+    borderRadius: 12,
     borderWidth: 1,
     padding: 12,
     fontSize: 14,
@@ -210,7 +210,7 @@ const CODCard = ({ item, theme, onDeposit, onVerify }) => {
             ₹{parseFloat(item.amount ?? 0).toFixed(2)}
           </Text>
           <View style={[styles.statusBadge, { backgroundColor: cfg.bg }]}>
-            <Text style={[styles.statusText, { color: cfg.text }]}>
+            <Text style={[styles.statusText, { color: theme[cfg.tone] }]}>
               {cfg.label}
             </Text>
           </View>
@@ -234,7 +234,7 @@ const CODCard = ({ item, theme, onDeposit, onVerify }) => {
         <View style={styles.actionsRow}>
           {isCollected && (
             <View style={[styles.actionBtn, { backgroundColor: cfg.bg }]}>
-              <Text style={{ color: cfg.text, fontWeight: "600" }}>
+              <Text style={{ color: theme[cfg.tone], fontWeight: "600" }}>
                 Deposit Collection Pending
               </Text>
             </View>
@@ -253,12 +253,15 @@ const CODCard = ({ item, theme, onDeposit, onVerify }) => {
   );
 };
 
-const TimelineRow = ({ label, value }) => (
-  <View style={{ flexDirection: "row", marginBottom: 2 }}>
-    <Text style={{ fontSize: 11, color: "#9ca3af", width: 66 }}>{label}</Text>
-    <Text style={{ fontSize: 11, color: "#6b7280" }}>{value}</Text>
-  </View>
-);
+const TimelineRow = ({ label, value }) => {
+  const { theme } = useTheme();
+  return (
+    <View style={{ flexDirection: "row", marginBottom: 4 }}>
+      <Text style={{ fontSize: 12, color: theme.secondary, width: 82 }}>{label}</Text>
+      <Text style={{ flex: 1, fontSize: 12, color: theme.text }}>{value}</Text>
+    </View>
+  );
+};
 
 const useCardStyles = (theme) =>
   useMemo(
@@ -271,7 +274,7 @@ const useCardStyles = (theme) =>
           borderColor: theme.border,
           padding: 14,
           marginBottom: 12,
-          shadowcolor: theme.background,
+          shadowColor: theme.background,
           shadowOffset: { width: 0, height: 1 },
           shadowOpacity: 0.06,
           shadowRadius: 4,
@@ -315,7 +318,7 @@ const useCardStyles = (theme) =>
         actionBtn: {
           flex: 1,
           paddingVertical: 10,
-          borderRadius: 8,
+          borderRadius: 12,
           alignItems: "center",
         },
         actionBtnText: {
@@ -795,7 +798,7 @@ const useStyles = (theme) =>
           flexDirection: "row",
           alignItems: "center",
           borderWidth: 1,
-          borderRadius: 10,
+          borderRadius: 12,
           marginHorizontal: 16,
           marginBottom: 12,
           paddingHorizontal: 10,

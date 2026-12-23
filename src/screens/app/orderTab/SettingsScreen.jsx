@@ -16,7 +16,7 @@ const useStyle = (theme) => StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingVertical: 18,
+    paddingVertical: 16,
     paddingHorizontal: 20,
     backgroundColor: theme.cardBackground,
   },
@@ -37,7 +37,7 @@ const useStyle = (theme) => StyleSheet.create({
     backgroundColor: theme.cardBackground,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 12,
+    borderRadius: 16,
   },
   dialogText: {
     color: theme.text,
@@ -87,7 +87,7 @@ const SettingsScreen = ({ navigation }) => {
         <ThemeSettings />
         <View
           style={{
-            borderRadius: 12,
+            borderRadius: 16,
             overflow: "hidden",
             marginHorizontal: 16,
             borderWidth: 1,
@@ -99,12 +99,12 @@ const SettingsScreen = ({ navigation }) => {
             onPress={() => navigation.navigate("profile")}
           >
             <View style={styles.menuItemLeft}>
-              <Ionicons name="person-outline" size={24} color={theme.text} />
+              <Ionicons name="person-outline" size={22} color={theme.accent} />
               <Text style={styles.menuText}>Profile Settings</Text>
             </View>
             <Ionicons
               name="chevron-forward"
-              size={20}
+              size={18}
               color={theme.secondary}
             />
           </TouchableOpacity>
@@ -115,12 +115,12 @@ const SettingsScreen = ({ navigation }) => {
             onPress={() => navigation.navigate("ProductList")}
           >
             <View style={styles.menuItemLeft}>
-              <Ionicons name="pricetags-outline" size={24} color={theme.text} />
+              <Ionicons name="pricetags-outline" size={22} color={theme.accent} />
               <Text style={styles.menuText}>Manage Products</Text>
             </View>
             <Ionicons
               name="chevron-forward"
-              size={20}
+              size={18}
               color={theme.secondary}
             />
           </TouchableOpacity>
@@ -132,12 +132,12 @@ const SettingsScreen = ({ navigation }) => {
             onPress={() => navigation.navigate("StockManagement")}
           >
             <View style={styles.menuItemLeft}>
-              <Ionicons name="cube-outline" size={24} color={theme.text} />
+              <Ionicons name="cube-outline" size={22} color={theme.accent} />
               <Text style={styles.menuText}>Stock Management</Text>
             </View>
             <Ionicons
               name="chevron-forward"
-              size={20}
+              size={18}
               color={theme.secondary}
             />
           </TouchableOpacity>
@@ -149,12 +149,12 @@ const SettingsScreen = ({ navigation }) => {
           >
             <View style={styles.menuItemLeft}>
               {/* Updated icon */}
-              <Ionicons name="people-outline" size={24} color={theme.text} />
+              <Ionicons name="people-outline" size={22} color={theme.accent} />
               <Text style={styles.menuText}>Customer</Text>
             </View>
             <Ionicons
               name="chevron-forward"
-              size={20}
+              size={18}
               color={theme.secondary}
             />
           </TouchableOpacity>
@@ -166,12 +166,12 @@ const SettingsScreen = ({ navigation }) => {
           >
             <View style={styles.menuItemLeft}>
               {/* Updated icon */}
-              <Ionicons name="list-outline" size={24} color={theme.text} />
+              <Ionicons name="list-outline" size={22} color={theme.accent} />
               <Text style={styles.menuText}>All Orders</Text>
             </View>
             <Ionicons
               name="chevron-forward"
-              size={20}
+              size={18}
               color={theme.secondary}
             />
           </TouchableOpacity>
@@ -192,7 +192,7 @@ const SettingsScreen = ({ navigation }) => {
             onPress={() => navigation.navigate("WhatsAppChat")}
           >
             <View style={styles.menuItemLeft}>
-              <Ionicons name="logo-whatsapp" size={24} color={theme.text} />
+              <Ionicons name="logo-whatsapp" size={22} color={theme.accent} />
               <Text style={styles.menuText}>WhatsApp Live Chat</Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color={theme.secondary} />

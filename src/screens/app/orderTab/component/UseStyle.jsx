@@ -70,19 +70,19 @@ export const useStyle = (theme) =>
       borderWidth: 1,
       borderColor: theme.border, // Zinc 800
       paddingVertical: 12,
-      borderRadius: 8,
+      borderRadius: 14,
       alignItems: "center",
       justifyContent: "center",
     },
     buttonText: {
       color: theme.text, // White
       fontWeight: "600",
-      fontSize: 12,
+      fontSize: 13, textAlign: "center",
     },
     statusBadge: {
       paddingHorizontal: 16,
       paddingVertical: 12,
-      borderRadius: 8,
+      borderRadius: 14,
       backgroundColor: theme.border, // Zinc 800
       alignItems: "center",
       justifyContent: "center",
@@ -100,11 +100,11 @@ export const useStyle = (theme) =>
       backgroundColor: theme.primary, // Zinc 900
       borderWidth: 1,
       borderColor: theme.border, // Zinc 800
-      borderRadius: 8,
+      borderRadius: 14,
       paddingHorizontal: 16,
-      height: 50,
+      minHeight: 52,
       marginTop: 10,
-      marginBottom: 12,
+      marginBottom: 2,
       marginHorizontal: 16,
     },
     selectionText: {
@@ -116,17 +116,17 @@ export const useStyle = (theme) =>
 
     // --- CONFIRM BUTTON (Bottom) ---
     confirmButton: {
-      backgroundColor: theme.textSecondary, // White Background
+      backgroundColor: theme.accent,
       marginHorizontal: 16,
       marginTop: 8,
       marginBottom: 30,
-      height: 50,
-      borderRadius: 8,
+      minHeight: 52,
+      borderRadius: 14,
       alignItems: "center",
       justifyContent: "center",
     },
     confirmButtonText: {
-      color: theme.background, // Black Text (Inverted)
+      color: theme.onAccent,
       fontWeight: "700",
       fontSize: 16,
     },
@@ -163,7 +163,7 @@ export const useStyle = (theme) =>
       flex: 1,
       backgroundColor: theme.border, // Zinc 800 (Secondary Action)
       paddingVertical: 12,
-      borderRadius: 8,
+      borderRadius: 14,
       alignItems: "center",
     },
 
@@ -189,7 +189,7 @@ export const useStyle = (theme) =>
       backgroundColor: theme.primary,
       borderWidth: 1,
       borderColor: theme.border,
-      borderRadius: 8,
+      borderRadius: 14,
       padding: 16,
       marginBottom: 12,
     },

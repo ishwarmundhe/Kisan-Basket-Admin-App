@@ -14,10 +14,12 @@ const useStyle = (theme) => StyleSheet.create({
   headerSection: {
     alignItems: "center",
     paddingVertical: 32,
-    backgroundColor: theme.background,
+    margin: 16,
+    borderRadius: 20,
+    backgroundColor: theme.cardBackground,
   },
   avatarContainer: {
-    backgroundColor: theme.primary,
+    backgroundColor: theme.accentSurface,
     marginBottom: 16,
     borderWidth: 1,
     borderColor: theme.border,
@@ -82,7 +84,7 @@ const ProfileScreen = () => {
           label={getInitials()}
           style={styles.avatarContainer}
           labelStyle={styles.avatarLabel}
-          color={theme.text}
+          color={theme.accent}
         />
         <Text style={styles.name}>
           {userData.firstName} {userData.lastName}

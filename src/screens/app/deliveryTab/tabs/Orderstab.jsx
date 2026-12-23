@@ -30,33 +30,33 @@ import {
 import { Bike } from "lucide-react-native";
 import { WAREHOUSE_LIST, GET_CHANNELS } from "../../../../graphql/Query";
 import { useQuery } from "@apollo/client/react";
-import DateTimePicker from "@react-native-community/datetimepicker";
+import ThemedDatePicker from "../../../../components/ui/ThemedDatePicker";
 
 const STATUS_CONFIG = {
   UNCONFIRMED: {
     bg: "rgba(234,179,8,0.12)",
-    text: "#d97706",
+    tone: "warning",
     label: "Unconfirmed",
   },
   UNFULFILLED: {
     bg: "rgba(59,130,246,0.12)",
-    text: "#3b82f6",
+    tone: "info",
     label: "Unfulfilled",
   },
   FULFILLED: {
     bg: "rgba(34,197,94,0.12)",
-    text: "#16a34a",
+    tone: "success",
     label: "Fulfilled",
   },
   PARTIALLY_FULFILLED: {
     bg: "rgba(234,179,8,0.12)",
-    text: "#ca8a04",
+    tone: "warning",
     label: "Partial",
   },
-  CANCELED: { bg: "rgba(239,68,68,0.12)", text: "#dc2626", label: "Cancelled" },
+  CANCELED: { bg: "rgba(239,68,68,0.12)", tone: "error", label: "Cancelled" },
   RETURNED: {
     bg: "rgba(107,114,128,0.12)",
-    text: "#6b7280",
+    tone: "secondary",
     label: "Returned",
   },
 };
@@ -64,7 +64,7 @@ const STATUS_CONFIG = {
 const getStatusCfg = (status) =>
   STATUS_CONFIG[status?.toUpperCase()] ?? {
     bg: "rgba(107,114,128,0.1)",
-    text: "#6b7280",
+    tone: "secondary",
     label: status ?? "—",
   };
 
@@ -393,7 +393,7 @@ const OrdersTab = ({ date }) => {
                     ]}
                   >
                     <Text
-                      style={[styles.statusText, { color: statusCfg.text }]}
+                      style={[styles.statusText, { color: theme[statusCfg.tone] }]}
                     >
                       {statusCfg.label}
                     </Text>
@@ -544,7 +544,7 @@ const OrdersTab = ({ date }) => {
       </TouchableOpacity>
 
       {showPicker && (
-        <DateTimePicker
+        <ThemedDatePicker
           value={selectedDate}
           mode="date"
           display={Platform.OS === "ios" ? "spinner" : "default"}
@@ -619,10 +619,10 @@ const OrdersTab = ({ date }) => {
               )}
             </View>
             <View style={styles.searchContainer}>
-              <Ionicons name="search" size={20} color="#999" />
+              <Ionicons name="search" size={20} color={theme.secondary} />
               <TextInput
                 style={styles.searchInput}
-                placeholderTextColor="#A9A9A9"
+                placeholderTextColor={theme.secondary}
                 placeholder="Search order"
                 value={searchQuery}
                 onChangeText={setSearchQuery}
@@ -1100,7 +1100,7 @@ const useStyles = (theme) =>
           alignItems: "center",
           borderWidth: 1,
           borderColor: theme.border,
-          borderRadius: 8,
+          borderRadius: 12,
           paddingHorizontal: 12,
           height: 48,
           backgroundColor: theme.primary,
@@ -1137,9 +1137,9 @@ const useStyles = (theme) =>
           position: "absolute",
           right: 20,
           bottom: 30,
-          backgroundColor: "#18181b",
+          backgroundColor: "#096447",
           borderWidth: 1,
-          borderColor: "#27272a",
+          borderColor: "#096447",
           width: 60,
           height: 60,
           borderRadius: 30,
@@ -1179,7 +1179,7 @@ const useStyles = (theme) =>
         actionBtn: {
           paddingVertical: 9,
           paddingHorizontal: 14,
-          borderRadius: 8,
+          borderRadius: 12,
           alignItems: "center",
           justifyContent: "center",
         },
@@ -1230,7 +1230,7 @@ const useStyles = (theme) =>
         retryBtn: {
           paddingHorizontal: 24,
           paddingVertical: 10,
-          borderRadius: 10,
+          borderRadius: 12,
           marginTop: 4,
         },
         retryText: { color: theme.background, fontWeight: "700" },
@@ -1323,12 +1323,12 @@ const useStyles = (theme) =>
         orderNum: { fontSize: 16, fontWeight: "700", color: theme.heading },
         badges: { flexDirection: "row", gap: 6 },
         codBadge: {
-          backgroundColor: "rgba(234,179,8,0.15)",
+          backgroundColor: theme.warningSurface,
           paddingHorizontal: 7,
           paddingVertical: 3,
           borderRadius: 6,
         },
-        codBadgeText: { fontSize: 11, fontWeight: "700", color: "#d97706" },
+        codBadgeText: { fontSize: 11, fontWeight: "700", color: theme.warning },
         statusBadge: {
           paddingHorizontal: 8,
           paddingVertical: 3,

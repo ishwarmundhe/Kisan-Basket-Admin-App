@@ -34,7 +34,7 @@ import {
 } from "lucide-react-native";
 import { format, addDays, subDays } from "date-fns";
 import { toast } from "sonner-native";
-import DateTimePicker from "@react-native-community/datetimepicker";
+import ThemedDatePicker from "../../../components/ui/ThemedDatePicker";
 import { useTheme } from "../../../constant/ThemeContext"; // Import Theme Context
 
 export default function EntriesManagement() {
@@ -223,7 +223,7 @@ export default function EntriesManagement() {
               onPress={() => handleDelete(item.id)}
               style={styles.iconBtn}
             >
-              <Trash2 size={18} color="#ef4444" />
+              <Trash2 size={18} color={theme.error} />
             </TouchableOpacity>
           </View>
         </View>
@@ -246,7 +246,7 @@ export default function EntriesManagement() {
           style={styles.dateBadge}
           onPress={() => setShowDatePicker(true)}
         >
-          <Calendar color="#4ade80" size={16} style={{ marginRight: 8 }} />
+          <Calendar color={theme.accent} size={16} style={{ marginRight: 8 }} />
           <Text style={styles.dateText}>{displayDate}</Text>
         </TouchableOpacity>
 
@@ -259,7 +259,7 @@ export default function EntriesManagement() {
       </View>
 
       {showDatePicker && (
-        <DateTimePicker
+        <ThemedDatePicker
           value={selectedDate}
           mode="date"
           display={Platform.OS === "ios" ? "spinner" : "default"}
@@ -395,7 +395,7 @@ const useStyle = (theme) =>
       StyleSheet.create({
         container: {
           flex: 1,
-          backgroundColor: theme.background, // Zinc 950
+          backgroundColor: theme.background,
         },
 
         // --- DATE CONTROLS ---
@@ -404,9 +404,9 @@ const useStyle = (theme) =>
           justifyContent: "space-between",
           alignItems: "center",
           padding: 12,
-          backgroundColor: theme.primary, // Zinc 900
+          backgroundColor: theme.primary,
           borderBottomWidth: 1,
-          borderColor: theme.border, // Zinc 800
+          borderColor: theme.border,
         },
         navBtn: { padding: 8 },
         dateBadge: {
@@ -415,7 +415,7 @@ const useStyle = (theme) =>
           backgroundColor: theme.background,
           paddingHorizontal: 12,
           paddingVertical: 8,
-          borderRadius: 8,
+          borderRadius: 12,
           borderWidth: 1,
           borderColor: theme.border,
         },
@@ -429,12 +429,12 @@ const useStyle = (theme) =>
         entryItem: {
           flexDirection: "row",
           justifyContent: "space-between",
-          backgroundColor: theme.primary, // Zinc 900
+          backgroundColor: theme.primary,
           padding: 16,
-          borderRadius: 12,
+          borderRadius: 16,
           marginBottom: 12,
           borderWidth: 1,
-          borderColor: theme.border, // Zinc 800
+          borderColor: theme.border,
         },
         entryLeft: { flex: 1 },
         entryCategory: {
@@ -473,8 +473,8 @@ const useStyle = (theme) =>
         },
         actionRow: { flexDirection: "row", gap: 12 },
         iconBtn: { padding: 4 },
-        income: { color: "#4ade80" }, // Green 400
-        expense: { color: "#ef4444" }, // Red 500
+        income: { color: theme.success }, // Green 400
+        expense: { color: theme.error }, // Red 500
 
         emptyText: {
           textAlign: "center",
@@ -495,7 +495,7 @@ const useStyle = (theme) =>
           alignItems: "center",
           elevation: 5,
           shadowColor: "#000",
-          shadowOpacity: 0.3,
+          shadowOpacity: 0.12,
           shadowRadius: 5,
         },
 
@@ -506,7 +506,7 @@ const useStyle = (theme) =>
           justifyContent: "flex-end",
         },
         modalContent: {
-          backgroundColor: theme.primary, // Zinc 900
+          backgroundColor: theme.primary,
           borderTopLeftRadius: 20,
           borderTopRightRadius: 20,
           padding: 24,
@@ -533,18 +533,18 @@ const useStyle = (theme) =>
         },
         input: {
           borderWidth: 1,
-          borderColor: theme.border, // Zinc 800
-          borderRadius: 8,
+          borderColor: theme.border,
+          borderRadius: 12,
           padding: 12,
           marginBottom: 16,
           fontSize: 16,
           color: theme.text, // White
-          backgroundColor: theme.background, // Zinc 950 (Inset)
+          backgroundColor: theme.background,
         },
         saveBtn: {
           backgroundColor: theme.textSecondary, // White
           padding: 16,
-          borderRadius: 8,
+          borderRadius: 12,
           alignItems: "center",
           marginTop: 8,
         },

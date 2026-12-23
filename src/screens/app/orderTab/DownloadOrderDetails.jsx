@@ -9,7 +9,7 @@ import {
   ActivityIndicator,
   Platform,
 } from "react-native";
-import DateTimePicker from "@react-native-community/datetimepicker";
+import ThemedDatePicker from "../../../components/ui/ThemedDatePicker";
 import { useContext } from "react";
 import { AuthContext } from "../../../constant/AuthProvider";
 import { toast } from "sonner-native";
@@ -19,7 +19,6 @@ import {
   UpdatePurchasePrice,
   GenerateSpcificDatePdf,
 } from "../../../axiosServices/services";
-import { colors } from "../../../constant/Colors";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../../../constant/ThemeContext";
 import RNFetchBlob from "react-native-blob-util";
@@ -43,7 +42,7 @@ const useStyle = (theme) => {
         padding: 12,
         borderWidth: 1,
         borderColor: theme.border,
-        borderRadius: 8,
+        borderRadius: 12,
         marginBottom: 10,
         backgroundColor: theme.primary,
         justifyContent: "center",
@@ -69,7 +68,7 @@ const useStyle = (theme) => {
         borderWidth: 1,
         borderColor: theme.border,
         backgroundColor: theme.primary,
-        borderRadius: 10,
+        borderRadius: 16,
         padding: 12,
         marginBottom: 12,
       },
@@ -102,7 +101,7 @@ const useStyle = (theme) => {
         alignItems: "center",
         borderWidth: 1,
         borderColor: theme.border,
-        borderRadius: 6,
+        borderRadius: 12,
         paddingHorizontal: 10,
         height: 40,
         backgroundColor: theme.background,
@@ -118,7 +117,7 @@ const useStyle = (theme) => {
 
       // Buttons
       updateBtn: {
-        backgroundColor: theme.primary,
+        backgroundColor: theme.accent,
         paddingVertical: 10,
         borderRadius: 8,
         marginTop: 16,
@@ -126,25 +125,25 @@ const useStyle = (theme) => {
         justifyContent: "center",
       },
       updateBtnText: {
-        color: theme.background, // Inverted text color
+        color: theme.onAccent, // Inverted text color
         fontWeight: "600",
       },
       downloadBtn: {
-        backgroundColor: theme.primary,
+        backgroundColor: theme.accent,
         padding: 16,
-        borderRadius: 10,
+        borderRadius: 12,
         alignItems: "center",
         marginVertical: 16,
       },
       applyBtn: {
-        backgroundColor: theme.primary,
+        backgroundColor: theme.accent,
         padding: 14,
-        borderRadius: 10,
+        borderRadius: 12,
         marginVertical: 15,
         alignItems: "center",
       },
       btnText: {
-        color: theme.background,
+        color: theme.onAccent,
         fontWeight: "600",
         fontSize: 15,
       },
@@ -158,7 +157,7 @@ const useStyle = (theme) => {
       },
       emptyText: {
         fontSize: 16,
-        color: theme.primary,
+        color: theme.secondary,
       },
       row: {
         flexDirection: "row",
@@ -463,7 +462,7 @@ const ProductPriceUpdateScreen = () => {
             </View>
             <TouchableOpacity
               style={{
-                backgroundColor: isUpdating ? "gray" : theme.primary,
+                backgroundColor: isUpdating ? theme.border : theme.accent,
                 borderWidth: 1, // Sets the border thickness
                 borderColor: theme.border, // Sets the border color (or use 'gray'/'#ccc')
                 borderRadius: 8,
@@ -474,9 +473,9 @@ const ProductPriceUpdateScreen = () => {
               disabled={isUpdating}
             >
               {isUpdating ? (
-                <ActivityIndicator color={colors.WHITE} />
+                <ActivityIndicator color={theme.secondary} />
               ) : (
-                <Text style={{ color: "white", textAlign: "center" }}>
+                <Text style={{ color: theme.onAccent, fontWeight: "600", textAlign: "center" }}>
                   Update
                 </Text>
               )}
@@ -491,6 +490,8 @@ const ProductPriceUpdateScreen = () => {
       priceMap,
       sellingPrice,
       selectProductId,
+      theme,
+      styles,
       updatePrice,
     ],
   );
@@ -565,14 +566,14 @@ const ProductPriceUpdateScreen = () => {
           disabled={loadingStates.specific || loadingStates.dateRange}
         >
           {loadingStates.specific || loadingStates.dateRange ? (
-            <ActivityIndicator color={theme.heading} />
+            <ActivityIndicator color={theme.onAccent} />
           ) : (
-            <Text style={{ color: "white" }}>Apply Filters</Text>
+            <Text style={{ color: theme.onAccent, fontWeight: "600" }}>Apply Filters</Text>
           )}
         </TouchableOpacity>
 
         {showPicker.visible && (
-          <DateTimePicker
+          <ThemedDatePicker
             value={datePickerValue}
             mode="date"
             display="default"
@@ -603,7 +604,7 @@ const ProductPriceUpdateScreen = () => {
         {isGeneratingPdf ? (
           <ActivityIndicator color={theme.textSecondary} />
         ) : (
-          <Text style={{ color: "white" }}>Download PDF</Text>
+          <Text style={{ color: theme.onAccent, fontWeight: "600" }}>Download PDF</Text>
         )}
       </TouchableOpacity>
     </SafeAreaView>

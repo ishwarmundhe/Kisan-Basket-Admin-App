@@ -87,7 +87,7 @@ const useStyle = (theme) =>
           flex: 1,
           paddingVertical: 10,
           alignItems: "center",
-          borderRadius: 8,
+          borderRadius: 12,
           marginHorizontal: 4,
           borderWidth: 1,
           borderColor: "transparent", // Invisible border by default prevents layout jump
@@ -102,13 +102,13 @@ const useStyle = (theme) =>
 
         // Active Tab Style (High Contrast Shadcn Look)
         activeTab: {
-          backgroundColor: theme.textSecondary, // White Background
-          borderColor: theme.textSecondary,
+          backgroundColor: theme.accentSurface,
+          borderColor: theme.accentSurface,
         },
 
         // Active Tab Text
         activeTabText: {
-          color: theme.background, // Black Text (Inverted)
+          color: theme.accent,
           fontWeight: "700",
         },
 

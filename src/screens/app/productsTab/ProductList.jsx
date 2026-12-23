@@ -29,7 +29,7 @@ const useStyle = (theme) =>
         searchContainer: {
           flexDirection: "row",
           alignItems: "center",
-          borderRadius: 8,
+          borderRadius: 12,
           paddingHorizontal: 12,
           marginVertical: 10,
           marginHorizontal: 10,
@@ -59,22 +59,22 @@ const useStyle = (theme) =>
           paddingHorizontal: 16,
           paddingVertical: 8,
           borderRadius: 16,
-          backgroundColor: theme.primary, // Zinc 900
+          backgroundColor: theme.primary,
           borderColor: theme.border,
           borderWidth: 1,
           marginRight: 8,
         },
         selectedCategoryItem: {
-          backgroundColor: theme.primary, // Zinc 900
-          borderColor: theme.border,
+          backgroundColor: theme.accentSurface,
+          borderColor: theme.accent,
         },
         categoryText: {
           color: theme.text,
           textAlign: "center",
         },
         selectedCategoryText: {
-          color: theme.text,
-          fontWeight: "500",
+          color: theme.accent,
+          fontWeight: "700",
         },
         loadingContainer: {
           flex: 1,
@@ -102,7 +102,7 @@ const useStyle = (theme) =>
         productCard: {
           flex: 1,
           backgroundColor: theme.primary,
-          borderRadius: 12,
+          borderRadius: 16,
           borderWidth: 1,
           borderColor: theme.border,
           overflow: "hidden",
@@ -123,7 +123,9 @@ const useStyle = (theme) =>
           padding: 10,
         },
         productName: {
-          fontWeight: "500",
+          fontWeight: "600",
+          lineHeight: 20,
+          minHeight: 40,
           color: theme.text,
           marginBottom: 6,
         },
@@ -222,7 +224,7 @@ const ProductListScreen = ({ navigation }) => {
         <View style={styles.productInfo}>
           <Text
             style={styles.productName}
-            numberOfLines={1}
+            numberOfLines={2}
             ellipsizeMode="tail"
           >
             {productName}
@@ -267,7 +269,7 @@ const ProductListScreen = ({ navigation }) => {
         <Ionicons
           name="search"
           size={20}
-          color="#999"
+          color={theme.secondary}
           style={styles.searchIcon}
         />
         <TextInput

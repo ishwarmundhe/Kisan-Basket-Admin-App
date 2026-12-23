@@ -12,7 +12,7 @@ const options = [
 export default function ThemeSettings() {
   const { theme, themeMode, currentTheme, toggleTheme } = useTheme();
   const dark = currentTheme === "dark";
-  const accent = dark ? "#86EFAC" : "#166534";
+  const accent = theme.accent;
 
   return (
     <View style={styles.section}>
@@ -30,7 +30,7 @@ export default function ThemeSettings() {
               onPress={() => toggleTheme(value)}
               style={[
                 styles.option,
-                selected && { backgroundColor: dark ? "#123D30" : "#DCFCE7" },
+                selected && { backgroundColor: theme.accentSurface },
               ]}
             >
               <Ionicons name={icon} size={21} color={color} />

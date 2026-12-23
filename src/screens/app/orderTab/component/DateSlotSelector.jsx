@@ -1,7 +1,7 @@
 import React from "react";
 import { TouchableOpacity, TextInput, View, Text } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
-import DateTimePicker from "@react-native-community/datetimepicker";
+import ThemedDatePicker from "../../../../components/ui/ThemedDatePicker";
 import { Modal, Portal } from "react-native-paper";
 
 const DateSlotSelector = ({
@@ -64,7 +64,7 @@ const DateSlotSelector = ({
 
       {/* Date Picker */}
       {showPicker && (
-        <DateTimePicker
+        <ThemedDatePicker
           mode="date"
           display="default"
           value={selectedDate}

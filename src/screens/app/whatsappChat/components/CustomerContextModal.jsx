@@ -41,7 +41,7 @@ const useStyle = (theme) =>
         muted: { fontSize: 13, color: theme.secondary, marginTop: 2 },
         card: {
           padding: 10,
-          borderRadius: 8,
+          borderRadius: 16,
           backgroundColor: theme.primary,
           borderWidth: 1,
           borderColor: theme.border,
@@ -54,7 +54,7 @@ const useStyle = (theme) =>
         badgeText: { fontSize: 10, fontWeight: "600" },
         noteCard: {
           padding: 10,
-          borderRadius: 8,
+          borderRadius: 16,
           backgroundColor: theme.primary,
           borderLeftWidth: 3,
           borderLeftColor: CHAT_COLORS.noteAccent,
@@ -91,7 +91,7 @@ const CustomerContextModal = ({ visible, conversation, onClose, onAddNote }) => 
   const styles = useStyle(theme);
   const [newNote, setNewNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  
+
 console.log('conversation', conversation);
 
   if (!conversation) return null;

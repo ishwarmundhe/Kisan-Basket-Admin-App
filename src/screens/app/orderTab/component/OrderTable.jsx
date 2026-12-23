@@ -257,7 +257,7 @@ const OrderTable = ({
 
   return (
     <>
-      <View style={[styles.tableWrapper, { borderColor: theme.border, backgroundColor: theme.background }]}>
+      <View style={[styles.tableWrapper, { borderColor: theme.border, backgroundColor: theme.cardBackground }]}>
         <ScrollView horizontal contentContainerStyle={styles.horizontalScroll}>
           <ScrollView
             nestedScrollEnabled={true}
@@ -267,7 +267,7 @@ const OrderTable = ({
           >
             <DataTable style={styles.table}>
               <DataTable.Header
-                style={[styles.header, { backgroundColor: theme.primary }]}
+                style={[styles.header, { backgroundColor: theme.accentSurface }]}
               >
                 {TABLE_COLUMNS.map((col) => (
                   <DataTable.Title

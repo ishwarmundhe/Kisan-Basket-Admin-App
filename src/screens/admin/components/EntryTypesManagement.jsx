@@ -1,3 +1,4 @@
+import { useTheme } from "../../../constant/ThemeContext";
 import React, { useState } from "react";
 import {
   View,
@@ -21,6 +22,8 @@ import { Plus, Edit2, Trash2 } from "lucide-react-native";
 import { RefreshControl } from "react-native-gesture-handler";
 
 export default function EntryTypesManagement() {
+  const { theme } = useTheme();
+  const styles = stylesFor(theme);
   const [showModal, setShowModal] = useState(false);
   const [editingType, setEditingType] = useState(null);
   const [code, setCode] = useState("");
@@ -81,13 +84,13 @@ export default function EntryTypesManagement() {
           onPress={() => handleOpenModal(item)}
           style={styles.iconBtn}
         >
-          <Edit2 size={18} color="#667085" />
+          <Edit2 size={18} color={theme.secondary} />
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => handleDelete(item.id)}
           style={styles.iconBtn}
         >
-          <Trash2 size={18} color="#D32F2F" />
+          <Trash2 size={18} color={theme.error} />
         </TouchableOpacity>
       </View>
     </View>
@@ -98,7 +101,7 @@ export default function EntryTypesManagement() {
       {isLoading ? (
         <ActivityIndicator
           size="large"
-          color="#2E7D32"
+          color={theme.accent}
           style={{ marginTop: 50 }}
         />
       ) : (
@@ -111,7 +114,7 @@ export default function EntryTypesManagement() {
             <RefreshControl
               refreshing={isFetching}
               onRefresh={refetch}
-              colors={["#2E7D32"]}
+              colors={[theme.accent]}
             />
           }
         />
@@ -133,7 +136,7 @@ export default function EntryTypesManagement() {
             <Text style={styles.modalTitle}>
               {editingType ? "Edit Type" : "New Type"}
             </Text>
-            <Text className="font-semibold">Code</Text>
+            <Text style={{ color: theme.text, fontWeight: "600" }}>Code</Text>
             <TextInput
               style={styles.input}
               placeholder="Code (e.g. EXPENSE)"
@@ -141,7 +144,7 @@ export default function EntryTypesManagement() {
               onChangeText={setCode}
               autoCapitalize="characters"
             />
-            <Text className="font-semibold">Label</Text>
+            <Text style={{ color: theme.text, fontWeight: "600" }}>Label</Text>
 
             <TextInput
               style={styles.input}
@@ -173,13 +176,13 @@ export default function EntryTypesManagement() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#F2F4F7" },
+const stylesFor = theme => StyleSheet.create({
+  container: { flex: 1, backgroundColor: theme.background },
   itemCard: {
     flexDirection: "row",
-    backgroundColor: "white",
+    backgroundColor: theme.primary,
     padding: 16,
-    borderRadius: 12,
+    borderRadius: 16,
     marginBottom: 10,
     alignItems: "center",
     shadowColor: "#000",
@@ -187,12 +190,12 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 1,
   },
-  itemLabel: { fontSize: 16, fontWeight: "600", color: "#101828" },
+  itemLabel: { fontSize: 16, fontWeight: "600", color: theme.heading },
   itemCode: {
     fontSize: 12,
-    color: "#667085",
+    color: theme.secondary,
     marginTop: 2,
-    backgroundColor: "#F2F4F7",
+    backgroundColor: theme.background,
     alignSelf: "flex-start",
     paddingHorizontal: 6,
     borderRadius: 4,
@@ -204,9 +207,9 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: 20,
     bottom: 30,
-    backgroundColor: "#18181b",
+    backgroundColor: theme.accent,
     borderWidth: 1,
-    borderColor: "#27272a",
+    borderColor: theme.border,
 
     width: 60,
     height: 60,
@@ -226,28 +229,29 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   modalContent: {
-    backgroundColor: "white",
+    backgroundColor: theme.primary,
     width: "85%",
     padding: 24,
     borderRadius: 16,
   },
-  modalTitle: { fontSize: 18, fontWeight: "700", marginBottom: 16 },
+  modalTitle: { color: theme.heading, fontSize: 18, fontWeight: "700", marginBottom: 16 },
   input: {
+    color: theme.text,
     borderWidth: 1,
-    borderColor: "#D0D5DD",
-    borderRadius: 8,
+    borderColor: theme.border,
+    borderRadius: 12,
     padding: 12,
     marginBottom: 12,
     fontSize: 16,
   },
   saveBtn: {
-    backgroundColor: "#2E7D32",
+    backgroundColor: theme.accent,
     padding: 14,
-    borderRadius: 8,
+    borderRadius: 12,
     alignItems: "center",
     marginBottom: 8,
   },
-  saveBtnText: { color: "white", fontWeight: "600" },
+  saveBtnText: { color: theme.onAccent, fontWeight: "600" },
   cancelBtn: { alignItems: "center", padding: 10 },
-  cancelText: { color: "#667085", fontWeight: "500" },
+  cancelText: { color: theme.secondary, fontWeight: "500" },
 });

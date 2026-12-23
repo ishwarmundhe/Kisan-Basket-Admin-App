@@ -695,7 +695,7 @@ const useStyles = (theme) =>
         },
         filterButtonInactive: { backgroundColor: theme.primary },
         filterText: { fontWeight: "600", fontSize: 13 },
-        filterTextActive: { color: theme.primary },
+        filterTextActive: { color: theme.onAccent },
         filterTextInactive: { color: theme.secondary },
         countBadge: {
           minWidth: 18,
@@ -759,7 +759,7 @@ const useStyles = (theme) =>
           borderColor: theme.success ?? "#16a34a",
         },
         avatarPending: {
-          backgroundColor: "rgba(217, 119, 6, 0.1)",
+          backgroundColor: theme.warningSurface,
           borderWidth: 1,
           borderColor: "#d97706",
         },
@@ -785,7 +785,7 @@ const useStyles = (theme) =>
         // Badge (Soft background, dark border)
         badge: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
         badgePending: {
-          backgroundColor: "rgba(217, 119, 6, 0.1)",
+          backgroundColor: theme.warningSurface,
           borderWidth: 1,
           borderColor: "#d97706",
         },
@@ -800,7 +800,7 @@ const useStyles = (theme) =>
           borderColor: theme.success ?? "#16a34a",
         },
         badgeText: { fontSize: 11, fontWeight: "700" },
-        badgeTextPending: { color: "#d97706" },
+        badgeTextPending: { color: theme.warning },
         badgeTextRejected: { color: theme.error ?? "#dc2626" },
         badgeTextApproved: { color: theme.success ?? "#16a34a" },
 
@@ -817,7 +817,7 @@ const useStyles = (theme) =>
         button: {
           paddingHorizontal: 20,
           paddingVertical: 9,
-          borderRadius: 8,
+          borderRadius: 12,
         },
         buttonReject: {
           backgroundColor: "rgba(220, 38, 38, 0.1)",

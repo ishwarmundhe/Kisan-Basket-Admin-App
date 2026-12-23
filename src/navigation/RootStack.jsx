@@ -1,3 +1,4 @@
+import { screenLayout } from "../errorBoundry/ErrorBoundry";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useTheme } from "../constant/ThemeContext";
 
@@ -27,9 +28,16 @@ const RootStackNavigator = () => {
   const { theme } = useTheme();
 
   return (
-    <RootStack.Navigator
+    <RootStack.Navigator screenLayout={screenLayout}
       screenOptions={{
-        headerStyle: { backgroundColor: theme.background },
+        headerStyle: { backgroundColor: theme.primary },
+        headerShadowVisible: false,
+        headerBackButtonDisplayMode: "minimal",
+        headerTitleStyle: {
+          color: theme.heading,
+          fontSize: 19,
+          fontWeight: "700",
+        },
         headerTintColor: theme.text,
         animation: "slide_from_right",
       }}
@@ -51,7 +59,15 @@ const RootStackNavigator = () => {
         options={{ title: "Product Details" }}
       />
 
-      <RootStack.Screen name="createOrder" component={CreateOrderScreen} />
+      <RootStack.Screen
+        name="createOrder"
+        component={CreateOrderScreen}
+        options={({ route }) => ({
+          title: route.params?.cancellationOrder
+            ? "Order details"
+            : "Create order",
+        })}
+      />
 
       <RootStack.Screen
         name="Settings"
@@ -86,14 +102,17 @@ const RootStackNavigator = () => {
       <RootStack.Screen
         name="purchasePriceOrder"
         component={ProductPriceUpdateScreen}
+        options={{ title: "Purchase prices" }}
       />
       <RootStack.Screen
         name="createCustomer"
         component={PersonalInformationScreen}
+        options={{ title: "Customer details" }}
       />
       <RootStack.Screen
         name="editVarient"
         component={EditProductVarientPrice}
+        options={{ title: "Product variants" }}
       />
       <RootStack.Screen name="Performance" component={Performance} />
 
@@ -114,7 +133,6 @@ const RootStackNavigator = () => {
         component={WhatsAppChatThreadScreen}
         options={{ title: "Chat" }}
       />
-
     </RootStack.Navigator>
   );
 };

@@ -14,7 +14,6 @@ import {
   Button,
   Dialog,
   Portal,
-  PaperProvider,
 } from "react-native-paper";
 import Icon from "react-native-vector-icons/Ionicons";
 
@@ -39,7 +38,7 @@ const useStyle = (theme) => {
           backgroundColor: theme.primary,
           borderWidth: 1,
           borderColor: theme.border,
-          borderRadius: 12,
+          borderRadius: 16,
           paddingVertical: 12,
           paddingHorizontal: 15,
         },
@@ -103,8 +102,7 @@ const ListTable = ({
   }
 
   return (
-    <PaperProvider>
-      <SafeAreaView style={{ flex: 1 }}>
+      <SafeAreaView edges={["left", "right"]} style={{ flex: 1, backgroundColor: theme.background }}>
         <FlatList
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
@@ -173,7 +171,6 @@ const ListTable = ({
           </Dialog>
         </Portal>
       </SafeAreaView>
-    </PaperProvider>
   );
 };
 

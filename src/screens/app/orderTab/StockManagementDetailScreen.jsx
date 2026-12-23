@@ -87,7 +87,7 @@ export default function StockManagementDetailScreen({ route, navigation }) {
   if (productLoading) {
     return (
       <ScreenLayout style={{ justifyContent: "center", alignItems: "center" }}>
-        <ActivityIndicator size="large" color={theme.primary} />
+        <ActivityIndicator size="large" color={theme.accent} />
       </ScreenLayout>
     );
   }
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
   productName: { fontSize: 22, fontWeight: "bold", textAlign: "center" },
   productSubtitle: { fontSize: 14, marginTop: 4 },
 
-  variantCard: { borderWidth: 1, borderRadius: 12, marginBottom: 12, overflow: "hidden" },
+  variantCard: { borderWidth: 1, borderRadius: 16, marginBottom: 12, overflow: "hidden" },
   variantHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", padding: 16 },
   variantName: { fontSize: 16, fontWeight: "600" },
   variantSku: { fontSize: 13, marginTop: 4 },
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
   // FIXED: Added right-alignment, padding, and slightly larger font for better UX
   stockInput: {
     borderWidth: 1,
-    borderRadius: 8,
+    borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 10,
     textAlign: "right",
@@ -211,9 +211,9 @@ const styles = StyleSheet.create({
   saveBtn: {
     marginTop: 16,
     paddingVertical: 14,
-    borderRadius: 8,
+    borderRadius: 12,
     alignItems: "center",
-    backgroundColor: "#10b981", // Emerald Green
+    backgroundColor: "#096447", // Emerald Green
   },
   saveBtnText: { color: "#ffffff", fontSize: 16, fontWeight: "bold" },
 });

@@ -44,7 +44,7 @@ const ThemedUI = ({ children }) => {
   );
 };
 
-const App = () => {
+const AppProviders = () => {
   return (
     <GestureHandlerRootView style={styles.container}>
       <SafeAreaProvider>
@@ -55,7 +55,7 @@ const App = () => {
                 <ThemedUI>
                   <AuthProvider>
                     <KeyboardProvider>
-                      <ErrorBoundary>
+                      <ErrorBoundary scope="Navigation">
                         <AppInitializer>
                           <Navigation />
                         </AppInitializer>
@@ -71,6 +71,12 @@ const App = () => {
     </GestureHandlerRootView>
   );
 };
+
+const App = () => (
+  <ErrorBoundary scope="App">
+    <AppProviders />
+  </ErrorBoundary>
+);
 
 const styles = StyleSheet.create({
   container: { flex: 1 },

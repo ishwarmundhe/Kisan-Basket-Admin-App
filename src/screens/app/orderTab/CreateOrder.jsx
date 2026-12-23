@@ -1,3 +1,4 @@
+import { useOrderConfirmationReturn } from "../../../hook/useOrderConfirmationReturn";
 import React, {
   useRef,
   useState,
@@ -19,7 +20,7 @@ import {
 import LottieView from "lottie-react-native";
 import { useMutation, useQuery, useLazyQuery } from "@apollo/client/react";
 import Icon from "react-native-vector-icons/Ionicons";
-import DateTimePicker from "@react-native-community/datetimepicker";
+import ThemedDatePicker from "../../../components/ui/ThemedDatePicker";
 import { Modal, Portal } from "react-native-paper";
 import { toast } from "sonner-native";
 import ShimmerPlaceholder from "../../../components/custom/shimmerLoaderPlaceholder";
@@ -71,7 +72,6 @@ export default function OrderSummaryScreen({ navigation, route }) {
   const { order_id, cancellationOrder = false } = route?.params || {};
 
   // Refs
-  const animationRef = useRef(null);
   const aiPromptTextRef = useRef("");
   const promptInputRef = useRef(null);
   // State management
@@ -331,6 +331,8 @@ export default function OrderSummaryScreen({ navigation, route }) {
     [selectedDate],
   );
 
+  useOrderConfirmationReturn(showSuccess, navigation);
+
   const ConfirmOrder = useCallback(async () => {
     if (confirmDisabled) return;
     try {
@@ -353,12 +355,8 @@ export default function OrderSummaryScreen({ navigation, route }) {
         {
           loading: "Processing & Confirming order...",
           success: () => {
+            setGlobalRefresh(true);
             setShowSuccess(true);
-            animationRef.current?.play();
-            setTimeout(() => {
-              setGlobalRefresh(true);
-              navigation.goBack();
-            }, 2000);
             return "Order confirmed successfully!";
           },
           error: (err) => err?.message || "Failed to process order.",
@@ -375,6 +373,7 @@ export default function OrderSummaryScreen({ navigation, route }) {
     order_id,
     confirmDisabled,
     orderDraftFinalize,
+    setGlobalRefresh,
     isUIBusy,
   ]);
 
@@ -608,22 +607,22 @@ export default function OrderSummaryScreen({ navigation, route }) {
             <View style={styles.actionButtonContainer}>
               <TouchableOpacity
                 style={[
-                  styles.actionButton,
+                  styles.actionButton, { backgroundColor: theme.dangerSurface, borderColor: theme.dangerSurface },
                   (isCancelling || isUIBusy) && { opacity: 0.5 },
                 ]}
                 onPress={() => setCancelModalVisible(true)}
                 disabled={isCancelling || isUIBusy}
               >
-                <Text style={styles.buttonText}>
+                <Text style={[styles.buttonText, { color: theme.error }]}>
                   {isCancelling ? "Cancelling..." : "Cancel Order"}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
-                style={[styles.actionButton, isUIBusy && { opacity: 0.5 }]}
+                style={[styles.actionButton, { backgroundColor: theme.accent, borderColor: theme.accent }, isUIBusy && { opacity: 0.5 }]}
                 onPress={toggleBottomSheet}
                 disabled={isUIBusy}
               >
-                <Text style={styles.buttonText}>Add Product</Text>
+                <Text style={[styles.buttonText, { color: theme.onAccent }]}>Add Product</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.actionButton, isUIBusy && { opacity: 0.5 }]}
@@ -635,6 +634,9 @@ export default function OrderSummaryScreen({ navigation, route }) {
             </View>
           )}
 
+          <Text style={{ marginHorizontal: 16, marginVertical: 10, color: theme.heading, fontSize: 18, fontWeight: "700" }}>
+            Order items ({orderLines.length})
+          </Text>
           <View style={styles.safeAreaView}>
             {fetchMetaDataLoading ? (
               <View style={{ paddingHorizontal: 16, paddingTop: 10 }}>
@@ -665,6 +667,7 @@ export default function OrderSummaryScreen({ navigation, route }) {
 
             {!cancellationOrder && (
               <View style={{ backgroundColor: theme.background }}>
+                <Text style={{ marginHorizontal: 16, marginTop: 18, color: theme.heading, fontSize: 18, fontWeight: "700" }}>Delivery details</Text>
                 <TouchableOpacity
                   style={[styles.selectionInput, isUIBusy && { opacity: 0.6 }]}
                   disabled={isUIBusy}
@@ -715,7 +718,7 @@ export default function OrderSummaryScreen({ navigation, route }) {
                 </TouchableOpacity>
 
                 {showPicker && (
-                  <DateTimePicker
+                  <ThemedDatePicker
                     mode="date"
                     display="default"
                     value={selectedDate}
@@ -766,11 +769,13 @@ export default function OrderSummaryScreen({ navigation, route }) {
                     style={{
                       marginHorizontal: 16,
                       marginBottom: 12,
-                      paddingVertical: 10,
+                      paddingVertical: 12,
                       paddingHorizontal: 16,
-                      borderRadius: 8,
+                      borderRadius: 16,
                       borderWidth: 1,
-                      borderColor: theme.secondary,
+                      borderColor: theme.border,
+                      backgroundColor: theme.cardBackground,
+                      marginTop: 16,
                     }}
                   >
                     <View
@@ -859,7 +864,6 @@ export default function OrderSummaryScreen({ navigation, route }) {
             {showSuccess && (
               <View style={styles.animationContainer}>
                 <LottieView
-                  ref={animationRef}
                   source={require("../../../assets/animation/Success.json")}
                   autoPlay
                   loop={false}
@@ -1225,8 +1229,9 @@ export default function OrderSummaryScreen({ navigation, route }) {
                     ref={promptInputRef}
                     style={{
                       borderWidth: 1,
-                      borderColor: theme.secondary,
-                      borderRadius: 8,
+                      borderColor: theme.border,
+                      marginTop: 16,
+                      borderRadius: 14,
                       padding: 12,
                       color: theme.text,
                       minHeight: 120,

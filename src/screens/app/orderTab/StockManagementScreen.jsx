@@ -69,7 +69,7 @@ export default function StockManagementScreen({ navigation }) {
       </View>
 
       {loading && !data ? (
-        <ActivityIndicator size="large" color={theme.primary} style={{ marginTop: 20 }} />
+        <ActivityIndicator size="large" color={theme.accent} style={{ marginTop: 20 }} />
       ) : (
         <FlatList
           data={data?.products?.edges || []}
@@ -86,10 +86,10 @@ export default function StockManagementScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   header: { padding: 16 },
-  searchContainer: { flexDirection: "row", alignItems: "center", borderWidth: 1, borderRadius: 8, paddingHorizontal: 12, height: 45 },
+  searchContainer: { flexDirection: "row", alignItems: "center", borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, height: 45 },
   searchInput: { flex: 1, marginLeft: 10, fontSize: 16 },
   listContainer: { paddingHorizontal: 16, paddingBottom: 20 },
-  card: { flexDirection: "row", alignItems: "center", padding: 12, marginBottom: 12, borderRadius: 10, borderWidth: 1 },
+  card: { flexDirection: "row", alignItems: "center", padding: 12, marginBottom: 12, borderRadius: 16, borderWidth: 1 },
   image: { width: 50, height: 50, borderRadius: 8, marginRight: 12 },
   placeholderImage: { justifyContent: "center", alignItems: "center" },
   cardContent: { flex: 1 },

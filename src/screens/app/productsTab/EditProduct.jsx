@@ -5,7 +5,7 @@ import Header from "../../../components/custom/header";
 
 const EditProduct = ({ navigation }) => {
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView edges={["bottom"]} style={{ flex: 1 }}>
       <ProductVariantsScreen />
     </SafeAreaView>
   );

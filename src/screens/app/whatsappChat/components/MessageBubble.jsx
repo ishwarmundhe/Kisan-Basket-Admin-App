@@ -1,3 +1,4 @@
+import { useTheme } from "../../../../constant/ThemeContext";
 import React, { memo, useCallback, useMemo } from "react";
 import {
   View,
@@ -16,19 +17,19 @@ import {
 } from "../../../../utils/whatsappChat";
 import Ionicons from "react-native-vector-icons/Ionicons";
 
-const styles = StyleSheet.create({
+const stylesFor = theme => StyleSheet.create({
   rowBase: { flexDirection: "row", paddingHorizontal: 12, marginVertical: 3 },
   bubble: {
     maxWidth: "80%",
     padding: 10,
-    borderRadius: 10,
+    borderRadius: 17,
     shadowColor: "#000",
     shadowOpacity: 0.08,
     shadowRadius: 2,
     shadowOffset: { width: 0, height: 1 },
     elevation: 1,
   },
-  meta: { fontSize: 11, color: CHAT_COLORS.bubbleMeta, marginBottom: 2 },
+  meta: { fontSize: 11, color: theme.secondary, marginBottom: 2 },
   metaBold: { fontWeight: "700" },
   image: { width: 220, height: 220, borderRadius: 8, marginVertical: 4 },
   attachment: {
@@ -41,9 +42,9 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: "rgba(0,0,0,0.05)",
   },
-  attachmentText: { flex: 1, fontSize: 13, fontWeight: "700", color: CHAT_COLORS.bubbleText },
-  attachmentAction: { fontSize: 12, fontWeight: "700", color: CHAT_COLORS.link },
-  body: { fontSize: 14, color: CHAT_COLORS.bubbleText },
+  attachmentText: { flex: 1, fontSize: 13, fontWeight: "700", color: theme.text },
+  attachmentAction: { fontSize: 12, fontWeight: "700", color: theme.accent },
+  body: { fontSize: 15, lineHeight: 21, color: theme.text },
   footer: {
     flexDirection: "row",
     justifyContent: "flex-end",
@@ -51,7 +52,7 @@ const styles = StyleSheet.create({
     gap: 4,
     marginTop: 4,
   },
-  time: { fontSize: 10, color: CHAT_COLORS.bubbleMeta },
+  time: { fontSize: 10, color: theme.secondary },
   tick: { fontSize: 11 },
   videoThumb: {
     width: 220,
@@ -67,6 +68,8 @@ const MEDIA_PLACEHOLDERS = ["photo", "video"];
 
 
 const MessageBubble = ({ message, onOpenMedia }) => {
+  const { theme } = useTheme();
+  const styles = useMemo(() => stylesFor(theme), [theme]);
   const isOutbound = message.direction === "OUTBOUND";
   const type = message.messageType?.toLowerCase();
   const hasMedia = Boolean(message.mediaUrl);
@@ -84,12 +87,14 @@ const MessageBubble = ({ message, onOpenMedia }) => {
     () => [
       styles.bubble,
       {
+        borderBottomLeftRadius: isOutbound ? 17 : 4,
+        borderBottomRightRadius: isOutbound ? 4 : 17,
         backgroundColor: isOutbound
-          ? CHAT_COLORS.outboundBubble
-          : CHAT_COLORS.inboundBubble,
+          ? theme.accentSurface
+          : theme.primary,
       },
     ],
-    [isOutbound],
+    [isOutbound, theme, styles],
   );
 
   // Text/caption is shown for everything except location + audio (same rule as Dashboard).
@@ -189,7 +194,7 @@ const MessageBubble = ({ message, onOpenMedia }) => {
                   color:
                     message.status === "read"
                       ? CHAT_COLORS.read
-                      : CHAT_COLORS.bubbleMeta,
+                      : theme.secondary,
                 },
               ]}
             >

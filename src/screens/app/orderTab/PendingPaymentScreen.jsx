@@ -1,3 +1,4 @@
+import OrderFacts from "./component/OrderFacts";
 import React, { useState, useMemo, useCallback, useEffect } from "react";
 import {
   View,
@@ -94,7 +95,7 @@ const useStyle = (theme) =>
           borderWidth: 1,
           borderColor: theme.border,
           backgroundColor: theme.primary,
-          borderRadius: 8,
+          borderRadius: 12,
           paddingHorizontal: 12,
           paddingVertical: 8,
           width: 100,
@@ -130,32 +131,18 @@ const useStyle = (theme) =>
         },
 
         card: {
-          borderRadius: 12,
+          borderRadius: 18,
           padding: 16,
           marginHorizontal: 16,
           backgroundColor: theme.primary,
           borderColor: theme.border,
           borderWidth: 1,
         },
-        cardTitle: {
-          color: theme.heading,
-          fontSize: 16,
-          fontWeight: "700",
-          marginBottom: 6,
-        },
-        cardText: { color: theme.secondary, fontSize: 14, marginBottom: 4 },
-        addressTitle: { color: theme.text, fontWeight: "500" },
-        deliveryText: {
-          marginTop: 8,
-          color: theme.deliveryDate || "#4ade80",
-          fontWeight: "600",
-          fontSize: 13,
-        },
         payBtn: {
-          backgroundColor: "#d97706",
-          paddingVertical: 8,
+          backgroundColor: "#964807",
+          paddingVertical: 12,
           paddingHorizontal: 16,
-          borderRadius: 8,
+          borderRadius: 12,
           alignItems: "center",
           justifyContent: "center",
           marginTop: 14,
@@ -244,7 +231,7 @@ const useStyle = (theme) =>
           alignItems: "center",
           justifyContent: "center",
           padding: 10,
-          borderRadius: 8,
+          borderRadius: 12,
           width: 80,
         },
         actionIconText: {
@@ -274,14 +261,7 @@ const PendingOrderItem = React.memo(({ item, onPress, onMarkPaidClick, loadingAc
   return (
     <TouchableOpacity onPress={() => onPress(order)} disabled={isActionLoading} style={{ position: "relative" }}>
       <Card style={styles.card}>
-        <Text style={styles.cardTitle}>{addressLine1 || "No Address Provided"}</Text>
-        <Text style={styles.cardText}>Order #<Text style={styles.addressTitle}>{order?.number}</Text></Text>
-        <Text style={styles.cardText}>Customer: <Text style={styles.addressTitle}>{fullName || "N/A"}</Text></Text>
-        <Text style={styles.cardText}>Status: <Text style={{ color: theme.text, fontWeight: "700" }}>{order?.status}</Text></Text>
-        <Text style={styles.cardText}>
-          Amount: <Text style={{ color: theme.text, fontWeight: "600" }}>{order?.total?.gross?.currency} {order?.total?.gross?.amount}</Text>
-        </Text>
-        <Text style={styles.deliveryText}>Delivery: {order?.deliveryDate ?? "-"}</Text>
+        <OrderFacts order={order} address={addressLine1} name={fullName} />
 
         <TouchableOpacity style={styles.payBtn} onPress={() => onMarkPaidClick(order.id)} disabled={isActionLoading}>
           {isActionLoading ? <ActivityIndicator color={colors.WHITE} size="small" /> : <Text style={styles.btnText}>Mark Paid</Text>}
@@ -519,11 +499,11 @@ const PendingPaymentScreen = ({ navigation }) => {
     <ScreenLayout>
       <View style={styles.headerBar}>
         <View style={styles.searchContainer}>
-          <Ionicons name="search" size={20} color="#999" />
+          <Ionicons name="search" size={20} color={theme.secondary} />
           <TextInput
             style={styles.searchInput}
             placeholder="Search pending orders"
-            placeholderTextColor="#A9A9A9"
+            placeholderTextColor={theme.secondary}
             value={searchQuery}
             onChangeText={handleSearchChange}
           />

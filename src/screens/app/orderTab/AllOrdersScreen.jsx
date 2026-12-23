@@ -1,3 +1,4 @@
+import OrderFacts from "./component/OrderFacts";
 import React, {
   useCallback,
   useState,
@@ -24,7 +25,7 @@ import {
 } from "react-native";
 import { Card, Text, FAB } from "react-native-paper";
 import Ionicons from "react-native-vector-icons/Ionicons";
-import DateTimePicker from "@react-native-community/datetimepicker";
+import ThemedDatePicker from "../../../components/ui/ThemedDatePicker";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client/react";
 import { debounce } from "lodash";
 import dayjs from "dayjs";
@@ -56,13 +57,6 @@ import {
   FULFILL_ORDER,
 } from "../../../graphql/Mutation";
 import { generateAndShareInvoice } from "../../../utils/Invoice";
-
-const STATUS_COLORS = {
-  CANCELED: colors.CANCELED,
-  UNCONFIRMED: colors.UNCONFIRMED,
-  UNFULFILLED: colors.UNFULFILLED,
-  DEFAULT: colors.WHITE,
-};
 
 const STATUS_FILTERS = ["All", "Payment Pending", "Paid", "Unconfirmed", "Fulfilled"];
 let persistedSelectedDate = new Date();
@@ -150,7 +144,7 @@ const useStyle = (theme) =>
         flatListContent: { gap: 12, paddingTop: 12, paddingBottom: 100 },
 
         card: {
-          borderRadius: 12,
+          borderRadius: 18,
           padding: 16,
           marginHorizontal: 16,
           backgroundColor: theme.primary,
@@ -159,19 +153,10 @@ const useStyle = (theme) =>
           elevation: 2,
           shadowColor: "#000",
           shadowOffset: { width: 0, height: 1 },
-          shadowOpacity: 0.1,
+          shadowOpacity: 0.035,
           shadowRadius: 2,
         },
         cardInner: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
-        cardTitle: { color: theme.heading, fontSize: 16, fontWeight: "700", marginBottom: 6, lineHeight: 22 },
-        cardText: { color: theme.secondary, fontSize: 14, marginBottom: 4 },
-        addressTitle: { color: theme.text, fontWeight: "500" },
-        deliveryText: {
-          marginTop: 8, color: theme.deliveryDate || "#4ade80", fontWeight: "600", fontSize: 13,
-          backgroundColor: `${theme.deliveryDate || "#4ade80"}15`, alignSelf: "flex-start",
-          paddingHorizontal: 10, paddingVertical: 4, borderRadius: 6, overflow: "hidden",
-        },
-
         searchContainer: { flex: 1, flexDirection: "row", alignItems: "center", borderWidth: 1, borderColor: theme.border, borderRadius: 10, paddingHorizontal: 12, height: 48, backgroundColor: theme.primary },
         searchInput: { flex: 1, marginLeft: 8, color: theme.text, fontSize: 15 },
         dateRowContainer: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 12 },
@@ -182,16 +167,16 @@ const useStyle = (theme) =>
         iconButton: { width: 44, height: 48, borderWidth: 1, borderColor: theme.border, borderRadius: 10, backgroundColor: theme.primary, justifyContent: "center", alignItems: "center" },
 
         actionContainer: { flexDirection: "row", justifyContent: "flex-end", marginTop: 16, paddingTop: 16, borderTopWidth: 1, borderTopColor: theme.border, gap: 10 },
-        actionBtn: { paddingVertical: 8, paddingHorizontal: 16, borderRadius: 8, alignItems: "center", justifyContent: "center", minWidth: 80 },
-        confirmBtn: { backgroundColor: "#059669", borderWidth: 0 },
-        fulfillBtn: { backgroundColor: "#2563eb", borderWidth: 0 },
-        paidBtn: { backgroundColor: "#d97706", borderWidth: 0 },
-        orderPaid: { borderWidth: 1, borderColor: "#88E788", backgroundColor: "#ecfcec" },
-        orderPaidText: { color: "#059669", fontWeight: "700" },
+        actionBtn: { minHeight: 42, paddingVertical: 10, paddingHorizontal: 16, borderRadius: 12, alignItems: "center", justifyContent: "center", minWidth: 80 },
+        confirmBtn: { backgroundColor: "#096447", borderWidth: 0 },
+        fulfillBtn: { backgroundColor: "#096447", borderWidth: 0 },
+        paidBtn: { backgroundColor: "#964807", borderWidth: 0 },
+        orderPaid: { borderWidth: 1, borderColor: theme.accentSurface, backgroundColor: theme.accentSurface },
+        orderPaidText: { color: theme.success, fontWeight: "700" },
         btnText: { color: "#FFFFFF", fontWeight: "600", fontSize: 13 },
 
-        shareButton: { backgroundColor: theme.shareButtonColor || "#3f3f46", padding: 8, borderRadius: 8, borderWidth: 1, borderColor: theme.border },
-        fab: { position: "absolute", right: 20, bottom: 30, backgroundColor: "#18181b", borderWidth: 1, borderColor: "#27272a", borderRadius: 16 },
+        shareButton: { backgroundColor: theme.shareButtonColor || "#3f3f46", padding: 8, borderRadius: 12, borderWidth: 1, borderColor: theme.border },
+        fab: { position: "absolute", right: 20, bottom: 30, backgroundColor: "#096447", borderWidth: 1, borderColor: "#096447", borderRadius: 16 },
 
         modalOverlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.7)", justifyContent: "center", alignItems: "center" },
         modalContent: { width: "90%", backgroundColor: theme.primary, borderRadius: 16, padding: 24, borderWidth: 1, borderColor: theme.border },
@@ -201,7 +186,7 @@ const useStyle = (theme) =>
         closeBtn: { marginTop: 20, padding: 14, backgroundColor: theme.shareButtonColor || "#3f3f46", borderRadius: 10, alignItems: "center" },
 
         rightActions: { alignItems: "flex-end" },
-        unpaidBadge: { backgroundColor: "rgba(239, 68, 68, 0.15)", paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, borderWidth: 1, borderColor: "rgba(239, 68, 68, 0.4)", marginBottom: 10 },
+        unpaidBadge: { backgroundColor: "rgba(239, 68, 68, 0.15)", paddingHorizontal: 8, paddingVertical: 4, borderRadius: 10, borderWidth: 1, borderColor: "rgba(239, 68, 68, 0.4)", marginBottom: 10 },
         unpaidBadgeText: { color: theme.error || "#ef4444", fontSize: 11, fontWeight: "700", textTransform: "uppercase" },
       }),
     [theme],
@@ -245,7 +230,7 @@ const OrderItem = React.memo(
     const lines = order?.lines || [];
 
     const isCanceled = order?.status === "CANCELED";
-    const finalCardStyle = [ styles.card, isCanceled && { opacity: 0.5 }, { overflow: "hidden" } ];
+    const finalCardStyle = [ styles.card, isCanceled && { borderColor: theme.error }, { overflow: "hidden" } ];
     const fullName = `${order?.billingAddress?.firstName ?? ""} ${order?.billingAddress?.lastName ?? ""}`.trim();
     const addressLine1 = order?.billingAddress?.streetAddress1 ?? "";
     const itemNames = lines.map((l) => l.productName).join(", ");
@@ -262,22 +247,13 @@ const OrderItem = React.memo(
             )}
           </View>
 
-          <View style={styles.cardInner}>
+          <View style={[styles.cardInner, { gap: 8 }]}>
             <View style={{ flex: 1, paddingRight: 12 }}>
-              <Text style={styles.cardTitle}>{addressLine1 || "No Address Provided"}</Text>
-              <Text style={styles.cardText}>Customer: <Text style={styles.addressTitle}>{fullName || "N/A"}</Text></Text>
-              <Text style={styles.cardText} numberOfLines={2}>Items: <Text style={{ color: theme.text }}>{itemNames}</Text></Text>
-              <Text style={styles.cardText}>
-                Status: <Text style={{ color: STATUS_COLORS[order?.status] || STATUS_COLORS.DEFAULT, fontWeight: "700" }}>{order?.status}</Text>
-              </Text>
-              <Text style={styles.cardText}>
-                Amount: <Text style={{ color: theme.text, fontWeight: "600" }}>{order?.total?.gross?.currency} {order?.total?.gross?.amount}</Text>
-              </Text>
-              <Text style={styles.deliveryText}>Delivery: {order?.deliveryDate ?? "-"}</Text>
+              <OrderFacts order={order} address={addressLine1} name={fullName} items={itemNames} lines={2} />
             </View>
 
             <TouchableOpacity style={styles.shareButton} onPress={() => onShare(order?.id, order?.status)} disabled={order?.status === "UNCONFIRMED" || order?.status === "DRAFT"}>
-              {invoiceLoadder && selectedOrderId === order.id ? <ActivityIndicator size="small" color={colors.WHITE} /> : <Ionicons name="share-social-outline" size={20} color="#FFF" />}
+              {invoiceLoadder && selectedOrderId === order.id ? <ActivityIndicator size="small" color={theme.accent} /> : <Ionicons name="share-social-outline" size={20} color={theme.accent} />}
             </TouchableOpacity>
           </View>
 
@@ -670,7 +646,7 @@ export default function AllOrdersScreen({ navigation }) {
   return (
     <ScreenLayout>
       {/* Modals & Picker */}
-      {showPicker && <DateTimePicker value={selectedDate} mode="date" display="default" onChange={onChangeDate} />}
+      {showPicker && <ThemedDatePicker value={selectedDate} mode="date" display="default" onChange={onChangeDate} />}
 
       <View style={{ flex: 1 }}>
 
@@ -678,8 +654,8 @@ export default function AllOrdersScreen({ navigation }) {
         <Animated.View onLayout={(e) => setSearchHeight(e.nativeEvent.layout.height)} style={{ position: "absolute", top: 0, left: 0, right: 0, zIndex: 2, backgroundColor: theme.background, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 10 }}>
           <View style={styles.searchCreateContainer}>
             <View style={styles.searchContainer}>
-              <Ionicons name="search" size={20} color="#999" />
-              <TextInput style={styles.searchInput} placeholder="Search order" placeholderTextColor="#A9A9A9" value={searchQuery} onChangeText={handleSearchChange} />
+              <Ionicons name="search" size={20} color={theme.secondary} />
+              <TextInput style={styles.searchInput} placeholder="Search order" placeholderTextColor={theme.secondary} value={searchQuery} onChangeText={handleSearchChange} />
             </View>
           </View>
 

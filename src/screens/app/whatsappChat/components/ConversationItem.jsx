@@ -41,9 +41,9 @@ const useStyle = (theme) =>
           paddingHorizontal: 6,
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: theme.success,
+          backgroundColor: theme.accent,
         },
-        unreadText: { fontSize: 12, fontWeight: "700", color: "#fff" },
+        unreadText: { fontSize: 12, fontWeight: "700", color: theme.onAccent },
         badgeRow: { flexDirection: "row", gap: 6, marginTop: 6 },
         badge: { paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4 },
         badgeText: { fontSize: 10, fontWeight: "600" },
@@ -66,7 +66,7 @@ const ConversationItem = ({ conversation, isSelected, onPress }) => {
       accessibilityLabel={`Open chat with ${
         conversation.customerName || conversation.customerPhone
       }`}
-      style={[styles.row, isSelected && { backgroundColor: theme.primary }]}
+      style={[styles.row, isSelected && { backgroundColor: theme.accentSurface }]}
     >
       <View style={styles.topLine}>
         <View style={styles.nameWrap}>

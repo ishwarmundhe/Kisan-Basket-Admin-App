@@ -38,18 +38,18 @@ const useStyle = (theme) => {
         paddingVertical: 20,
       },
       handlerBar: {
-        width: 90,
+        width: 42,
         height: 4,
-        backgroundColor: "white",
+        backgroundColor: theme.border,
         borderRadius: 100,
         alignSelf: "center",
         marginTop: -10,
         marginBottom: 20,
       },
       fab: {
-        backgroundColor: theme.primary,
-        width: 30,
-        height: 30,
+        backgroundColor: theme.accentSurface,
+        width: 40,
+        height: 40,
         borderRadius: 8,
         justifyContent: "center",
         alignItems: "center",
@@ -72,8 +72,8 @@ const BottomSheet = ({
   addCustomer = false,
   onClose,
   height = "40%",
-  backgroundColor = "white",
-  fontStyle = "italic",
+  backgroundColor,
+  fontStyle = "normal",
   textAlign = "center",
   fontSize,
   paddingHorizontal = 10,
@@ -141,7 +141,7 @@ const BottomSheet = ({
               paddingHorizontal,
               paddingBottom: keyboardOffset > 0 ? keyboardOffset - 15 : 0,
             },
-            { transform: [{ translateY: slide }], backgroundColor },
+            { transform: [{ translateY: slide }], backgroundColor: backgroundColor ?? theme.primary },
           ]}
         >
           <View style={styles.handlerBar} />
@@ -167,7 +167,7 @@ const BottomSheet = ({
                 onPress={onPress}
                 hitSlop={{ left: 20, right: 20, top: 20, bottom: 20 }}
               >
-                <Ionicons name="person-add" size={20} color={"#FFFFFF"} />
+                <Ionicons name="person-add" size={20} color={theme.accent} />
               </TouchableOpacity>
             )}
           </View>

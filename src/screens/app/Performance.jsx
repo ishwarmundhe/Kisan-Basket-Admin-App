@@ -15,11 +15,11 @@
 //   const pieData = [
 //     {
 //       value: 47,
-//       color: "#009FFF",
-//       gradientCenterColor: "#006DFF",
+//       color: "#108960",
+//       gradientCenterColor: "#096447",
 //       focused: true,
 //     },
-//     { value: 40, color: "#93FCF8", gradientCenterColor: "#3BE9DE" },
+//     { value: 40, color: "#C5EBD6", gradientCenterColor: "#8BCBA9" },
 //     { value: 16, color: "#BDB2FA", gradientCenterColor: "#8F80F3" },
 //     { value: 3, color: "#FFA5BA", gradientCenterColor: "#FF7F97" },
 //   ];
@@ -56,14 +56,14 @@
 //               marginRight: 20,
 //             }}
 //           >
-//             {renderDot("#006DFF")}
-//             <Text style={{ color: "white" }}>Excellent: 47%</Text>
+//             {renderDot("#096447")}
+//             <Text style={{ color: theme.text }}>Excellent: 47%</Text>
 //           </View>
 //           <View
 //             style={{ flexDirection: "row", alignItems: "center", width: 120 }}
 //           >
 //             {renderDot("#8F80F3")}
-//             <Text style={{ color: "white" }}>Okay: 16%</Text>
+//             <Text style={{ color: theme.text }}>Okay: 16%</Text>
 //           </View>
 //         </View>
 //         <View style={{ flexDirection: "row", justifyContent: "center" }}>
@@ -75,14 +75,14 @@
 //               marginRight: 20,
 //             }}
 //           >
-//             {renderDot("#3BE9DE")}
-//             <Text style={{ color: "white" }}>Good: 40%</Text>
+//             {renderDot("#8BCBA9")}
+//             <Text style={{ color: theme.text }}>Good: 40%</Text>
 //           </View>
 //           <View
 //             style={{ flexDirection: "row", alignItems: "center", width: 120 }}
 //           >
 //             {renderDot("#FF7F97")}
-//             <Text style={{ color: "white" }}>Poor: 3%</Text>
+//             <Text style={{ color: theme.text }}>Poor: 3%</Text>
 //           </View>
 //         </View>
 //       </>
@@ -105,7 +105,7 @@
 //           borderWidth:1
 //         }}
 //       >
-//         <Text style={{ color: "white", fontSize: 16, fontWeight: "bold" }}>
+//         <Text style={{ color: theme.text, fontSize: 16, fontWeight: "bold" }}>
 //           Performance
 //         </Text>
 //         <View style={{ padding: 20, alignItems: "center" }}>
@@ -116,18 +116,18 @@
 //             sectionAutoFocus
 //             radius={90}
 //             innerRadius={60}
-//             innerCircleColor={"#232B5D"}
+//             innerCircleColor={theme.primary}
 //             centerLabelComponent={() => {
 //               return (
 //                 <View
 //                   style={{ justifyContent: "center", alignItems: "center" }}
 //                 >
 //                   <Text
-//                     style={{ fontSize: 22, color: "white", fontWeight: "bold" }}
+//                     style={{ fontSize: 22, color: theme.text, fontWeight: "bold" }}
 //                   >
 //                     47%
 //                   </Text>
-//                   <Text style={{ fontSize: 14, color: "white" }}>
+//                   <Text style={{ fontSize: 14, color: theme.text }}>
 //                     Excellent
 //                   </Text>
 //                 </View>
@@ -145,7 +145,7 @@ import React, { useState } from "react";
 import { View, Text, TouchableOpacity, Platform } from "react-native";
 import { useTheme } from "../../constant/ThemeContext";
 import { useLazyQuery } from "@apollo/client/react";
-import DateTimePicker from "@react-native-community/datetimepicker";
+import ThemedDatePicker from "../../components/ui/ThemedDatePicker";
 import { PieChart } from "react-native-gifted-charts";
 import { MONTH_TOTAL_ORDERS } from "../../graphql/Query";
 import moment from "moment";
@@ -176,24 +176,24 @@ const PerformanceChart = () => {
     ? [
         {
           value: data.orders.totalCount,
-          color: "#009FFF",
-          gradientCenterColor: "#006DFF",
+          color: "#108960",
+          gradientCenterColor: "#096447",
           focused: true,
         },
         {
           value: data.orders.totalCount,
-          color: "#93FCF8",
-          gradientCenterColor: "#3BE9DE",
+          color: "#C5EBD6",
+          gradientCenterColor: "#8BCBA9",
         },
       ]
     : [
         {
           value: 47,
-          color: "#009FFF",
-          gradientCenterColor: "#006DFF",
+          color: "#108960",
+          gradientCenterColor: "#096447",
           focused: true,
         },
-        { value: 53, color: "#93FCF8", gradientCenterColor: "#3BE9DE" },
+        { value: 53, color: "#C5EBD6", gradientCenterColor: "#8BCBA9" },
       ];
 
   const renderDot = (color) => (
@@ -215,12 +215,12 @@ const PerformanceChart = () => {
       <View
         style={{ flexDirection: "row", alignItems: "center", marginRight: 20 }}
       >
-        {renderDot("#006DFF")}
-        <Text style={{ color: "white" }}>Orders</Text>
+        {renderDot("#096447")}
+        <Text style={{ color: theme.text }}>Orders</Text>
       </View>
       <View style={{ flexDirection: "row", alignItems: "center" }}>
-        {renderDot("#3BE9DE")}
-        <Text style={{ color: "white" }}>Remaining</Text>
+        {renderDot("#8BCBA9")}
+        <Text style={{ color: theme.text }}>Remaining</Text>
       </View>
     </View>
   );
@@ -239,7 +239,7 @@ const PerformanceChart = () => {
       >
         <Text
           style={{
-            color: "white",
+            color: theme.text,
             fontSize: 16,
             fontWeight: "bold",
             marginBottom: 8,
@@ -260,7 +260,7 @@ const PerformanceChart = () => {
             borderColor: theme.border,
           }}
         >
-          <Text style={{ color: "white" }}>
+          <Text style={{ color: theme.text }}>
             Start Date: {moment(startDate).format("DD-MM-YYYY")}
           </Text>
         </TouchableOpacity>
@@ -277,7 +277,7 @@ const PerformanceChart = () => {
             borderColor: theme.border,
           }}
         >
-          <Text style={{ color: "white" }}>
+          <Text style={{ color: theme.text }}>
             End Date: {moment(endDate).format("DD-MM-YYYY")}
           </Text>
         </TouchableOpacity>
@@ -293,14 +293,14 @@ const PerformanceChart = () => {
             marginBottom: 16,
           }}
         >
-          <Text style={{ color: "black", fontWeight: "bold" }}>{`${
+          <Text style={{ color: theme.onAccent, fontWeight: "bold" }}>{`${
             loading ? "...loading" : "Fetch Orders"
           }`}</Text>
         </TouchableOpacity>
 
         {/* Date Pickers */}
         {showStartPicker && (
-          <DateTimePicker
+          <ThemedDatePicker
             value={startDate}
             mode="date"
             display={Platform.OS === "ios" ? "spinner" : "default"}
@@ -312,7 +312,7 @@ const PerformanceChart = () => {
         )}
 
         {showEndPicker && (
-          <DateTimePicker
+          <ThemedDatePicker
             value={endDate}
             mode="date"
             display={Platform.OS === "ios" ? "spinner" : "default"}
@@ -337,7 +337,7 @@ const PerformanceChart = () => {
       >
         <Text
           style={{
-            color: "white",
+            color: theme.text,
             fontSize: 16,
             fontWeight: "bold",
             marginBottom: 16,
@@ -353,15 +353,15 @@ Total Order Count
           sectionAutoFocus
           radius={90}
           innerRadius={60}
-          innerCircleColor={"#232B5D"}
+          innerCircleColor={theme.primary}
           centerLabelComponent={() => (
             <View style={{ justifyContent: "center", alignItems: "center" }}>
               <Text
-                style={{ fontSize: 22, color: "white", fontWeight: "bold" }}
+                style={{ fontSize: 22, color: theme.text, fontWeight: "bold" }}
               >
                 {data?.orders?.totalCount || 47}
               </Text>
-              <Text style={{ fontSize: 14, color: "white" }}>Orders</Text>
+              <Text style={{ fontSize: 14, color: theme.text }}>Orders</Text>
             </View>
           )}
         />

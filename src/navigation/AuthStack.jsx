@@ -1,3 +1,4 @@
+import { screenLayout } from "../errorBoundry/ErrorBoundry";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import LoginScreen from "../screens/auth/Login";
 import { AUTH_SCREENS } from "../constant/Screens";
@@ -11,7 +12,7 @@ const AUTH_SCREEN_OPTIONS = {
 
 const AuthStack = () => {
   return (
-    <Stack.Navigator screenOptions={AUTH_SCREEN_OPTIONS}>
+    <Stack.Navigator screenLayout={screenLayout} screenOptions={AUTH_SCREEN_OPTIONS}>
       <Stack.Screen name={AUTH_SCREENS.LOGIN} component={LoginScreen} />
     </Stack.Navigator>
   );

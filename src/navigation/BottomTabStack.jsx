@@ -1,3 +1,4 @@
+import { screenLayout } from "../errorBoundry/ErrorBoundry";
 import React from "react";
 import { BottomTabBar, createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
@@ -77,8 +78,8 @@ const LiquidHighlight = () => {
             position: "absolute",
             top: 0,
             bottom: 0,
-            borderRadius: 24,
-            backgroundColor: theme.name === "dark" ? "#123D30" : "#DCFCE7",
+            borderRadius: 16,
+            backgroundColor: theme.accentSurface,
           },
           motion,
         ]}
@@ -91,7 +92,7 @@ const renderHighlight = () => <LiquidHighlight />;
 
 const renderTabLabel = ({ color, children, focused }) => (
   <Text
-    numberOfLines={2}
+    numberOfLines={1}
     adjustsFontSizeToFit
     minimumFontScale={0.8}
     style={{
@@ -99,7 +100,7 @@ const renderTabLabel = ({ color, children, focused }) => (
       fontSize: 12,
       fontWeight: focused ? "700" : "500",
       lineHeight: 15,
-      height: 30,
+      height: 18,
       textAlign: "center",
     }}
   >
@@ -112,14 +113,16 @@ const BottomTabs = () => {
   const { theme } = useTheme();
 
   return (
-    <Tab.Navigator
+    <Tab.Navigator screenLayout={screenLayout}
       tabBar={renderTabBar}
       screenOptions={({ route }) => ({
-        headerStyle: { backgroundColor: theme.background },
+        headerStyle: { backgroundColor: theme.primary },
+        headerShadowVisible: false,
+        headerTitleStyle: { color: theme.heading, fontSize: 19, fontWeight: "700" },
         headerTintColor: theme.text,
         tabBarStyle: {
           backgroundColor: theme.primary,
-          height: 66 + bottomPadding(insets.bottom),
+          height: 60 + bottomPadding(insets.bottom),
           paddingTop: 4,
           paddingBottom: bottomPadding(insets.bottom),
           borderTopColor: theme.border,
@@ -127,8 +130,8 @@ const BottomTabs = () => {
         tabBarBackground: renderHighlight,
         tabBarLabelPosition: "below-icon",
         tabBarLabel: renderTabLabel,
-        tabBarActiveTintColor: theme.name === "dark" ? "#86EFAC" : "#166534",
-        tabBarInactiveTintColor: theme.name === "dark" ? "#A1A1AA" : "#52525B",
+        tabBarActiveTintColor: theme.accent,
+        tabBarInactiveTintColor: theme.secondary,
         tabBarIcon: ({ focused, color }) => {
           let iconName;
           if (route.name === "Home") {
@@ -153,13 +156,13 @@ const BottomTabs = () => {
         name="Home"
         component={TodayOrderScreen}
         options={({ navigation }) => ({
-          title: "Orders",
+          title: "Today",
           headerRight: () => (
             <TouchableOpacity
               onPress={() => navigation.navigate("Settings")}
               style={{ marginRight: 16 }}
             >
-              <Ionicons name="settings-outline" size={26} color={theme.text} />
+              <Ionicons name="settings-outline" size={26} color={theme.accent} />
             </TouchableOpacity>
           ),
         })}
@@ -168,13 +171,13 @@ const BottomTabs = () => {
       <Tab.Screen
         name="AllOrders"
         component={AllOrdersScreen}
-        options={{ title: "All Orders" }}
+        options={{ title: "All Orders", tabBarLabel: ({ color, focused }) => renderTabLabel({ color, focused, children: "Orders" }) }}
       />
 
       <Tab.Screen
         name="PendingPayment"
         component={PendingPaymentScreen}
-        options={{ title: "Pending Payment" }}
+        options={{ title: "Pending Payment", tabBarLabel: ({ color, focused }) => renderTabLabel({ color, focused, children: "Payments" }) }}
       />
 
       <Tab.Screen

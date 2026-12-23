@@ -4,7 +4,6 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  SafeAreaView,
 } from "react-native";
 import OrdersTab from "./tabs/Orderstab";
 import RidersTab from "./tabs/Riderstab";
@@ -22,11 +21,11 @@ const DeliveryMainScreen = () => {
   const [activeTab, setActiveTab] = useState("orders");
 
   return (
-    <SafeAreaView
+    <View
       style={[styles.safeArea, { backgroundColor: theme.background }]}
     >
 
-      <View style={[styles.tabBar, { borderBottomColor: theme.border }]}>
+      <View style={[styles.tabBar, { backgroundColor: theme.primary, borderColor: theme.border }]}>
         {TABS.map((tab) => {
           const active = activeTab === tab.key;
           return (
@@ -34,13 +33,13 @@ const DeliveryMainScreen = () => {
               key={tab.key}
               style={[
                 styles.tab,
-                active && { borderBottomColor: theme.textSecondary },
+                active && { backgroundColor: theme.accentSurface },
               ]}
               onPress={() => setActiveTab(tab.key)}
             >
               <Text
                 style={{
-                  color: active ? theme.textSecondary : theme.secondary,
+                  color: active ? theme.accent : theme.secondary,
                   fontWeight: "600",
                 }}
               >
@@ -56,7 +55,7 @@ const DeliveryMainScreen = () => {
         {activeTab === "riders" && <RidersTab />}
         {activeTab === "cod" && <CODTab />}
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 
@@ -64,14 +63,13 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1 },
   tabBar: {
     flexDirection: "row",
-    borderBottomWidth: 1,
+    borderWidth: 1, borderRadius: 16, marginHorizontal: 14, marginVertical: 10, padding: 4,
   },
   tab: {
     flex: 1,
     alignItems: "center",
     paddingVertical: 12,
-    borderBottomWidth: 2,
-    borderBottomColor: "transparent",
+    borderRadius: 12,
   },
 });
 
