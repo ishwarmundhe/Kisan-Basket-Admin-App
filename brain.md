@@ -46,10 +46,10 @@ Babel imports `@env` from ignored root `.env` using react-native-dotenv with und
 
 | Variable | Consumer and authorization | Recovery |
 |---|---|---|
-| `GRAPHQL_BASE_URL` | Apollo error → auth → HTTP links. AsyncStorage token as `JWT <token>`. Also raw POST for tokenRefresh. | Expiry-message handler attempts queued refresh and replay. See caveats below. |
+| `GRAPHQL_BASE_URL` | Apollo error → auth → HTTP links. AsyncStorage token as `JWT <token>`. Also raw POST for tokenRefresh. | Expired-token errors or HTTP 401 call the shared `src/client/refreshAccessToken.js`, then replay once. |
 | `GRAPHQL_BASE_URL_LEDGE` | Ledger REST despite its name. Redux auth token as JWT. | HTTP 401 queues concurrent calls, refreshes via GraphQL, updates storage/Redux and retries. Failure clears storage and Redux auth. |
 | `URL` | Delivery and parser REST. AsyncStorage JWT per request. | Logs failed responses, no refresh in this base query. |
-| `API_BASE_URL` | Axios JSON requests, 30 s timeout, AsyncStorage `Bearer <token>`. | 401 retry queue uses AuthService callbacks. Missing client export blocks refresh. |
+| `API_BASE_URL` | Axios JSON requests, 30 s timeout, AsyncStorage `Bearer <token>`. | HTTP 401 calls the same shared refresh, then replays once. |
 | `CHANNEL` | Catalog and stock query channel | Separate from the selected draft channel ID. Verify both when prices or inventory differ. |
 | `API_KEY` | Present locally, no active import found | Purpose unknown |
 
@@ -106,7 +106,7 @@ Follow adjacent functional components, hooks, camelCase handlers, PascalCase com
 ## Error handling, security and known limitations
 
 - `src/errorBoundry/ErrorBoundry.jsx` isolates render failures at app, navigation and route level with manual recovery. Event handlers, async rejections, pre-mount imports and native failures require separate handling. Distinguish loading, empty, denied and retry states.
-- Axios imports `bareClient` but client.js exports only `client`. Apollo's expiry handler reads `graphQLErrors` despite the Apollo 4 dependency. Verify error shape before trusting replay. Its failure branch does not drain waiting requests. Refresh queues are independent across clients.
+- Apollo and Axios share one in-flight refresh and log out only when the refresh token is missing or rejected. Ledger and AuthProvider still refresh independently, and delivery does not refresh.
 - Apollo and ledger can change Redux/storage without updating AuthContext. Logout does not explicitly purge Apollo or RTK caches. Test account switches and concurrent expiry for stale access and data leakage.
 - Tokens are in AsyncStorage with no app-level encryption shown. Android allows cleartext traffic. FCM tokens and message data are logged. Restrict logs, require secure endpoints and verify server authorization independently of route visibility. Treat customer addresses, invoices and chat previews as sensitive.
 

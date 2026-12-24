@@ -19,19 +19,6 @@ export const TOKEN_AUTH = gql`
   }
 `;
 
-export const REFRESH_TOKEN_MUTATION = gql`
-  mutation refreshToken($refreshToken: String!) {
-    tokenRefresh(refreshToken: $refreshToken) {
-      token
-      errors {
-        code
-        field
-        message
-      }
-    }
-  }
-`;
-
 export const ORDER_LINE_ADD = gql`
   mutation MyMutation($id: ID!, $input: [OrderLineCreateInput!]!) {
     orderLinesCreate(id: $id, input: $input) {
